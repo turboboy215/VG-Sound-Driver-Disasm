@@ -1,0 +1,21 @@
+		ld	BC,DummyFxLst-1
+		LD	A,C			;Initialize MZ_LST_CURR.
+		LD	[HLI],A			;
+		LD	A,B			;
+----
+		LD	A,LOW(DummyFxLst-1)	;Initialize MZ_LST_CURR. [ROM build: source had LD BC,DummyFxLst-1 / LD A,C / ... / LD A,B]
+		LD	[HLI],A			;
+		LD	A,HIGH(DummyFxLst-1)	;
+====
+MzCommand::	SUB	JUMP
+		ADD	A,LOW(TblMzCmd)	;Use the command number to
+		LD	L,A			;index into the jump table.
+		LD	A,HIGH(TblMzCmd)	;
+----
+MzCommand::	ADD	A,LOW(TblMzCmd-JUMP)	;[ROM build: source had SUB JUMP / ADD A,LOW(TblMzCmd) / ... HIGH(TblMzCmd)]
+		LD	L,A			;index into the jump table.
+		LD	A,HIGH(TblMzCmd-JUMP)	;
+====
+ARP28::		DB      0,0,3,3,5,5,7,7,0,0,3,3,5,5,7,7,12,12
+----
+ARP28::		DB      0,0,3,3,5,5,7,7,0,0,3,3,5,5,7,7,12,12,$71	;[ROM build: the source line ends in a comma; the shipped ROM has an extra $71 here]

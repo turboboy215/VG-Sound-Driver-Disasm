@@ -1,0 +1,727 @@
+AJG GBA sound driver -- data dump: Asterix & Obelix: Bash Them All! (E) (M6) [AOBP]
+======================================================================================
+
+Layout
+  08077468-08077AAB  constant tables (copyright string, period table, noise table,
+                     CH3 volume table, 3 waves, sample table of 153 entries)
+  08077AAC-0808229B  song data 1: arpeggios, patterns, instrument and drum macros,
+                     one song header after each song's patterns
+  080F6DF4-08159EF3  153 table entries -> 52 distinct samples, 404 928 bytes of 8-bit signed PCM
+  08159EF4-0815BEEF  song data 2: sfx streams, SfxTable (0815A1FC, 65 x 12),
+                     order lists, instrument / drum / arpeggio tables, SongTable (0815BE70)
+
+Timing: one tick per frame (59.73 Hz).  No song uses SPEED (E9).
+
+Songs (SongTable 0815BE70, 32 entries; Snd_PlaySong(n))
+--------------------------------------------------------------------------------------
+ n  header    instr     drums     arps      channels  pass(ticks)  loop start  length
+ 0  0807E698  15B44C    -         15B440    0,1,2,8,9    3072       0           loops (51.4 s)
+ 1  0807F18C  15B688    15B758    -         0,1,2,6,8,9    3584       0           loops (60.0 s)
+ 2  0807EC80  15B554    15B640    15B548    0,1,2,6,8,9    2688       0           loops (45.0 s)
+ 3  0807D990  15B290    15B270    15B284    0,1,2,6,8,9    2880       0           loops (48.2 s)
+ 4  08080C78  15B9E8    15A5B4    15B9DC    0,1,2,6,8,9    4032       0           loops (67.5 s)
+ 5  08081D38  15BC6C    -         15BC60    0,1,2,8,9    4736       0           loops (79.3 s)
+ 6  0807F6BC  15B7EC    -         15B7E0    0,1,2,8,9    1728       0           loops (28.9 s)
+ 7  080802DC  -         -         -         0,1,2,8,9    2240       0           loops (37.5 s)
+ 8  0807DD3C  15B338    -         15B32C    0,1,2,8     1456       0           loops (24.4 s)
+ 9  08082254  15BDC8    -         15BDBC    0,1,2,8     3456       576         loops (57.9 s)
+10  0807DE38  15B338    -         15B32C    0,1,2,8,9     448       -           one-shot (7.5 s)
+11  0807DF20  15B338    -         15B32C    0,1,2,8,9     308       -           one-shot (5.2 s)
+12  0807FEE8  15B8DC    -         15B8D0    0,1,2,8,9    1728       0           loops (28.9 s)
+13  0807FAA4  15B878    -         15B86C    0,1,2,8,9    1728       0           loops (28.9 s)
+14  0807F3B8  15B77C    -         15B770    0,1,2,8     1344       0           loops (22.5 s)
+15  08081318  15BB00    15A5B4    15BAF4    0,1,2,6,8,9    3456       0           loops (57.9 s)
+16  080803EC  -         -         -         0,1,2,8,9     216       -           one-shot (3.6 s)
+17  0807D314  -         -         -         0,1,2,8,9    4032       0           loops (67.5 s)
+18  0807C9A0  -         -         -         0,1,2,8,9    3456       0           loops (57.9 s)
+19  0807C31C  15AFC8    -         15AFB4    0,1,2,8,9    4032       0           loops (67.5 s)
+20  0807B8FC  15AEAC    15AF98    15AEA0    0,1,2,6,8,9    5632       0           loops (94.3 s)
+21  0807ACAC  15AD98    -         15AD8C    0,1,2,8,9    3696       0           loops (61.9 s)
+22  0807A8B4  -         -         15ACD4    0,1,2,8,9    3312       0           loops (55.5 s)
+23  0807A440  -         -         -         0,1,2,8,9     896       0           loops (15.0 s)
+24  08079F3C  -         -         -         0,1,2,8,9    5120       0           loops (85.7 s)
+25  080798D8  15AA34    -         15AA28    0,1,2,8,9    4352       0           loops (72.9 s)
+26  08079310  15A930    -         15A924    0,1,2,8,9    3136       0           loops (52.5 s)
+27  08078EB4  15A7DC    -         15A7D0    0,1,2,8,9    3024       0           loops (50.6 s)
+28  080789F4  15A6E8    -         15A6DC    0,1,2,8,9    2560       0           loops (42.9 s)
+29  080786D4  15A648    15A664    15A63C    0,1,2,8,9    1536       0           loops (25.7 s)
+30  08078284  15A59C    15A5B4    15A590    0,1,2,6,8    2880       0           loops (48.2 s)
+31  08077DF0  -         -         15A508    0,1,2,8,9    2688       0           loops (45.0 s)
+
+Per channel: order list, patterns, ticks for one pass, loop position (ticks)
+  song 0
+    ch1  tone  0815B45C    9 patterns    3072 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B488   11 patterns    3072 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B4BC    9 patterns    3072 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B4E8   13 patterns    3072 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B524    7 patterns    3072 ticks  loop to entry 0 (tick 0)
+  song 1
+    ch6  noise 0815B764    1 patterns     256 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B6B0    8 patterns    3584 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B6D8    8 patterns    3584 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B700    8 patterns    3584 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B728    1 patterns      64 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B734    7 patterns    3584 ticks  loop to entry 0 (tick 0)
+  song 2
+    ch6  noise 0815B64C   13 patterns    2688 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B578    7 patterns    2688 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B59C    7 patterns    2688 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B5C0    7 patterns    2688 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B5E4   13 patterns    2688 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B620    6 patterns    2688 ticks  loop to entry 0 (tick 0)
+  song 3
+    ch6  noise 0815B278    1 patterns     144 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B2A4    6 patterns    2880 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B2C4    6 patterns    2880 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B2E4    6 patterns    2880 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B304    5 patterns    2880 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B320    1 patterns     144 ticks  loop to entry 0 (tick 0)
+  song 4
+    ch6  noise 0815B9D0    1 patterns     144 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815BA28    8 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815BA50    8 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815BA78    8 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815BAA0    7 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815BAC4    7 patterns    4032 ticks  loop to entry 0 (tick 0)
+  song 5
+    ch2  tone  0815BCBC   13 patterns    4736 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815BCF8   11 patterns    4736 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815BD2C   10 patterns    4736 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815BD5C   10 patterns    4736 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815BD8C   10 patterns    4736 ticks  loop to entry 0 (tick 0)
+  song 6
+    ch0  tone  0815B7F4    5 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B810    5 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B82C    5 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B848    4 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B860    1 patterns     432 ticks  loop to entry 0 (tick 0)
+  song 7
+    ch2  tone  0815B940    2 patterns    2240 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B950    2 patterns    2240 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B960    2 patterns    2240 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B970    1 patterns     320 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B97C    1 patterns     640 ticks  loop to entry 0 (tick 0)
+  song 8
+    ch2  tone  0815B350    5 patterns    1456 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B36C    5 patterns    1456 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B388    5 patterns    1456 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B3A4    1 patterns     224 ticks  loop to entry 0 (tick 0)
+  song 9
+    ch2  tone  0815BDDC    7 patterns    3456 ticks  loop to entry 2 (tick 576)
+    ch0  tone  0815BE00    7 patterns    3456 ticks  loop to entry 2 (tick 576)
+    ch1  tone  0815BE24    7 patterns    3456 ticks  loop to entry 2 (tick 576)
+    ch8  pcm   0815BE48    6 patterns    3456 ticks  loop to entry 1 (tick 576)
+  song 10
+    ch2  tone  0815B3C0    2 patterns     448 ticks  ends (channel reset)
+    ch0  tone  0815B3D0    2 patterns     448 ticks  ends (channel reset)
+    ch1  tone  0815B3B0    2 patterns     448 ticks  ends (channel reset)
+    ch8  pcm   0815B3E0    1 patterns     224 ticks  ends (channel reset)
+    ch9  pcm   0815B3EC    1 patterns     224 ticks  ends (channel reset)
+  song 11
+    ch2  tone  0815B408    2 patterns     308 ticks  ends (channel reset)
+    ch0  tone  0815B418    2 patterns     308 ticks  ends (channel reset)
+    ch1  tone  0815B3F8    2 patterns     308 ticks  ends (channel reset)
+    ch8  pcm   0815B428    1 patterns     175 ticks  ends (channel reset)
+    ch9  pcm   0815B434    1 patterns     196 ticks  ends (channel reset)
+  song 12
+    ch2  tone  0815B8EC    2 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B8FC    2 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B90C    2 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B91C    4 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B934    1 patterns    1728 ticks  loop to entry 0 (tick 0)
+  song 13
+    ch1  tone  0815B888    2 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B898    2 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B8A8    2 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B8B8    1 patterns     216 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B8C4    1 patterns    1728 ticks  loop to entry 0 (tick 0)
+  song 14
+    ch2  tone  0815B78C    2 patterns     448 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B79C    4 patterns    1344 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815B7B4    4 patterns    1344 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B7CC    1 patterns     448 ticks  loop to entry 0 (tick 0)
+  song 15
+    ch6  noise 0815BAE8    1 patterns     108 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815BB2C    9 patterns    3456 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815BB58    9 patterns    3456 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815BB84    9 patterns    3456 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815BBB0    8 patterns    3456 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815BBD8   32 patterns    3456 ticks  loop to entry 0 (tick 0)
+  song 16
+    ch2  tone  0815B9C0    2 patterns     216 ticks  ends (channel reset)
+    ch0  tone  0815B9A0    2 patterns     216 ticks  ends (channel reset)
+    ch1  tone  0815B9B0    2 patterns     216 ticks  ends (channel reset)
+    ch8  pcm   0815B994    1 patterns     216 ticks  ends (channel reset)
+    ch9  pcm   0815B988    1 patterns     216 ticks  ends (channel reset)
+  song 17
+    ch0  tone  0815B1B8   10 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B1E8   12 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B184   11 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B220    8 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B248    8 patterns    4032 ticks  loop to entry 0 (tick 0)
+  song 18
+    ch0  tone  0815B0C4    9 patterns    3456 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B114   10 patterns    3456 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B0F0    7 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B144    4 patterns    1728 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B15C    8 patterns    3456 ticks  loop to entry 0 (tick 0)
+  song 19
+    ch0  tone  0815AFE0   10 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815B010    9 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815B03C   10 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815B06C    9 patterns    4032 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815B098    9 patterns    4032 ticks  loop to entry 0 (tick 0)
+  song 20
+    ch6  noise 0815AFA8    1 patterns     704 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815AEC4    9 patterns    5632 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815AEF0    9 patterns    5632 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815AF1C    9 patterns    5632 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815AF48    8 patterns    5632 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815AF70    8 patterns    5632 ticks  loop to entry 0 (tick 0)
+  song 21
+    ch2  tone  0815AE00   12 patterns    3696 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815ADA4    7 patterns    3696 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815ADC8   12 patterns    3696 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815AE38   11 patterns    3696 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815AE6C   11 patterns    3696 ticks  loop to entry 0 (tick 0)
+  song 22
+    ch0  tone  0815ACE0    7 patterns    3312 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815AD04    7 patterns    3312 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815AD28    7 patterns    3312 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815AD4C    6 patterns    3312 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815AD6C    6 patterns    3312 ticks  loop to entry 0 (tick 0)
+  song 23
+    ch2  tone  0815AC78    3 patterns     896 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815AC8C    3 patterns     896 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815ACA0    3 patterns     896 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815ACB4    2 patterns     896 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815ACC4    2 patterns     896 ticks  loop to entry 0 (tick 0)
+  song 24
+    ch2  tone  0815ABA4   13 patterns    5120 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815ABE0    7 patterns    5120 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815AC04    7 patterns    5120 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815AC28    8 patterns    5120 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815AC50    8 patterns    5120 ticks  loop to entry 0 (tick 0)
+  song 25
+    ch1  tone  0815AA50   10 patterns    4352 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815AA80   12 patterns    4352 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815AAB8   10 patterns    4352 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815AAE8   34 patterns    4352 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815AB78    9 patterns    4352 ticks  loop to entry 0 (tick 0)
+  song 26
+    ch2  tone  0815A94C    8 patterns    3136 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815A974    8 patterns    3136 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815A99C    8 patterns    3136 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815A9C4    7 patterns    3136 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815A9E8   14 patterns    3136 ticks  loop to entry 0 (tick 0)
+  song 27
+    ch2  tone  0815A7EC    9 patterns    3024 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815A818    9 patterns    3024 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815A844    9 patterns    3024 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815A870   27 patterns    3024 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815A8E4   14 patterns    3024 ticks  loop to entry 0 (tick 0)
+  song 28
+    ch0  tone  0815A704    5 patterns    2560 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815A720    5 patterns    2560 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815A73C    5 patterns    2560 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815A7A0   10 patterns    2560 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815A758   16 patterns    2560 ticks  loop to entry 0 (tick 0)
+  song 29
+    ch2  tone  0815A670    5 patterns    1536 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815A68C    5 patterns    1536 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815A6A8    5 patterns    1536 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815A6D0    1 patterns      96 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815A6C4    1 patterns     384 ticks  loop to entry 0 (tick 0)
+  song 30
+    ch6  noise 0815A5C0    2 patterns    1152 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815A5D0    6 patterns    2880 ticks  loop to entry 0 (tick 0)
+    ch0  tone  0815A5F0    6 patterns    2880 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815A610    6 patterns    2880 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815A630    1 patterns     576 ticks  loop to entry 0 (tick 0)
+  song 31
+    ch0  tone  0815A574    1 patterns     448 ticks  loop to entry 0 (tick 0)
+    ch2  tone  0815A568    1 patterns    2688 ticks  loop to entry 0 (tick 0)
+    ch1  tone  0815A580    2 patterns    2688 ticks  loop to entry 0 (tick 0)
+    ch8  pcm   0815A518    4 patterns     896 ticks  loop to entry 0 (tick 0)
+    ch9  pcm   0815A530   12 patterns    2688 ticks  loop to entry 0 (tick 0)
+
+Sound effects (SfxTable 0815A1FC, 65 entries; Snd_PlaySfx(n))
+--------------------------------------------------------------------------------------
+ 0  Sfx_StartPcmB (ch11, FIFO B)   0815A16F    3 bytes  samples 26
+ 1  Sfx_StartPcmA (ch10, FIFO A)   0815A172    3 bytes  samples 15
+ 2  Sfx_StartPcmA (ch10, FIFO A)   0815A175    3 bytes  samples 16
+ 3  Sfx_StartPcmB (ch11, FIFO B)   0815A178    3 bytes  samples 17
+ 4  Sfx_StartPcmA (ch10, FIFO A)   0815A17B    3 bytes  samples 18
+ 5  Sfx_StartPcmB (ch11, FIFO B)   0815A17E    3 bytes  samples 19
+ 6  Sfx_StartPcmB (ch11, FIFO B)   0815A181    3 bytes  samples 20
+ 7  Sfx_StartPcmA (ch10, FIFO A)   0815A184    3 bytes  samples 21
+ 8  Sfx_StartPcmA (ch10, FIFO A)   0815A187    3 bytes  samples 22
+ 9  Sfx_StartPcmB (ch11, FIFO B)   0815A18A    3 bytes  samples 23
+10  Sfx_StartPcmB (ch11, FIFO B)   0815A18D    3 bytes  samples 24
+11  Sfx_StartPcmA (ch10, FIFO A)   0815A1A8    3 bytes  samples 6
+12  Sfx_StartPcmA (ch10, FIFO A)   0815A1AB    3 bytes  samples 13
+13  Sfx_StartPcmB (ch11, FIFO B)   0815A1AE    3 bytes  samples 1
+14  Sfx_StartPcmB (ch11, FIFO B)   0815A1B1    3 bytes  samples 25
+15  Sfx_StartPcmB (ch11, FIFO B)   0815A190    3 bytes  samples 9
+16  Sfx_StartPcmB (ch11, FIFO B)   0815A193    3 bytes  samples 2
+17  Sfx_StartPcmA (ch10, FIFO A)   0815A196    3 bytes  samples 14
+18  Sfx_StartPcmA (ch10, FIFO A)   0815A199    3 bytes  samples 8
+19  Sfx_StartPcmB (ch11, FIFO B)   0815A19C    3 bytes  samples 12
+20  Sfx_StartPcmB (ch11, FIFO B)   0815A19F    3 bytes  samples 7
+21  Sfx_StartPcmA (ch10, FIFO A)   0815A1A5    3 bytes  samples 11
+22  Sfx_StartPcmA (ch10, FIFO A)   0815A1A2    3 bytes  samples 10
+23  Sfx_StartPcmB (ch11, FIFO B)   0815A1B4    3 bytes  samples 3
+24  Sfx_StartPcmA (ch10, FIFO A)   0815A1B7    3 bytes  samples 4
+25  Sfx_StartPcmB (ch11, FIFO B)   0815A1BA    3 bytes  samples 5
+26  Sfx_StartSq1  (ch3, SQ1)       0815A05E   17 bytes  3 notes, 32 ticks
+27  Sfx_StartSq1  (ch3, SQ1)       0815A06F   17 bytes  5 notes, 24 ticks
+28  Sfx_StartSq1  (ch3, SQ1)       0815A0BA   25 bytes  12 notes, 60 ticks
+29  Sfx_StartSq1  (ch3, SQ1)       0815A0FF   16 bytes  3 notes, 27 ticks
+30  Sfx_StartSq1  (ch3, SQ1)       0815A14F   32 bytes  15 notes, 32 ticks
+31  Sfx_StartSq1  (ch3, SQ1)       0815A10F   26 bytes  7 notes, 68 ticks
+32  Sfx_StartWave (ch5, WAVE)      0815A129   38 bytes  7 notes, 63 ticks
+33  Sfx_StartWave (ch5, WAVE)      0815A0D3   44 bytes  11 notes, 66 ticks
+34  Sfx_StartWave (ch5, WAVE)      0815A080   27 bytes  1 notes, 4 ticks
+35  Sfx_StartWave (ch5, WAVE)      0815A09B   31 bytes  2 notes, 8 ticks
+36  Sfx_StartSq1  (ch3, SQ1)       0815A040   15 bytes  1 notes, 16 ticks
+37  Sfx_StartSq1  (ch3, SQ1)       0815A04F   15 bytes  1 notes, 16 ticks
+38  Sfx_StartWave (ch5, WAVE)      0815A018   40 bytes  1 notes, 60 ticks
+39  Sfx_StartPcmA (ch10, FIFO A)   0815A1BD    3 bytes  samples 27
+40  Sfx_StartPcmA (ch10, FIFO A)   0815A1C0    3 bytes  samples 28
+41  Sfx_StartPcmA (ch10, FIFO A)   0815A1C3    3 bytes  samples 29
+42  Sfx_StartPcmB (ch11, FIFO B)   0815A1C6    3 bytes  samples 30
+43  Sfx_StartPcmB (ch11, FIFO B)   0815A1C9    3 bytes  samples 31
+44  Sfx_StartPcmB (ch11, FIFO B)   0815A1CC    3 bytes  samples 32
+45  Sfx_StartPcmB (ch11, FIFO B)   0815A1CF    3 bytes  samples 33
+46  Sfx_StartPcmB (ch11, FIFO B)   0815A1D2    3 bytes  samples 34
+47  Sfx_StartWave (ch5, WAVE)      08159FBB   29 bytes  1 notes, 6 ticks
+48  Sfx_StartWave (ch5, WAVE)      08159FD8   32 bytes  2 notes, 10 ticks
+49  Sfx_StartWave (ch5, WAVE)      08159FF8   32 bytes  2 notes, 28 ticks
+50  Sfx_StartPcmA (ch10, FIFO A)   0815A1D5    3 bytes  samples 35
+51  Sfx_StartPcmA (ch10, FIFO A)   0815A1D8    3 bytes  samples 36
+52  Sfx_StartPcmA (ch10, FIFO A)   0815A1DB    3 bytes  samples 37
+53  Sfx_StartPcmB (ch11, FIFO B)   0815A1DE    3 bytes  samples 38
+54  Sfx_StartPcmB (ch11, FIFO B)   0815A1E1    3 bytes  samples 39
+55  Sfx_StartWave (ch5, WAVE)      08159F65   32 bytes  1 notes, 30 ticks
+56  Sfx_StartWave (ch5, WAVE)      08159F07   52 bytes  13 notes, 80 ticks
+57  Sfx_StartPcmA (ch10, FIFO A)   0815A1E4    3 bytes  samples 40
+58  Sfx_StartPcmA (ch10, FIFO A)   0815A1E7    3 bytes  samples 41
+59  Sfx_StartSq1  (ch3, SQ1)       08159EF4   19 bytes  1 notes, 16 ticks
+60  Sfx_StartWave (ch5, WAVE)      08159F3B   42 bytes  5 notes, 64 ticks
+61  Sfx_StartPcmB (ch11, FIFO B)   0815A1F0    9 bytes  samples 44,45,46,47,48,49
+62  Sfx_StartWave (ch5, WAVE)      08159F85   54 bytes  1 notes, 71 ticks
+63  Sfx_StartPcmA (ch10, FIFO A)   0815A1EA    3 bytes  samples 42
+64  Sfx_StartPcmA (ch10, FIFO A)   0815A1ED    3 bytes  samples 43
+
+Usage by type: PCM A 22, PCM B 22, SQ1 9, WAVE 12.  No sfx uses SQ2 or noise.
+
+Sample table (08077 5E4, 153 x {header, Timer reload}); song index = entry - 49
+--------------------------------------------------------------------------------------
+entry  music  header    size   reload   rate(Hz)
+   0       -  080F6DF4   3536  FC00   16384.0
+   1       -  080F7BD4   8496  FC00   16384.0
+   2       -  080F9D14   3008  FC00   16384.0
+   3       -  080FA8E4   3328  FC00   16384.0
+   4       -  080FB5F4   3200  FC00   16384.0
+   5       -  080FC284   2096  FC00   16384.0
+   6       -  080FC284   2096  F82F    8384.4
+   7       -  080FCAC4   4432  FC00   16384.0
+   8       -  080FDC24   7808  FC00   16384.0
+   9       -  080FFAB4   3248  FC00   16384.0
+  10       -  080FFAB4   3248  FD85   26420.8
+  11       -  08100774    832  FC00   16384.0
+  12       -  08100AC4   8544  FC00   16384.0
+  13       -  08102C34   1504  FC00   16384.0
+  14       -  08103224   1856  FC00   16384.0
+  15       -  08103224   1856  FA3F   11389.8
+  16       -  08103974  13824  FC00   16384.0
+  17       -  08106F84   7792  FC00   16384.0
+  18       -  08108E04  35856  FC00   16384.0
+  19       -  08111A24   7264  FC00   16384.0
+  20       -  08113694   4768  FC00   16384.0
+  21       -  08114944   7296  FC00   16384.0
+  22       -  081165D4   8368  FC00   16384.0
+  23       -  08118694  13568  FC00   16384.0
+  24       -  080F6DF4   3536  FD85   26420.8
+  25       -  0811BBA4   2240  FC00   16384.0
+  26       -  0811C474   3776  FCF0   21399.5
+  27       -  0811D344   5680  FCF0   21399.5
+  28       -  0811E984   4512  FCF0   21399.5
+  29       -  08120974   6544  FD50   24385.5
+  30       -  08120974   6544  FC00   16384.0
+  31       -  08122314   4192  FC00   16384.0
+  32       -  08123384   3280  FC00   16384.0
+  33       -  0811FB34   3632  FC00   16384.0
+  34       -  08124064  25392  FC00   16384.0
+  35       -  0812A3A4  25808  FC00   16384.0
+  36       -  08130884  21792  FC00   16384.0
+  37       -  08135DB4   2672  FC9F   19395.6
+  38       -  08136834   9104  FC9F   19395.6
+  39       -  08138BD4   7408  FC00   16384.0
+  40       -  0813A8D4   7616  FCC9   20385.4
+  41       -  0813C6A4  20800  FC00   16384.0
+  42       -  081417F4  29856  FC00   16384.0
+  43       -  0814C394   9024  FC70   18396.1
+  44       -  0814C394   9024  FCA3   19485.7
+  45       -  0814C394   9024  FCD4   20661.6
+  46       -  0814C394   9024  FD01   21873.8
+  47       -  0814C394   9024  FD2C   23173.0
+  48       -  0814C394   9024  FD55   24564.0
+  49       1  08148CA4   1840  FC00   16384.0
+  50       2  08148CA4   1840  FCF0   21399.5
+  51       3  08148CA4   1840  F5BC    6384.0
+  52       4  081493E4   2240  FC00   16384.0
+  53       5  08149CB4   9936  FC00   16384.0
+  54       6  0814E6E4   2048  FC00   16384.0
+  55       7  0814EEF4   4096  FC00   16384.0
+  56       8  0814FF04   1184  FC00   16384.0
+  57       9  0814FF04   1184  FAB6   12390.9
+  58      10  081521D4   2032  FC00   16384.0
+  59      11  081529D4   4736  FC00   16384.0
+  60      12  081529D4   4736  F2E5    5000.7
+  61      13  08158F94   3920  FCF0   21399.5
+  62      14  081503B4   7696  F800    8192.0
+  63      15  081503B4   7696  F9A7   10324.4
+  64      16  081503B4   7696  FAAA   12282.0
+  65      17  081503B4   7696  FAF6   13005.6
+  66      18  081503B4   7696  FB3F   13785.7
+  67      19  081503B4   7696  FB83   14601.6
+  68      20  081503B4   7696  FBC4   15477.1
+  69      21  081503B4   7696  FC00   16384.0
+  70      22  081503B4   7696  FC3A   17367.7
+  71      23  081503B4   7696  FC70   18396.1
+  72      24  081503B4   7696  FCA3   19485.7
+  73      25  081503B4   7696  FCD4   20661.6
+  74      26  081503B4   7696  FD2C   23173.0
+  75      27  081503B4   7696  FD01   21873.8
+  76      28  081503B4   7696  FD55   24564.0
+  77      29  081503B4   7696  FD7B   26011.2
+  78      30  081503B4   7696  FDA0   27594.1
+  79      31  081503B4   7696  FDE2   30954.3
+  80      32  081503B4   7696  FE00   32768.0
+  81      33  08153C64   4864  F67C    6887.2
+  82      34  08153C64   4864  F34C    5159.0
+  83      35  08153C64   4864  F403    5466.7
+  84      36  08153C64   4864  F551    6134.3
+  85      37  08153C64   4864  F786    7731.4
+  86      38  08153C64   4864  F800    8192.0
+  87      39  08153C64   4864  F873    8679.4
+  88      40  08153C64   4864  F8DF    9193.0
+  89      41  08153C64   4864  F946    9742.9
+  90      42  08153C64   4864  F9A6   10318.1
+  91      43  08153C64   4864  FA02   10936.9
+  92      44  08153C64   4864  FA58   11586.5
+  93      45  08153C64   4864  FAA9   12273.0
+  94      46  08153C64   4864  FAF6   13005.6
+  95      47  08153C64   4864  FB3F   13785.7
+  96      48  08153C64   4864  FB83   14601.6
+  97      49  08153C64   4864  FBC3   15462.9
+  98      50  08153C64   4864  FC00   16384.0
+  99      51  08153C64   4864  FC3A   17367.7
+ 100      52  08153C64   4864  FC70   18396.1
+ 101      53  08153C64   4864  FCD4   20661.6
+ 102      54  08153C64   4864  FDA0   27594.1
+ 103      55  08153C64   4864  FD01   21873.8
+ 104      56  08153C64   4864  FD2C   23173.0
+ 105      57  08154F74   7600  FB83   14601.6
+ 106      58  08154F74   7600  FBC4   15477.1
+ 107      59  08154F74   7600  FC00   16384.0
+ 108      60  08154F74   7600  FC3A   17367.7
+ 109      61  08154F74   7600  FC70   18396.1
+ 110      62  08154F74   7600  FCA3   19485.7
+ 111      63  08154F74   7600  FCD4   20661.6
+ 112      64  08154F74   7600  FD55   24564.0
+ 113      65  08154F74   7600  FD7B   26011.2
+ 114      66  08154F74   7600  FD01   21873.8
+ 115      67  08154F74   7600  FD2C   23173.0
+ 116      68  08154F74   7600  FDA0   27594.1
+ 117      69  08154F74   7600  FDC2   29228.6
+ 118      70  08154F74   7600  FE00   32768.0
+ 119      71  08154F74   7600  FEAB   49200.0
+ 120      72  08156D34   8784  F5EC    6502.8
+ 121      73  08156D34   8784  F706    7300.8
+ 122      74  08156D34   8784  F800    8192.0
+ 123      75  08156D34   8784  F873    8679.4
+ 124      76  08156D34   8784  F8E0    9198.0
+ 125      77  08156D34   8784  F946    9742.9
+ 126      78  08156D34   8784  F9A7   10324.4
+ 127      79  08156D34   8784  FA02   10936.9
+ 128      80  08156D34   8784  FA58   11586.5
+ 129      81  08156D34   8784  FAAA   12282.0
+ 130      82  08156D34   8784  FAF6   13005.6
+ 131      83  08156D34   8784  FB3F   13785.7
+ 132      84  08156D34   8784  FB83   14601.6
+ 133      85  08156D34   8784  FBC4   15477.1
+ 134      86  08156D34   8784  FC00   16384.0
+ 135      87  08156D34   8784  FC3A   17367.7
+ 136      88  08156D34   8784  FC70   18396.1
+ 137      89  08156D34   8784  FCA3   19485.7
+ 138      90  08156D34   8784  FD01   21873.8
+ 139      91  08156D34   8784  FD2C   23173.0
+ 140      92  0814C394   9024  F551    6134.3
+ 141      93  0814C394   9024  F67B    6884.4
+ 142      94  0814C394   9024  F786    7731.4
+ 143      95  0814C394   9024  F7FF    8188.0
+ 144      96  0814C394   9024  F8DF    9193.0
+ 145      97  0814C394   9024  F945    9737.2
+ 146      98  0814C394   9024  F9A6   10318.1
+ 147      99  0814C394   9024  FA02   10936.9
+ 148     100  0814C394   9024  FA58   11586.5
+ 149     101  0814C394   9024  FAA9   12273.0
+ 150     102  0814C394   9024  FB3E   13774.4
+ 151     103  0814C394   9024  FBC3   15462.9
+ 152     104  0814C394   9024  FC00   16384.0
+(music sample numbers in the streams are 1-based: "smp n" = entry 48+n)
+
+Instrument tables (INSTR n / CC n; entries past the highest index used are unused)
+--------------------------------------------------------------------------------------
+  0815A59C   6 entries, highest used 5, songs [30]
+      0 08077E43  DETUNE 00; ARP_INLINE 000c00cb; ENV_SEQ c1094400; REST_ENV 43; DUTY_25; VIBRATO 040104
+      1 08077E57  ARP_OFF; ENV_SEQ f104a02c4700; REST_ENV 43; DUTY_50
+      2 08077E63  DETUNE fe; ARP_OFF; ENV_SEQ 50302700; REST_ENV 23; DUTY_50
+      3 08077E6F  ARP_INLINE 18180ccb; ENV f2; REST_ENV 43; WAVE_INLINE 000000cdefffffff048cffffffffffff
+      4 08077E8A  ARP 01; ENV f1; REST_ENV 43; DUTY_12
+      5 08077E92  ARP 02; ENV f1; REST_ENV 43; DUTY_12
+  0815A648   7 entries, highest used 6, songs [29]
+      0 080782DF  ENV_SEQ f10c4400; DUTY_50; VIBRATO 060104
+      1 080782EA  ARP_OFF; ENV_SEQ f104a02c4700; REST_ENV 43; DUTY_25; VIBRATO 0c0202
+      2 080782FA  ARP_OFF; ENV_SEQ f102c000; REST_ENV 43; DUTY_25
+      3 08078309  ARP_INLINE 0ccb; ENV f2; REST_ENV 43; WAVE_INLINE 000000cdefffffff048cffffffffffff
+      4 08078322  ARP 01; ENV f1; REST_ENV 43; DUTY_12
+      5 0807832A  ARP 02; ENV f1; REST_ENV 43; DUTY_12
+      6 08078304  ARP_OFF; ENV f1; DUTY_50
+  0815A6E8   7 entries, highest used -1, songs [28]
+      0 0807872F  ENV_SEQ f10c4400; DUTY_50; VIBRATO 060104
+      1 0807873A  ARP_OFF; ENV f0; REST_ENV 67; VIBRATO 0c0202
+      2 08078744  ARP_OFF; ENV_SEQ f102c000; REST_ENV 43; DUTY_25
+      3 08078753  ARP_INLINE 0c00cb; ENV f2; REST_ENV 43; WAVE_INLINE 000000cdefffffff048cffffffffffff
+      4 0807876D  ARP 01; ENV f1; REST_ENV 43; DUTY_12
+      5 08078775  ARP 02; ENV f1; REST_ENV 43; DUTY_12
+      6 0807874E  ARP_OFF; ENV f1; DUTY_50
+  0815A7DC   4 entries, highest used 3, songs [27]
+      0 08078A4F  ARP_OFF; ENV a0; REST_ENV 55; DUTY_50; VIBRATO 0e0104
+      1 08078A5A  ARP_INLINE 18180ccb; ENV f2; REST_ENV 43; WAVE_INLINE ffffffffffffffff0000000000ffffff
+      2 08078A75  ARP 01; ENV f1; REST_ENV 54; DUTY_12
+      3 08078A7D  ARP 02; ENV f1; REST_ENV 54; DUTY_12
+  0815A930   7 entries, highest used 6, songs [26]
+      0 08078F0F  ENV_SEQ f10c4400; DUTY_50; VIBRATO 060104
+      1 08078F1A  ARP_OFF; ENV a0; REST_ENV 45; VIBRATO 0c0104; DUTY_25
+      2 08078F25  ARP_OFF; ENV_SEQ f102c000; REST_ENV 43; DUTY_25
+      3 08078F37  ARP_INLINE 180c00cb; ENV f1; REST_ENV 43; WAVE_INLINE 000000cdefffffff048cffffffffffff
+      4 08078F52  ARP 01; ENV_SEQ f1058000; REST_ENV 44; DUTY_12
+      5 08078F5D  ARP 02; ENV_SEQ f1058000; REST_ENV 44; DUTY_12
+      6 08078F2F  ARP_INLINE 0c00cb; ENV a1; DUTY_25
+  0815AA34   7 entries, highest used 3, songs [25]
+      0 0807936B  ENV_SEQ f10c4400; DUTY_50; VIBRATO 060104
+      1 08079376  ARP_OFF; ENV_SEQ f020f7408000; REST_ENV 45; VIBRATO 0c0104; DUTY_25
+      2 08079386  ARP_OFF; ENV_SEQ f102c000; REST_ENV 43; DUTY_25
+      3 08079398  ARP_INLINE 180c00cb; ENV_SEQ f1084000; REST_ENV 43; DUTY_50
+      4 080793A6  ARP 01; ENV_SEQ f1058000; REST_ENV 44; DUTY_12
+      5 080793B1  ARP 02; ENV_SEQ f1058000; REST_ENV 44; DUTY_12
+      6 08079390  ARP_INLINE 0c00cb; ENV a1; DUTY_25
+  0815AD98   3 entries, highest used 2, songs [21]
+      0 0807A910  ARP_INLINE 000c00cb; ENV_SEQ 91045700; DUTY_12
+      1 0807A91C  ARP 01; ENV_SEQ f1048400; DUTY_25
+      2 0807A925  ARP 02; ENV_SEQ f1048400; DUTY_25
+  0815AEAC   6 entries, highest used 5, songs [20]
+      0 0807AD09  ARP_INLINE 18180ccb; ENV f2; WAVE_INLINE 63100000000001369ceffffffffffec9; VIBRATO 0a0205
+      1 0807AD26  ARP_INLINE 000407ca; ENV_SEQ e1056700; DUTY_50
+      2 0807AD32  ARP_INLINE 000307ca; ENV_SEQ e1056700; DUTY_50
+      3 0807AD3E  ARP_INLINE 000508ca; ENV_SEQ e1056700; DUTY_50
+      4 0807AD4A  ENV_SEQ a1055700; DUTY_12
+      5 0807AD51  ARP_OFF; ENV d1; DUTY_50
+  0815AFC8   6 entries, highest used 6, songs [19]
+      0 0807B965  ARP_OFF; ENV_SEQ d1046700; DUTY_50; VIBRATO 090204
+      1 0807B971  ARP 00; ENV f2; DUTY_50
+      2 0807B977  ARP 01; ENV f2; DUTY_50
+      3 0807B97D  ARP 02; ENV f2; DUTY_50
+      4 0807B983  ARP 03; ENV f2; DUTY_50
+      5 0807B989  ARP 04; ENV f2; DUTY_50
+  0815B290   5 entries, highest used 4, songs [3]
+      0 0807D394  DETUNE 00; ENV 80; REST_ENV 54; VIBRATO 1b0204; DUTY_25
+      1 0807D3AC  DETUNE 00; ARP_OFF; ENV_SEQ f11261124200; DUTY_25
+      2 0807D3B8  ARP 01; ENV f1; REST_ENV 54; WAVE_INLINE bdffacfffc5200279cdfdcb77bcdadc9
+      3 0807D3D0  ARP 02; ENV f1; REST_ENV 54; WAVE_INLINE bdffacfffc5200279cdfdcb77bcdadc9
+      4 0807D3A0  DETUNE fe; ENV 30; REST_ENV 34; VIBRATO 040104; DUTY_50
+  0815B338   6 entries, highest used 5, songs [8, 10, 11]
+      0 0807D9EB  DETUNE 00; ARP_INLINE 000c00cb; ENV_SEQ c1094400; REST_ENV 43; DUTY_25; VIBRATO 040104
+      1 0807D9FF  ARP_OFF; ENV_SEQ f104a02c4700; REST_ENV 43; DUTY_50; VIBRATO 0e0204
+      2 0807DA0F  DETUNE fe; ARP_OFF; ENV_SEQ 50302700; REST_ENV 23; DUTY_50
+      3 0807DA1B  ARP_INLINE 18180ccb; ENV f2; REST_ENV 43; WAVE_INLINE 000000cdefffffff048cffffffffffff
+      4 0807DA36  ARP 01; ENV f1; REST_ENV 43; DUTY_12
+      5 0807DA3E  ARP 02; ENV f1; REST_ENV 43; DUTY_12
+  0815B44C   4 entries, highest used -1, songs [0]
+      0 0807DF76  ARP_OFF; ENV a0; REST_ENV 55; DUTY_50; VIBRATO 0e0104
+      1 0807DF81  ARP_INLINE 18180ccb; ENV f2; REST_ENV 43; WAVE_INLINE ffffffffffffffff0000000000ffffff
+      2 0807DF9C  ARP 01; ENV f1; REST_ENV 54; DUTY_12
+      3 0807DFA4  ARP 02; ENV f1; REST_ENV 54; DUTY_12
+  0815B554   9 entries, highest used 8, songs [2]
+      0 0807E6F4  ENV_SEQ f1046100; DUTY_12; ARP_INLINE 180c00cb
+      1 0807E700  GLIDE_OFF; ENV_SEQ d0039200; ARP_INLINE 000407ca; DUTY_25
+      2 0807E724  WAVE_INLINE 0248acfffc5300279cdddcb77bcdddc9; ARP_INLINE 0c0700ca
+      3 0807E73B  WAVE_INLINE 0248acfffc5300279cdddcb77bcdddc9; ARP_INLINE 0c0900ca
+      4 0807E752  WAVE_INLINE 0248acfffc5300279cdddcb77bcdddc9; ARP_INLINE 0c0800ca
+      5 0807E71A  ENV_SEQ f204a2d1d60c00
+      6 0807E769  ARP_OFF; WAVE_INLINE 202468aceca864202468a86420246864
+      7 0807E77C  ARP_OFF; ENV 51; DUTY_50; GLIDE fe
+      8 0807E70D  GLIDE_OFF; ENV_SEQ d0039200; ARP_INLINE 000307ca; DUTY_25
+  0815B688  10 entries, highest used 9, songs [1]
+      0 0807ECCB  ENV_SEQ f1046100; DUTY_12; ARP_INLINE 180c00cb
+      1 0807ECD7  ENV_SEQ d0039200; ARP_INLINE 000407ca; DUTY_25
+      2 0807ECE3  ENV_SEQ d0039200; ARP_INLINE 000307ca; DUTY_25
+      6 0807ECEF  ENV_SEQ f204a2d1d60c00
+      9 0807ECF9  ARP_INLINE 0c00cb; ENV f1; DUTY_25
+  0815B77C   4 entries, highest used 2, songs [14]
+      0 0807F1E8  ARP_OFF; ENV_SEQ f107a038a700; REST_ENV 57; DUTY_25; VIBRATO 0e0104
+      1 0807F1F8  ARP_INLINE 180c00cb; ENV f2; REST_ENV 43; WAVE_INLINE ffffffffffffffff0000000000ffffff
+      2 0807F213  ARP_INLINE 000004040707ca; ENV f1; REST_ENV 54; WAVE_INLINE fedcba987654321ffedcba987654321f
+      3 0807F231  ARP_INLINE 000003030707ca; ENV f1; REST_ENV 54; WAVE_INLINE fedcba987654321ffedcba987654321f
+  0815B7EC   2 entries, highest used 1, songs [6]
+      0 0807F413  ENV_SEQ c1093700; DUTY_25; ARP_INLINE 000c00cb
+      1 0807F41F  ARP 01; ENV f1; REST_ENV 54; DUTY_12
+  0815B878   4 entries, highest used -1, songs [13]
+      0 0807F718  ARP_OFF; ENV a0; REST_ENV 55; DUTY_50; VIBRATO 0e0104
+      1 0807F723  ARP_INLINE 18180ccb; ENV f2; REST_ENV 43; WAVE_INLINE ffffffffffffffff0000000000ffffff
+      2 0807F73E  ARP 01; ENV f1; REST_ENV 54; DUTY_12
+      3 0807F746  ARP 02; ENV f1; REST_ENV 54; DUTY_12
+  0815B8DC   4 entries, highest used 2, songs [12]
+      0 0807FAFF  ARP_OFF; ENV a0; REST_ENV 55; DUTY_50; VIBRATO 0e0104
+      1 0807FB0A  ARP_INLINE 18180ccb; ENV f2; REST_ENV 43; WAVE_INLINE ffffffffffffffff0000000000ffffff
+      2 0807FB25  ARP 01; ENV_SEQ f1093000; DUTY_12
+      3 0807FB2E  ARP 02; ENV_SEQ f1093000; DUTY_12
+  0815B9E8  16 entries, highest used 15, songs [4]
+      4 080804B1  ARP 01; ENV f1; IGNORED; IGNORED; IGNORED; REST_ENV 44; DUTY_25
+      5 080804BC  ARP 02; ENV f1; IGNORED; IGNORED; IGNORED; REST_ENV 44; DUTY_25
+      6 0808046B  ARP_INLINE 0c00cb; ENV_SEQ f105b01bb700; REST_ENV 55; VIBRATO 120204; DUTY_50
+      9 0808047E  WAVE_INLINE b740047bcdfffedc02468abdfdba6420; ARP_INLINE 180ccb; ENV f1
+     12 08080496  ARP_INLINE 18180ccb; ENV f2; REST_ENV 43; WAVE_INLINE ffffffffffffffff0000000000ffffff
+     15 08080459  ARP_OFF; ENV_SEQ af24f01bf7484000; REST_ENV 47; VIBRATO 120204; DUTY_25
+  0815BB00  11 entries, highest used 10, songs [15]
+      4 08080CFE  ARP 01; ENV f1; WAVE_INLINE fedcba987654321ffedcba987654321f
+      5 08080D14  ARP 02; ENV f1; WAVE_INLINE fedcba987654321ffedcba987654321f
+      8 08080CE2  ARP_INLINE 24180c0c240ccb; ENV a1; WAVE_INLINE 63100000000001369ceffffffffffec9
+      9 08080D2A  ARP 01; ENV_SEQ a103a0034100; WAVE_INLINE fedcba987654321ffedcba987654321f
+     10 08080D45  ARP 02; ENV_SEQ a103a0034100; WAVE_INLINE fedcba987654321ffedcba987654321f
+  0815BC6C  14 entries, highest used 13, songs [5]
+      4 0808139A  ARP 01; ENV_SEQ f2086600; REST_ENV 54; DUTY_25
+      5 080813A5  ARP 02; ENV_SEQ f2086600; REST_ENV 54; DUTY_25
+      6 080813B9  ARP_OFF; ENV f1; REST_ENV 54; DUTY_25
+      9 080813B0  ARP_OFF
+     12 0808137F  ARP_INLINE 18180ccb; ENV f2; REST_ENV 43; WAVE_INLINE ffffffffffffffff0000000000ffffff
+     13 08081374  ARP_OFF; ENV a0; REST_ENV 55; DUTY_50; VIBRATO 100204
+  0815BDC8   5 entries, highest used 4, songs [9]
+      0 08081DB4  ARP_INLINE 180ccb; ENV f2; REST_ENV 43; WAVE_INLINE ffffffffffffffff0000000000ffffff
+      1 08081DCE  ARP 01; ENV f1; REST_ENV 54; DUTY_12
+      2 08081D93  ARP_OFF; ENV f2; DUTY_50
+      3 08081D98  ARP_OFF; ENV d0; REST_ENV 55; DUTY_12; VIBRATO 090104
+      4 08081DA3  ARP_INLINE 0000010102cb; ENV d0; REST_ENV 55; DUTY_12; VIBRATO 090104
+
+Drum tables (noise track byte n -> entry n-1)
+--------------------------------------------------------------------------------------
+  0815A5B4  3 entries, songs [4, 15, 30]
+      1 08077E9A  ENV 61; NOISE_7; LEN 48; NNOTE 0
+      2 08077EA0  ENV 82; NOISE_7; LEN 48; NNOTE 0
+      3 08077EA6  ENV 61; NOISE_7; LEN 2; NNOTE 0; NNOTE 0; LEN 48; NNOTE 0
+  0815A664  3 entries, songs [29]
+      1 08078332  ENV 61; NOISE_7; LEN 48; NNOTE 0
+      2 08078338  ENV 82; NOISE_7; LEN 48; NNOTE 0
+      3 0807833E  ENV 61; NOISE_7; LEN 2; NNOTE 0; NNOTE 0; LEN 48; NNOTE 0
+  0815AF98  4 entries, songs [20]
+      1 0807B89F  ENV 61; LEN 48; NNOTE 0
+      2 0807B8A4  ENV 82; LEN 48; NNOTE 0
+      3 0807B8A9  ENV 61; LEN 2; NNOTE 0; NNOTE 0; LEN 48; NNOTE 0
+      4 0807B8B1  ENV_SEQ 51011100; LEN 48; NNOTE 1
+  0815B270  2 entries, songs [3]
+      1 0807D35C  ENV_SEQ f0016100; NOISE_7; LEN 48; NNOTE 0
+      2 0807D365  ENV_SEQ f0018300; NOISE_7; LEN 48; NNOTE 0
+  0815B640  3 entries, songs [2]
+      1 0807EC02  ENV 61; NOISE_7; LEN 48; NNOTE 0
+      2 0807EC08  ENV 63; NOISE_7; LEN 48; NNOTE 0
+      3 0807EC0E  ENV 61; NOISE_7; LEN 2; NNOTE 0; NNOTE 0; LEN 48; NNOTE 0
+  0815B758  3 entries, songs [1]
+      1 0807F14F  ENV_SEQ d1016100; NOISE_15; LEN 48; NNOTE 0
+      2 0807F158  ENV 63; NOISE_15; LEN 48; NNOTE 0
+      3 0807F15E  ENV 61; NOISE_15; LEN 2; NNOTE 0; NNOTE 0; LEN 48; NNOTE 0
+
+Arpeggio tables (ARP n)
+--------------------------------------------------------------------------------------
+  0815A508 songs [31]         12 0 hold | 0 4 7 loop | 0 3 7 loop | 0 5 9 loop
+  0815A590 songs [30]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815A63C songs [29]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815A6DC songs [28]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815A7D0 songs [27]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815A924 songs [26]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815AA28 songs [25]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815ACD4 songs [22]         -> 00000000 ? | 0 0 0 3 3 3 7 7 7 loop | 0 0 0 4 4 4 7 7 7 loop
+  0815AD8C songs [21]         12 0 hold | 7 7 0 0 4 4 loop | 7 7 0 0 3 3 loop
+  0815AEA0 songs [20]         12 0 hold | 214 0 0 4 4 7 7 loop | 214 0 0 3 7 7 loop
+  0815AFB4 songs [19]         0 4 4 7 7 loop | 0 3 3 7 7 loop | 0 3 3 8 8 loop | 0 3 3 9 9 loop | 0 3 3 10 10 loop
+  0815B284 songs [3]          12 0 hold | 12 12 16 16 19 19 loop | 12 12 15 15 19 19 loop
+  0815B32C songs [8, 10, 11]  12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815B440 songs [0]          12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815B548 songs [2]          12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 3 7 7 loop
+  0815B770 songs [14]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 3 7 7 loop
+  0815B7E0 songs [6]          12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815B86C songs [13]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 3 7 7 loop
+  0815B8D0 songs [12]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815B9DC songs [4]          12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+  0815BAF4 songs [15]         12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 3 7 7 loop
+  0815BC60 songs [5]          12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 3 7 7 loop
+  0815BDBC songs [9]          12 0 hold | 0 0 4 4 7 7 loop | 0 0 3 7 7 loop
+
+Command usage (all reachable streams)
+--------------------------------------------------------------------------------------
+  tone streams       ARP 43, ARP_INLINE 85, ARP_OFF 38, CH_TRANSPOSE 149, DETUNE 18, DUTY_12 13, DUTY_25 47, DUTY_50 63, END 21, ENV 77, ENV_SEQ 116, GLIDE 18, GLIDE_OFF 2, INSTR 2470, LEN 3256, LENGTH 245, NEXT 612, NOTE 14149, NOTE_SEQ2 660, NOTE_SEQ3 64, REST 1632, REST_ENV 93, VIBRATO 83, VIB_OFF 1, WAIT 7190, WAVE_INLINE 49
+  instrument macros  ARP 39, ARP_INLINE 40, ARP_OFF 30, DETUNE 7, DUTY_12 28, DUTY_25 28, DUTY_50 30, ENV 65, ENV_SEQ 48, GLIDE 1, GLIDE_OFF 2, IGN_00 2, IGN_09 2, IGN_67 2, REST_ENV 69, VIBRATO 25, WAVE_INLINE 28
+  noise tracks       DRUM 412, LEN 19, NEXT 20, WAIT 241
+  drum macros        END 18, ENV 14, ENV_SEQ 4, LEN 23, NNOTE 28, NOISE_15 3, NOISE_7 11
+  pcm streams        END 44, HOLD 44, LEN 1050, LENGTH 82, NEXT 421, SAMPLE 7785, STOP 98, WAIT 7285
+
+Raw tone note bytes range 0-92 (C-1-G#6) before transposition.
+
+Unreferenced data
+--------------------------------------------------------------------------------------
+  see the "@ unreferenced" blocks in ajg_ast_data.s: unused patterns at 08079FF8,
+  0807A132, 0807A222, 0807A411 (tone) and 0807A35B (noise/pcm-like), unused drum
+  macros at 08078347, small leftovers and two dead "1, 0" order-list tails.
+  Instrument table 0815AFC8 (song 19) has 6 entries but the song uses INSTR 6:
+  entry 6 is the first word of the following order list (0815AFE0).
+
+The Smurfs: The Revenge of the Smurfs -- mini-game images
+======================================================================================
+image 1: ROM 082F2FBC, 2C5C0 bytes, PlaySfx dispatcher 0200623C, SfxTable 0200F550 (26), drum table 0200F2A8
+ n  starter          stream    bytes  ticks  Asterix sfx
+ 0  SQ2 (slot 1)     0200F43F    17     32  = 26
+ 1  WAVE (slot 2)    0200F3A0    29      6  = 47
+ 2  WAVE (slot 2)    0200F3BD    32     10  = 48
+ 3  SQ2 (slot 1)     0200F2D9    19     16  = 59
+ 4  NOISE (slot 6)   0200F2B4     3     18  new
+ 5  NOISE (slot 6)   0200F2B7     3     48  new
+ 6  NOISE (slot 6)   0200F2BA     3     48  new
+ 7  WAVE (slot 2)    0200F3F9    40     60  = 38
+ 8  SQ2 (slot 1)     0200F450    17     24  = 27
+ 9  SQ1 (slot 0)     0200F2BD    14      9  new
+10  SQ1 (slot 0)     0200F2CB    14      9  new
+11  SQ1 (slot 0)     0200F4E0    16     27  = 29
+12  WAVE (slot 2)    0200F461    27      4  = 34
+13  WAVE (slot 2)    0200F47C    31      8  = 35
+14  SQ1 (slot 0)     0200F49B    25     60  = 28
+15  SQ1 (slot 0)     0200F530    32     32  = 30
+16  SQ1 (slot 0)     0200F4F0    26     68  = 31
+17  WAVE (slot 2)    0200F50A    38     63  = 32
+18  WAVE (slot 2)    0200F4B4    44     66  = 33
+19  SQ1 (slot 0)     0200F421    15     16  = 36
+20  SQ1 (slot 0)     0200F430    15     16  = 37
+21  WAVE (slot 2)    0200F3DD    28     29  new
+22  WAVE (slot 2)    0200F34A    32     30  = 55
+23  WAVE (slot 2)    0200F2EC    52     80  = 56
+24  WAVE (slot 2)    0200F320    42     64  = 60
+25  WAVE (slot 2)    0200F36A    54     71  = 62
+image 2: ROM 0831F57C, 2832C bytes, PlaySfx dispatcher 02005C20, SfxTable 0200E988 (26), drum table 0200E6E0
+   effects identical to image 1: 26/26
+image 3: ROM 083478A8, 29BD8 bytes, PlaySfx dispatcher 02005810, SfxTable 0200E6A0 (26), drum table 0200E3F8
+   effects identical to image 1: 26/26
+image 4: ROM 08371480, 295A4 bytes, PlaySfx dispatcher 02005F30, SfxTable 02010CF4 (26), drum table 02010A4C
+   effects identical to image 1: 26/26
+image 5: ROM 0839AA24, 2E0BC bytes, PlaySfx dispatcher 02006508, SfxTable 0200F680 (26), drum table 0200F3D8
+   effects identical to image 1: 26/26

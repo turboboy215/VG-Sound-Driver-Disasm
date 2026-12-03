@@ -1,0 +1,4 @@
+sample 0 1D:6040 len 1456:  92 blocks expected,  92 played, 0 wrong, 247.1 blocks/s (KEY1 80, wDoubleSpeed 1)  OK
+sample 1 1D:53E0 len 3000: 188 blocks expected, 188 played, 0 wrong, 253.8 blocks/s (KEY1 80, wDoubleSpeed 1)  OK
+sample 2 1D:65F0 len 1176:  74 blocks expected,  74 played, 0 wrong, 256.5 blocks/s (KEY1 80, wDoubleSpeed 1)  OK
+sample 3 1D:6A88 len 2964: 186 blocks expected, 186 played, 0 wrong, 251.1 blocks/s (KEY1 80, wDoubleSpeed 1)  OK

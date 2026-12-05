@@ -1,0 +1,195 @@
+; Base cry headers and the cry of every Pokemon
+; (identical copy in every engine bank)
+
+CryHeaderPointers:
+	dw Cry_Nidoran_M ; CRY_NIDORAN_M
+	dw Cry_Nidoran_F ; CRY_NIDORAN_F
+	dw Cry_Slowpoke ; CRY_SLOWPOKE
+	dw Cry_Kangaskhan ; CRY_KANGASKHAN
+	dw Cry_Charmander ; CRY_CHARMANDER
+	dw Cry_Grimer ; CRY_GRIMER
+	dw Cry_Voltorb ; CRY_VOLTORB
+	dw Cry_Muk ; CRY_MUK
+	dw Cry_Oddish ; CRY_ODDISH
+	dw Cry_Raichu ; CRY_RAICHU
+	dw Cry_Nidoqueen ; CRY_NIDOQUEEN
+	dw Cry_Diglett ; CRY_DIGLETT
+	dw Cry_Seel ; CRY_SEEL
+	dw Cry_Drowzee ; CRY_DROWZEE
+	dw Cry_Pidgey ; CRY_PIDGEY
+	dw Cry_Bulbasaur ; CRY_BULBASAUR
+	dw Cry_Spearow ; CRY_SPEAROW
+	dw Cry_Rhydon ; CRY_RHYDON
+	dw Cry_Golem ; CRY_GOLEM
+	dw Cry_Blastoise ; CRY_BLASTOISE
+	dw Cry_Pidgeotto ; CRY_PIDGEOTTO
+	dw Cry_Weedle ; CRY_WEEDLE
+	dw Cry_Caterpie ; CRY_CATERPIE
+	dw Cry_Ekans ; CRY_EKANS
+	dw Cry_Fearow ; CRY_FEAROW
+	dw Cry_Clefairy ; CRY_CLEFAIRY
+	dw Cry_Venonat ; CRY_VENONAT
+	dw Cry_Lapras ; CRY_LAPRAS
+	dw Cry_Metapod ; CRY_METAPOD
+	dw Cry_Squirtle ; CRY_SQUIRTLE
+	dw Cry_Paras ; CRY_PARAS
+	dw Cry_Growlithe ; CRY_GROWLITHE
+	dw Cry_Krabby ; CRY_KRABBY
+	dw Cry_Psyduck ; CRY_PSYDUCK
+	dw Cry_Rattata ; CRY_RATTATA
+	dw Cry_Vileplume ; CRY_VILEPLUME
+	dw Cry_Vulpix ; CRY_VULPIX
+	dw Cry_Weepinbell ; CRY_WEEPINBELL
+
+CryData:
+	mon_cry CRY_BULBASAUR, $0080, $0081 ; BULBASAUR
+	mon_cry CRY_BULBASAUR, $0020, $0100 ; IVYSAUR
+	mon_cry CRY_BULBASAUR, $0000, $0140 ; VENUSAUR
+	mon_cry CRY_CHARMANDER, $0060, $00c0 ; CHARMANDER
+	mon_cry CRY_CHARMANDER, $0020, $00c0 ; CHARMELEON
+	mon_cry CRY_CHARMANDER, $0000, $0100 ; CHARIZARD
+	mon_cry CRY_SQUIRTLE, $0060, $00c0 ; SQUIRTLE
+	mon_cry CRY_SQUIRTLE, $0020, $00c0 ; WARTORTLE
+	mon_cry CRY_BLASTOISE, $0000, $0100 ; BLASTOISE
+	mon_cry CRY_CATERPIE, $0080, $00a0 ; CATERPIE
+	mon_cry CRY_METAPOD, $00cc, $0081 ; METAPOD
+	mon_cry CRY_CATERPIE, $0077, $00c0 ; BUTTERFREE
+	mon_cry CRY_WEEDLE, $00ee, $0081 ; WEEDLE
+	mon_cry CRY_BLASTOISE, $00ff, $0081 ; KAKUNA
+	mon_cry CRY_BLASTOISE, $0060, $0100 ; BEEDRILL
+	mon_cry CRY_PIDGEY, $00df, $0084 ; PIDGEY
+	mon_cry CRY_PIDGEOTTO, $0028, $0140 ; PIDGEOTTO
+	mon_cry CRY_PIDGEOTTO, $0011, $017f ; PIDGEOT
+	mon_cry CRY_RATTATA, $0000, $0100 ; RATTATA
+	mon_cry CRY_RATTATA, $0020, $017f ; RATICATE
+	mon_cry CRY_SPEAROW, $0000, $0100 ; SPEAROW
+	mon_cry CRY_FEAROW, $0040, $0120 ; FEAROW
+	mon_cry CRY_EKANS, $0012, $00c0 ; EKANS
+	mon_cry CRY_EKANS, $00e0, $0090 ; ARBOK
+	mon_cry CRY_BULBASAUR, $00ee, $0081 ; PIKACHU
+	mon_cry CRY_RAICHU, $00ee, $0088 ; RAICHU
+	mon_cry CRY_NIDORAN_M, $0020, $00c0 ; SANDSHREW
+	mon_cry CRY_NIDORAN_M, $00ff, $017f ; SANDSLASH
+	mon_cry CRY_NIDORAN_F, $0000, $0100 ; NIDORAN_F
+	mon_cry CRY_NIDORAN_F, $002c, $0160 ; NIDORINA
+	mon_cry CRY_NIDOQUEEN, $0000, $0100 ; NIDOQUEEN
+	mon_cry CRY_NIDORAN_M, $0000, $0100 ; NIDORAN_M
+	mon_cry CRY_NIDORAN_M, $002c, $0140 ; NIDORINO
+	mon_cry CRY_RAICHU, $0000, $0100 ; NIDOKING
+	mon_cry CRY_CLEFAIRY, $00cc, $0081 ; CLEFAIRY
+	mon_cry CRY_CLEFAIRY, $00aa, $00a0 ; CLEFABLE
+	mon_cry CRY_VULPIX, $004f, $0090 ; VULPIX
+	mon_cry CRY_VULPIX, $0088, $00e0 ; NINETALES
+	mon_cry CRY_PIDGEY, $00ff, $00b5 ; JIGGLYPUFF
+	mon_cry CRY_PIDGEY, $0068, $00e0 ; WIGGLYTUFF
+	mon_cry CRY_SQUIRTLE, $00e0, $0100 ; ZUBAT
+	mon_cry CRY_SQUIRTLE, $00fa, $0100 ; GOLBAT
+	mon_cry CRY_ODDISH, $00dd, $0081 ; ODDISH
+	mon_cry CRY_ODDISH, $00aa, $00c0 ; GLOOM
+	mon_cry CRY_VILEPLUME, $0022, $017f ; VILEPLUME
+	mon_cry CRY_PARAS, $0020, $0160 ; PARAS
+	mon_cry CRY_PARAS, $0042, $017f ; PARASECT
+	mon_cry CRY_VENONAT, $0044, $00c0 ; VENONAT
+	mon_cry CRY_VENONAT, $0029, $0100 ; VENOMOTH
+	mon_cry CRY_DIGLETT, $00aa, $0081 ; DIGLETT
+	mon_cry CRY_DIGLETT, $002a, $0090 ; DUGTRIO
+	mon_cry CRY_CLEFAIRY, $0077, $0090 ; MEOWTH
+	mon_cry CRY_CLEFAIRY, $0099, $017f ; PERSIAN
+	mon_cry CRY_PSYDUCK, $0020, $00e0 ; PSYDUCK
+	mon_cry CRY_PSYDUCK, $00ff, $00c0 ; GOLDUCK
+	mon_cry CRY_NIDOQUEEN, $00dd, $00e0 ; MANKEY
+	mon_cry CRY_NIDOQUEEN, $00af, $00c0 ; PRIMEAPE
+	mon_cry CRY_GROWLITHE, $0020, $00c0 ; GROWLITHE
+	mon_cry CRY_WEEDLE, $0000, $0100 ; ARCANINE
+	mon_cry CRY_PIDGEY, $00ff, $017f ; POLIWAG
+	mon_cry CRY_PIDGEY, $0077, $00e0 ; POLIWHIRL
+	mon_cry CRY_PIDGEY, $0000, $017f ; POLIWRATH
+	mon_cry CRY_METAPOD, $00c0, $0081 ; ABRA
+	mon_cry CRY_METAPOD, $00a8, $0140 ; KADABRA
+	mon_cry CRY_METAPOD, $0098, $017f ; ALAKAZAM
+	mon_cry CRY_GROWLITHE, $00ee, $0081 ; MACHOP
+	mon_cry CRY_GROWLITHE, $0048, $00e0 ; MACHOKE
+	mon_cry CRY_GROWLITHE, $0008, $0140 ; MACHAMP
+	mon_cry CRY_PSYDUCK, $0055, $0081 ; BELLSPROUT
+	mon_cry CRY_WEEPINBELL, $0044, $00a0 ; WEEPINBELL
+	mon_cry CRY_WEEPINBELL, $0066, $014c ; VICTREEBEL
+	mon_cry CRY_VENONAT, $0000, $0100 ; TENTACOOL
+	mon_cry CRY_VENONAT, $00ee, $017f ; TENTACRUEL
+	mon_cry CRY_VULPIX, $00f0, $0090 ; GEODUDE
+	mon_cry CRY_VULPIX, $0000, $0100 ; GRAVELER
+	mon_cry CRY_GOLEM, $00e0, $00c0 ; GOLEM
+	mon_cry CRY_WEEPINBELL, $0000, $0100 ; PONYTA
+	mon_cry CRY_WEEPINBELL, $0020, $0140 ; RAPIDASH
+	mon_cry CRY_SLOWPOKE, $0000, $0100 ; SLOWPOKE
+	mon_cry CRY_GROWLITHE, $0000, $0100 ; SLOWBRO
+	mon_cry CRY_METAPOD, $0080, $00e0 ; MAGNEMITE
+	mon_cry CRY_METAPOD, $0020, $0140 ; MAGNETON
+	mon_cry CRY_SPEAROW, $00dd, $0081 ; FARFETCH_D
+	mon_cry CRY_DIGLETT, $00bb, $0081 ; DODUO
+	mon_cry CRY_DIGLETT, $0099, $00a0 ; DODRIO
+	mon_cry CRY_SEEL, $0088, $0140 ; SEEL
+	mon_cry CRY_SEEL, $0023, $017f ; DEWGONG
+	mon_cry CRY_GRIMER, $0000, $0100 ; GRIMER
+	mon_cry CRY_MUK, $00ef, $017f ; MUK
+	mon_cry CRY_FEAROW, $0000, $0100 ; SHELLDER
+	mon_cry CRY_FEAROW, $006f, $0160 ; CLOYSTER
+	mon_cry CRY_METAPOD, $0000, $0100 ; GASTLY
+	mon_cry CRY_METAPOD, $0030, $00c0 ; HAUNTER
+	mon_cry CRY_MUK, $0000, $017f ; GENGAR
+	mon_cry CRY_EKANS, $00ff, $0140 ; ONIX
+	mon_cry CRY_DROWZEE, $0088, $00a0 ; DROWZEE
+	mon_cry CRY_DROWZEE, $00ee, $00c0 ; HYPNO
+	mon_cry CRY_KRABBY, $0020, $0160 ; KRABBY
+	mon_cry CRY_KRABBY, $00ee, $0160 ; KINGLER
+	mon_cry CRY_VOLTORB, $00ed, $0100 ; VOLTORB
+	mon_cry CRY_VOLTORB, $00a8, $0110 ; ELECTRODE
+	mon_cry CRY_DIGLETT, $0000, $0100 ; EXEGGCUTE
+	mon_cry CRY_DROWZEE, $0000, $0100 ; EXEGGUTOR
+	mon_cry CRY_CLEFAIRY, $0000, $0100 ; CUBONE
+	mon_cry CRY_ODDISH, $004f, $00e0 ; MAROWAK
+	mon_cry CRY_GOLEM, $0080, $0140 ; HITMONLEE
+	mon_cry CRY_SEEL, $00ee, $0140 ; HITMONCHAN
+	mon_cry CRY_SEEL, $0000, $0100 ; LICKITUNG
+	mon_cry CRY_GOLEM, $00e6, $015d ; KOFFING
+	mon_cry CRY_GOLEM, $00ff, $017f ; WEEZING
+	mon_cry CRY_CHARMANDER, $0000, $0100 ; RHYHORN
+	mon_cry CRY_RHYDON, $0000, $0100 ; RHYDON
+	mon_cry CRY_PIDGEOTTO, $000a, $0140 ; CHANSEY
+	mon_cry CRY_GOLEM, $0000, $0100 ; TANGELA
+	mon_cry CRY_KANGASKHAN, $0000, $0100 ; KANGASKHAN
+	mon_cry CRY_CLEFAIRY, $0099, $0090 ; HORSEA
+	mon_cry CRY_CLEFAIRY, $003c, $0081 ; SEADRA
+	mon_cry CRY_CATERPIE, $0080, $00c0 ; GOLDEEN
+	mon_cry CRY_CATERPIE, $0010, $017f ; SEAKING
+	mon_cry CRY_PARAS, $0002, $00a0 ; STARYU
+	mon_cry CRY_PARAS, $0000, $0100 ; STARMIE
+	mon_cry CRY_KRABBY, $0008, $00c0 ; MR__MIME
+	mon_cry CRY_CATERPIE, $0000, $0100 ; SCYTHER
+	mon_cry CRY_DROWZEE, $00ff, $017f ; JYNX
+	mon_cry CRY_VOLTORB, $008f, $017f ; ELECTABUZZ
+	mon_cry CRY_CHARMANDER, $00ff, $00b0 ; MAGMAR
+	mon_cry CRY_PIDGEOTTO, $0000, $0100 ; PINSIR
+	mon_cry CRY_SQUIRTLE, $0011, $00c0 ; TAUROS
+	mon_cry CRY_EKANS, $0080, $0080 ; MAGIKARP
+	mon_cry CRY_EKANS, $0000, $0100 ; GYARADOS
+	mon_cry CRY_LAPRAS, $0000, $0100 ; LAPRAS
+	mon_cry CRY_PIDGEY, $00ff, $017f ; DITTO
+	mon_cry CRY_VENONAT, $0088, $00e0 ; EEVEE
+	mon_cry CRY_VENONAT, $00aa, $017f ; VAPOREON
+	mon_cry CRY_VENONAT, $003d, $0100 ; JOLTEON
+	mon_cry CRY_VENONAT, $0010, $00a0 ; FLAREON
+	mon_cry CRY_WEEPINBELL, $00aa, $017f ; PORYGON
+	mon_cry CRY_GROWLITHE, $00f0, $0081 ; OMANYTE
+	mon_cry CRY_GROWLITHE, $00ff, $00c0 ; OMASTAR
+	mon_cry CRY_CATERPIE, $00bb, $00c0 ; KABUTO
+	mon_cry CRY_FEAROW, $00ee, $0081 ; KABUTOPS
+	mon_cry CRY_VILEPLUME, $0020, $0170 ; AERODACTYL
+	mon_cry CRY_GRIMER, $0055, $0081 ; SNORLAX
+	mon_cry CRY_RAICHU, $0080, $00c0 ; ARTICUNO
+	mon_cry CRY_FEAROW, $00ff, $0100 ; ZAPDOS
+	mon_cry CRY_RAICHU, $00f8, $00c0 ; MOLTRES
+	mon_cry CRY_BULBASAUR, $0060, $00c0 ; DRATINI
+	mon_cry CRY_BULBASAUR, $0040, $0100 ; DRAGONAIR
+	mon_cry CRY_BULBASAUR, $003c, $0140 ; DRAGONITE
+	mon_cry CRY_PARAS, $0099, $017f ; MEWTWO
+	mon_cry CRY_PARAS, $00ee, $017f ; MEW

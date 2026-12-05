@@ -1,0 +1,265 @@
+"""Names for the Pokemon Pinball sound engine (identical layout in banks $0F-$13)."""
+
+# ---------------------------------------------------------------- channel struct
+CHANNEL_FIELDS = [
+    # offset, name, size
+    (0x00, 'MUSIC_ID', 2),
+    (0x02, 'FLAGS1', 1),
+    (0x03, 'FLAGS2', 1),
+    (0x04, 'FLAGS3', 1),
+    (0x05, 'MUSIC_ADDRESS', 2),
+    (0x07, 'LAST_MUSIC_ADDRESS', 2),
+    (0x09, None, 2),
+    (0x0b, 'NOTE_FLAGS', 1),
+    (0x0c, 'CONDITION', 1),
+    (0x0d, 'DUTY_CYCLE', 1),
+    (0x0e, 'VOLUME_ENVELOPE', 1),
+    (0x0f, 'FREQUENCY', 2),
+    (0x11, 'PITCH', 1),
+    (0x12, 'OCTAVE', 1),
+    (0x13, 'TRANSPOSITION', 1),
+    (0x14, 'NOTE_DURATION', 1),
+    (0x15, 'NOTE_DURATION_FRACTION', 1),
+    (0x16, 'LOOP_COUNT', 1),
+    (0x17, 'TEMPO', 2),
+    (0x19, 'TRACKS', 1),
+    (0x1a, 'DUTY_CYCLE_PATTERN', 1),
+    (0x1b, 'VIBRATO_DELAY_COUNT', 1),
+    (0x1c, 'VIBRATO_DELAY', 1),
+    (0x1d, 'VIBRATO_EXTENT', 1),
+    (0x1e, 'VIBRATO_RATE', 1),
+    (0x1f, 'PITCH_SLIDE_TARGET', 2),
+    (0x21, 'PITCH_SLIDE_AMOUNT', 1),
+    (0x22, 'PITCH_SLIDE_AMOUNT_FRACTION', 1),
+    (0x23, 'PITCH_SLIDE_ACCUMULATOR', 1),
+    (0x24, 'NOTE_CUTOFF_COUNT', 1),
+    (0x25, 'NOTE_CUTOFF', 1),
+    (0x26, 'PITCH_OFFSET', 2),
+    (0x28, 'NOTE_LENGTH', 1),
+    (0x29, None, 9),
+]
+CHANNEL_STRUCT_LENGTH = 0x32
+CH_OFF = {}
+for off, name, size in CHANNEL_FIELDS:
+    if name:
+        CH_OFF[off] = 'CHANNEL_' + name
+        if size == 2:
+            CH_OFF[off + 1] = 'CHANNEL_' + name + ' + 1'
+
+# Gold-style camel case names for per-channel WRAM labels
+def camel(name):
+    return ''.join(w.capitalize() for w in name.split('_'))
+
+BITS = {
+    'CHANNEL_FLAGS1': ['SOUND_CHANNEL_ON', 'SOUND_SUBROUTINE', 'SOUND_LOOPING', 'SOUND_SFX',
+                       'SOUND_NOISE', 'SOUND_CRY'],
+    'CHANNEL_FLAGS2': ['SOUND_VIBRATO', 'SOUND_PITCH_SLIDE', 'SOUND_DUTY_LOOP', 'SOUND_NOTE_CUTOFF',
+                       'SOUND_PITCH_OFFSET'],
+    'CHANNEL_FLAGS3': ['SOUND_VIBRATO_DIR', 'SOUND_PITCH_SLIDE_DIR'],
+    'CHANNEL_NOTE_FLAGS': ['NOTE_DUTY_OVERRIDE', 'NOTE_FREQ_OVERRIDE', 'NOTE_ENVELOPE_OVERRIDE',
+                           'NOTE_PITCH_SWEEP', 'NOTE_NOISE_SAMPLING', 'NOTE_REST',
+                           'NOTE_VIBRATO_OVERRIDE'],
+}
+
+# ---------------------------------------------------------------- WRAM
+WRAM = [
+    (0xdd00, 'wMusicPlaying', 1),
+    (0xde91, 'wCurTrackDuty', 1),
+    (0xde92, 'wCurTrackVolumeEnvelope', 1),
+    (0xde93, 'wCurTrackFrequency', 2),
+    (0xde95, 'wCurNoteDuration', 1),
+    (0xde96, 'wCurMusicByte', 1),
+    (0xde97, 'wCurChannel', 1),
+    (0xde98, 'wVolume', 1),
+    (0xde99, 'wSoundOutput', 1),
+    (0xde9a, 'wPitchSweep', 1),
+    (0xde9b, 'wMusicID', 2),
+    (0xde9d, 'wNoiseSampleAddress', 2),
+    (0xde9f, 'wNoiseSampleDelay', 1),
+    (0xdea0, None, 1),
+    (0xdea1, 'wMusicNoiseSampleSet', 1),
+    (0xdea2, 'wMusicFade', 1),
+    (0xdea3, 'wMusicFadeCount', 1),
+    (0xdea4, 'wMusicFadeID', 2),
+    (0xdea6, None, 2),
+    (0xdea8, 'wCryPitch', 2),
+    (0xdeaa, 'wCryLength', 2),
+    (0xdeac, 'wLastVolume', 1),
+    (0xdead, 'wSFXPriority', 1),
+    (0xdeae, 'wLoadingChannel', 1),
+    (0xdeaf, None, 1),
+]
+WCHANNEL1 = 0xdd01
+RAM = {}
+for addr, name, size in WRAM:
+    if name:
+        RAM[addr] = name
+        if size == 2:
+            RAM[addr + 1] = name + ' + 1'
+RAM[0xdeb0] = 'wAudioEnd'
+for n in range(8):
+    base = WCHANNEL1 + n * CHANNEL_STRUCT_LENGTH
+    RAM[base] = f'wChannel{n + 1}'
+    for off, name, size in CHANNEL_FIELDS:
+        if name and off:
+            RAM[base + off] = f'wChannel{n + 1}{camel(name)}'
+            if size == 2:
+                RAM[base + off + 1] = f'wChannel{n + 1}{camel(name)} + 1'
+RAM_PREFERRED = {WCHANNEL1: 'wAudio'}  # used for "ld hl, wAudio" in _InitSound
+
+# ---------------------------------------------------------------- ROM (in-bank addresses)
+CODE = {
+    0x4000: '_InitSound',
+    0x400d: '.clearaudio',
+    0x4022: '.clearsound',
+    0x4042: 'LoadChannel',
+    0x4062: '.clearchannel',
+    0x4090: '_PlayMusic',
+    0x40ac: '.loop',
+    0x40c0: '_PlaySFX',
+    0x40d7: '.loop',
+    0x40f0: '_PlayCry',
+    0x412a: '.loop',
+    0x415b: '.start',
+    0x4173: '.end',
+    0x4180: '_UpdateSound',
+    0x418f: '.loop',
+    0x41a4: '.noteover',
+    0x41c1: '.continue_sound_update',
+    0x4204: '.restnote',
+    0x420a: '.next',
+    0x4219: '.sfx_channel',
+    0x4227: '.sound_channel_on',
+    0x422d: '.nextchannel',
+    0x424d: 'UpdateChannels',
+    0x425e: '.ChannelFunctions',
+    0x426e: '.Channel1',
+    0x427b: '.noPitchSweep',
+    0x4295: '.check_envelope_override',
+    0x42a5: '.check_duty_override',
+    0x42b4: '.ch1_vibrato_override',
+    0x42ba: '.ch1_rest',
+    0x42c6: '.ch1_noise_sampling',
+    0x42e0: '.Channel2',
+    0x42fe: '.ch2_check_envelope_override',
+    0x430e: '.ch2_check_duty_override',
+    0x431d: '.ch2_vibrato_override',
+    0x4323: '.ch2_rest',
+    0x432f: '.ch2_noise_sampling',
+    0x4349: '.Channel3',
+    0x4367: '.ch3_check_envelope_override',
+    0x4381: '.ch3_vibrato_override',
+    0x4387: '.ch3_rest',
+    0x438b: '.ch3_noise_sampling',
+    0x43a6: '.load_wave_pattern',
+    0x43bd: '.wave_loop',
+    0x43cf: '.Channel4',
+    0x43e4: '.ch4_check_envelope_override',
+    0x43f1: '.ch4_rest',
+    0x43fa: '.ch4_noise_sampling',
+    0x440d: 'FadeMusic',
+    0x441d: '.update',
+    0x4435: '.novolume',
+    0x4448: '.fadein',
+    0x444f: '.maxvolume',
+    0x4454: '.updatevolume',
+    0x445c: 'LoadNote',
+    0x4470: '.ok',
+    0x44ab: '.greater_than',
+    0x44c9: '.resume',
+    0x44cf: '.loop',
+    0x44dc: '.quit',
+    0x44f0: 'HandleTrackEffects',
+    0x450b: '.check_pitch_offset',
+    0x4529: '.check_pitch_slide',
+    0x4574: '.decreasing',
+    0x45a1: '.finished_pitch_slide',
+    0x45b4: '.continue_pitch_slide',
+    0x45c1: '.vibrato',
+    0x45e3: '.subexit',
+    0x45e6: '.toggle',
+    0x4605: '.down',
+    0x4611: '.no_carry',
+    0x461a: '.note_cutoff',
+    0x462b: '.cut_note',
+    0x4632: 'HandleNoise',
+    0x4644: 'ReadNoiseSample',
+    0x4670: 'ParseMusic',
+    0x467b: '.readcommand',
+    0x4680: '.readnote',
+    0x46c2: '.rest',
+    0x46c9: '.sound_ret',
+    0x46e0: '.chan_5to8',
+    0x46f6: '.ok',
+    0x4704: 'RestoreVolume',
+    0x4723: 'ParseSFXOrCry',
+    0x4750: 'GetNoiseSample',
+    0x4786: 'ParseMusicCommand',
+    0x4797: 'MusicCommands',
+    0x47f7: 'MusicNoOp',
+    0x47f8: 'Music_Ret',
+    0x480d: 'Music_Call',
+    0x4833: 'Music_Jump',
+    0x4843: 'Music_Loop',
+    0x4859: '.loopcount_set',
+    0x4862: '.infinite',
+    0x4872: '.endloop',
+    0x4885: 'Music_SetCondition',
+    0x488e: 'Music_JumpIf',
+    0x48a5: '.jump',
+    0x48b5: 'Music_NoteCutoff',
+    0x48c4: 'Music_Vibrato',
+    0x48ff: 'Music_PitchSlide',
+    0x4926: 'Music_PitchOffset',
+    0x4939: 'Music_DutyCyclePattern',
+    0x4951: 'Music_ToggleSFX',
+    0x495c: '.on',
+    0x495f: 'Music_ToggleNoise',
+    0x496a: '.on',
+    0x4973: 'Music_NoteType',
+    0x4987: 'Music_PitchSweep',
+    0x4994: 'Music_DutyCycle',
+    0x49a1: 'Music_VolumeEnvelope',
+    0x49aa: 'Music_Tempo',
+    0x49b6: 'Music_Octave',
+    0x49c1: 'Music_Transpose',
+    0x49ca: 'Music_ForceStereoPanning',
+    0x49da: 'Music_Volume',
+    0x49e9: 'Music_TempoRelative',
+    0x49f5: '.negative',
+    0x49f7: '.ok',
+    0x4a05: 'Music_SFXPriorityOn',
+    0x4a0b: 'Music_SFXPriorityOff',
+    0x4a10: 'GetMusicByte',
+    0x4a2b: 'GetFrequency',
+    0x4a4b: '.loop',
+    0x4a56: '.ok',
+    0x4a5b: 'SetNoteDuration',
+    0x4a86: '.Multiply',
+    0x4a88: '.loop',
+    0x4a8d: '.skip',
+    0x4a95: 'SetGlobalTempo',
+    0x4ab7: '.sfxchannels',
+    0x4acf: '.end',
+    0x4ad1: 'Tempo',
+    0x4adf: 'StartChannel',
+    0x4ae7: '.unreferenced',
+    0x4aea: '.set',
+    0x4af4: 'SetLRTracks',
+    0x4b06: 'ClearChannel1PitchSweep',
+    0x4b15: 'MusicOn',
+    0x4b1b: 'MusicOff',
+    # data
+    0x4b20: 'FrequencyTable',
+    0x4b52: 'WaveSamples',
+    0x4ba2: 'Drumkits',
+    0x4c8e: 'DefaultTracks',
+    0x4c92: 'ChannelPointers',
+    0x4ca2: 'SongHeaderPointers',
+}
+
+# word tables inside the code block: start -> number of entries
+CODE_TABLES = {0x425e: 8, 0x4797: 48}
+
+JUNK = [(0x408b, 5), (0x40bb, 5), (0x40ec, 4), (0x417c, 4)]
+CODE_END = 0x4b20

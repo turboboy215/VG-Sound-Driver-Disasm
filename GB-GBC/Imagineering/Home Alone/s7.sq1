@@ -1,0 +1,703 @@
+;S7.SQ1 - reconstructed from the Home Alone (U) ROM by decomp.py
+
+;instrument list
+
+s7ins	equ	home7ins-instyp
+
+tempo7		equ	135
+
+;Driver #1
+
+ml711
+	dw	m01711
+	dw	m01711
+	dw	m01711
+	dw	m02711
+	dw	m01711
+	dw	m01711
+	dw	m02711
+	dw	m01711
+	dw	m01711
+	dw	m01711
+	dw	m01711
+	dw	m02711
+	dw	m01711
+	dw	m01711
+	dw	m02711
+	dw	m03711
+	dw	m04711
+	dw	m04711
+	dw	m05711
+	dw	m05711
+	dw	m04711
+	dw	m04711
+	dw	m05711
+	dw	m06711
+	dw	m07711
+	dw	m08711
+	dw	m07711
+	dw	m09711
+	dw	m0a711
+	dw	m0b711
+	dw	m0c711
+	dw	m0d711
+	dw	m0c711
+	dw	m0e711
+	dw	m09711
+	dw	m0f711
+	dw	m08711
+	dw	m07711
+	dw	m09711
+	dw	m0a711
+	dw	m0c711
+	dw	m0e711
+	dw	m0c711
+	dw	m0d711
+	dw	m0c711
+	dw	m10711
+	dw	mend
+
+m01711
+	db	prgcng,s7ins+0,normal
+	db	006,cn3+00,005
+	db	006,gn3+00,005
+	db	006,en3+00,005
+	db	006,gn3+00,002
+	db	mend
+
+m02711
+	db	006,bn2+00,005
+	db	006,gn3+00,005
+	db	006,dn3+00,005
+	db	006,gn3+00,008
+	db	mend
+
+m03711
+	db	024,cn3+00,005
+	db	006,ds3+00,005
+	db	mend
+
+m04711
+	db	006,fs3+00,003
+	db	006,cs3+00,003
+	db	006,fs3+00,003
+	db	006,bn2+00,005
+	db	006,fs3+00,005
+	db	006,as2+00,003
+	db	006,fs3+00,003
+	db	006,ds3+00,003
+	db	mend
+
+m05711
+	db	006,gn3+00,005
+	db	006,dn3+00,005
+	db	006,gn3+00,005
+	db	006,cn3+00,011
+	db	006,gn3+00,005
+	db	006,as2+00,011
+	db	006,gn3+00,005
+	db	006,ds3+00,011
+	db	mend
+
+m06711
+	db	006,gn3+00,003
+	db	006,dn3+00,005
+	db	006,gn3+00,005
+	db	006,ds3+00,005
+	db	006,gn3+00,005
+	db	006,gn3+00,005
+	db	mend
+
+m07711
+	db	006,as3+00,003
+	db	006,fs3+00,003
+	db	006,as3+00,003
+	db	006,fn3+00,003
+	db	006,as3+00,003
+	db	mend
+
+m08711
+	db	006,ds3+00,003
+	db	006,as3+00,003
+	db	006,cs3+00,005
+	db	mend
+
+m09711
+	db	006,fs3+00,005
+	db	006,as3+00,005
+	db	mend
+
+m0a711
+	db	006,gs3+00,005
+	db	006,as3+00,003
+	db	006,gn3+00,005
+	db	006,bn3+00,005
+	db	006,fs3+00,005
+	db	006,bn3+00,005
+	db	mend
+
+m0b711
+	db	006,en3+00,005
+	db	006,bn3+00,005
+	db	006,dn3+00,005
+	db	006,bn3+00,005
+	db	mend
+
+m0c711
+	db	006,gn3+00,005
+	db	006,bn3+00,005
+	db	mend
+
+m0d711
+	db	006,fs3+00,005
+	db	006,bn3+00,005
+	db	mend
+
+m0e711
+	db	006,an3+00,005
+	db	006,bn3+00,005
+	db	mend
+
+m0f711
+	db	006,fn3+00,005
+	db	006,as3+00,003
+	db	mend
+
+m10711
+	db	006,bn3+00,005
+	db	006,dn4+00,005
+	db	mend
+
+;Driver #2
+
+ml712
+	dw	m01712
+	dw	m02712
+	dw	m02712
+	dw	m03712
+	dw	m04712
+	dw	m01712
+	dw	m04712
+	dw	m01712
+	dw	m05712
+	dw	m01712
+	dw	m06712
+	dw	m01712
+	dw	m04712
+	dw	m01712
+	dw	m04712
+	dw	m07712
+	dw	m04712
+	dw	m01712
+	dw	m05712
+	dw	m08712
+	dw	m09712
+	dw	m0a712
+	dw	m0b712
+	dw	m0c712
+	dw	m09712
+	dw	m0d712
+	dw	m09712
+	dw	m0e712
+	dw	m0b712
+	dw	m0f712
+	dw	m10712
+	dw	m11712
+	dw	m10712
+	dw	m12712
+	dw	m0f712
+	dw	m13712
+	dw	m13712
+	dw	m14712
+	dw	mend
+
+m01712
+	db	prgcng,s7ins+1,normal
+	db	006,en4+00,002
+	db	006,gn4+00,002
+	db	mend
+
+m02712
+	db	006,en4+00,002
+	db	006,cn5+00,002
+	db	006,cn4+00,002
+	db	006,gn4+00,002
+	db	mend
+
+m03712
+	db	006,en4+00,002
+	db	006,cn5+00,002
+	db	012,fn4+00,002
+	db	012,en4+00,002
+	db	mend
+
+m04712
+	db	006,cn4+00,002
+	db	006,gn4+00,002
+	db	mend
+
+m05712
+	db	006,dn4+00,002
+	db	006,fn4+00,002
+	db	mend
+
+m06712
+	db	024,cn4+00,002
+	db	mend
+
+m07712
+	db	006,fn4+00,002
+	db	006,gn4+00,002
+	db	006,en4+00,002
+	db	006,fn4+00,002
+	db	006,dn4+00,002
+	db	006,en4+00,002
+	db	006,en4+00,002
+	db	006,gn4+00,002
+	db	006,cn4+00,002
+	db	006,dn4+00,002
+	db	006,gn4+00,002
+	db	006,en4+00,002
+	db	mend
+
+m08712
+	db	006,en4+00,002
+	db	006,dn4+00,002
+	db	060,cn4+00,002
+	db	006,ds4+00,005
+	db	mend
+
+m09712
+	db	006,fn4+00,003
+	db	006,fs4+00,005
+	db	mend
+
+m0a712
+	db	006,gs4+00,003
+	db	012,as4+00,005
+	db	mend
+
+m0b712
+	db	003,ds4+00,003
+	db	003,fn4+00,003
+	db	003,fs4+00,003
+	db	003,gs4+00,003
+	db	003,as4+00,003
+	db	003,dn5+00,003
+	db	006,ds5+00,003
+	db	012,ds5+00,003
+	db	006,dn5+00,003
+	db	006,ds5+00,003
+	db	012,as4+00,005
+	db	012,ds5+00,005
+	db	006,dn5+00,002
+	db	006,ds5+00,002
+	db	012,as4+00,005
+	db	012,ds5+00,005
+	db	006,dn5+00,002
+	db	006,ds5+00,002
+	db	mend
+
+m0c712
+	db	012,fs4+00,005
+	db	mend
+
+m0d712
+	db	012,ds4+00,002
+	db	012,fs4+00,005
+	db	mend
+
+m0e712
+	db	012,ds4+00,002
+	db	mend
+
+m0f712
+	db	006,as4+00,002
+	db	006,cs5+00,002
+	db	006,gs4+00,002
+	db	006,as4+00,002
+	db	006,fs4+00,002
+	db	006,as4+00,002
+	db	006,cs4+00,002
+	db	006,as4+00,002
+	db	006,as4+00,002
+	db	006,cs5+00,002
+	db	006,gs4+00,002
+	db	006,as4+00,002
+	db	006,fs4+00,002
+	db	006,as4+00,002
+	db	006,cs4+00,002
+	db	006,as4+00,002
+	db	mend
+
+m10712
+	db	012,gn5+00,008
+	db	006,fs5+00,002
+	db	006,gn5+00,002
+	db	mend
+
+m11712
+	db	012,en5+00,002
+	db	mend
+
+m12712
+	db	006,en5+00,002
+	db	012,gn5+00,005
+	db	006,fs5+00,005
+	db	012,gn5+00,005
+	db	mend
+
+m13712
+	db	006,bn4+00,002
+	db	006,gn4+00,002
+	db	mend
+
+m14712
+	db	006,gn5+00,002
+	db	006,dn5+00,002
+	db	012,dn5+00,002
+	db	003,gn5+00,002
+	db	003,fs5+00,002
+	db	003,en5+00,002
+	db	003,ds5+00,002
+	db	003,dn5+00,002
+	db	003,cn5+00,002
+	db	003,bn4+00,002
+	db	003,an4+00,002
+	db	003,an4+00,002
+	db	003,bn4+00,002
+	db	003,cn5+00,002
+	db	003,dn5+00,002
+	db	003,ds5+00,002
+	db	003,en5+00,002
+	db	003,fs5+00,002
+	db	003,gn5+00,002
+	db	mend
+
+;Driver #3
+
+ml713
+	dw	m01713
+	dw	m01713
+	dw	m02713
+	dw	m03713
+	dw	m01713
+	dw	m01713
+	dw	m01713
+	dw	m04713
+	dw	m05713
+	dw	m06713
+	dw	m05713
+	dw	m02713
+	dw	m07713
+	dw	m05713
+	dw	m08713
+	dw	m05713
+	dw	m09713
+	dw	m0a713
+	dw	m0b713
+	dw	m0b713
+	dw	m0c713
+	dw	m09713
+	dw	m0d713
+	dw	m09713
+	dw	m0d713
+	dw	m09713
+	dw	m0e713
+	dw	m0b713
+	dw	m0b713
+	dw	m0c713
+	dw	m09713
+	dw	m0d713
+	dw	m09713
+	dw	m0d713
+	dw	m09713
+	dw	m0f713
+	dw	m0f713
+	dw	m10713
+	dw	m11713
+	dw	m11713
+	dw	m12713
+	dw	m13713
+	dw	m14713
+	dw	m13713
+	dw	m15713
+	dw	m16713
+	dw	m17713
+	dw	m16713
+	dw	m18713
+	dw	m19713
+	dw	m18713
+	dw	mend
+
+m01713
+	db	prgcng,s7ins+2,normal
+	db	006,gn5+00,002
+	db	006,en5+00,002
+	db	mend
+
+m02713
+	db	006,cn6+00,005
+	db	006,gn5+00,002
+	db	mend
+
+m03713
+	db	060,en5+00,005
+	db	mend
+
+m04713
+	db	060,cn5+00,005
+	db	003,cn5+00,002
+	db	mend
+
+m05713
+	db	003,dn5+00,002
+	db	003,en5+00,002
+	db	003,fn5+00,002
+	db	012,gn5+00,002
+	db	mend
+
+m06713
+	db	003,cn5+00,005
+	db	mend
+
+m07713
+	db	006,an5+00,005
+	db	006,fn5+00,002
+	db	024,gn5+00,002
+	db	003,cn5+00,003
+	db	mend
+
+m08713
+	db	003,cn5+00,003
+	db	mend
+
+m09713
+	db	006,fs5+00,002
+	db	006,gn5+00,002
+	db	mend
+
+m0a713
+	db	006,an5+00,002
+	db	006,bn5+00,002
+	db	024,cn6+00,002
+	db	012,ds5+00,005
+	db	mend
+
+m0b713
+	db	006,dn5+00,002
+	db	006,ds5+00,002
+	db	012,as4+00,002
+	db	012,ds5+00,005
+	db	mend
+
+m0c713
+	db	006,dn5+00,005
+	db	006,ds5+00,002
+	db	012,gn5+00,011
+	db	mend
+
+m0d713
+	db	012,ds5+00,008
+	db	012,gn5+00,008
+	db	mend
+
+m0e713
+	db	012,ds5+00,005
+	db	mend
+
+m0f713
+	db	012,as5+00,005
+	db	006,an5+00,005
+	db	006,as5+00,005
+	db	012,fs5+00,005
+	db	mend
+
+m10713
+	db	012,cs6+00,005
+	db	012,as5+00,005
+	db	mend
+
+m11713
+	db	012,bn5+00,005
+	db	006,as5+00,005
+	db	006,bn5+00,003
+	db	012,gn5+00,005
+	db	mend
+
+m12713
+	db	012,bn5+00,005
+	db	006,as5+00,005
+	db	006,bn5+00,005
+	db	012,cs6+00,005
+	db	mend
+
+m13713
+	db	006,cn6+00,005
+	db	006,cs6+00,003
+	db	012,as5+00,005
+	db	mend
+
+m14713
+	db	012,cs6+00,005
+	db	mend
+
+m15713
+	db	012,fs6+00,005
+	db	012,cs6+00,005
+	db	mend
+
+m16713
+	db	012,dn6+00,005
+	db	006,cs6+00,005
+	db	006,dn6+00,005
+	db	mend
+
+m17713
+	db	012,bn5+00,005
+	db	mend
+
+m18713
+	db	006,bn5+00,005
+	db	006,dn6+00,005
+	db	mend
+
+m19713
+	db	006,cs6+00,005
+	db	006,dn6+00,005
+	db	mend
+
+;Driver #4
+
+ml714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m01714
+	dw	m02714
+	dw	m03714
+	dw	m04714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m05714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m05714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m05714
+	dw	m05714
+	dw	m06714
+	dw	m05714
+	dw	m03714
+	dw	m03714
+	dw	m03714
+	dw	m07714
+	dw	m08714
+	dw	m08714
+	dw	m09714
+	dw	mend
+
+m01714
+	db	006,handcl+00,003
+	db	006,handcl+00,003
+	db	006,hitom1+00,003
+	db	006,hitom1+00,003
+	db	mend
+
+m02714
+	db	006,handcl+00,003
+	db	006,handcl+00,005
+	db	mend
+
+m03714
+	db	006,hitom1+00,005
+	db	006,handcl+00,003
+	db	mend
+
+m04714
+	db	012,hitom1+00,005
+	db	012,hitom1+00,003
+	db	006,handcl+00,005
+	db	mend
+
+m05714
+	db	006,hitom1+00,003
+	db	006,hitom1+00,003
+	db	mend
+
+m06714
+	db	006,handcl+00,003
+	db	mend
+
+m07714
+	db	006,hitom1+00,003
+	db	003,handcl+00,005
+	db	mend
+
+m08714
+	db	003,hitom1+00,003
+	db	003,hitom1+00,005
+	db	mend
+
+m09714
+	db	003,hitom1+00,003
+	db	mend
+

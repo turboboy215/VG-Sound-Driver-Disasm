@@ -1,0 +1,3587 @@
+; Rhino Rumble (U) [C][!].gbc, bank 23: C port of the Jeroen Tel driver
+; ch 1-3 use a 37-byte structure ($DBB0 ch1, $DB8B ch2, $DB66 ch3); $DB64/65 = current structure
+; ch 4 uses separate globals ($DAC8-$DAF4, every second byte; the odd bytes are the save copies)
+
+; ---- MAININIT
+4000 3E 80     ld a,$80
+4002 E0 26     ldh ($FF26),a
+4004 3E FF     ld a,$FF
+4006 E0 25     ldh ($FF25),a
+4008 3E 77     ld a,$77
+400A E0 24     ldh ($FF24),a
+400C 3E 00     ld a,$00
+400E E0 1A     ldh ($FF1A),a
+4010 FA 8B 7A  ld a,($7A8B)    ; high byte of #$0010
+4013 57        ld d,a
+4014 FA 8A 7A  ld a,($7A8A)    ; low byte of #$0010
+4017 5F        ld e,a
+4018 D5        push de
+4019 11 8B 77  ld de,$778B
+401C D5        push de
+401D 11 30 FF  ld de,$FF30
+4020 D5        push de
+4021 CD FD 30  call $30FD
+4024 E8 06     add sp,6
+4026 C9        ret
+
+; ---- audio_init(ch*)
+4027 F8 02     ld hl,sp+2
+4029 2A        ld a,(hli)
+402A 56        ld d,(hl)
+402B 5F        ld e,a
+402C 21 0C 00  ld hl,$000C
+402F 19        add hl,de
+4030 54        ld d,h
+4031 5D        ld e,l
+4032 3E 00     ld a,$00
+4034 12        ld (de),a
+4035 F8 02     ld hl,sp+2
+4037 2A        ld a,(hli)
+4038 56        ld d,(hl)
+4039 5F        ld e,a
+403A 21 08 00  ld hl,$0008
+403D 19        add hl,de
+403E 54        ld d,h
+403F 5D        ld e,l
+4040 3E 00     ld a,$00
+4042 12        ld (de),a
+4043 F8 02     ld hl,sp+2
+4045 2A        ld a,(hli)
+4046 56        ld d,(hl)
+4047 5F        ld e,a
+4048 21 0A 00  ld hl,$000A
+404B 19        add hl,de
+404C 54        ld d,h
+404D 5D        ld e,l
+404E 3E 00     ld a,$00
+4050 12        ld (de),a
+4051 F8 02     ld hl,sp+2
+4053 2A        ld a,(hli)
+4054 56        ld d,(hl)
+4055 5F        ld e,a
+4056 21 12 00  ld hl,$0012
+4059 19        add hl,de
+405A 54        ld d,h
+405B 5D        ld e,l
+405C 3E 00     ld a,$00
+405E 12        ld (de),a
+405F F8 02     ld hl,sp+2
+4061 2A        ld a,(hli)
+4062 56        ld d,(hl)
+4063 5F        ld e,a
+4064 21 06 00  ld hl,$0006
+4067 19        add hl,de
+4068 54        ld d,h
+4069 5D        ld e,l
+406A 3E 00     ld a,$00
+406C 12        ld (de),a
+406D F8 02     ld hl,sp+2
+406F 2A        ld a,(hli)
+4070 56        ld d,(hl)
+4071 5F        ld e,a
+4072 21 1D 00  ld hl,$001D
+4075 19        add hl,de
+4076 54        ld d,h
+4077 5D        ld e,l
+4078 3E 00     ld a,$00
+407A 12        ld (de),a
+407B F8 02     ld hl,sp+2
+407D 2A        ld a,(hli)
+407E 56        ld d,(hl)
+407F 5F        ld e,a
+4080 21 1C 00  ld hl,$001C
+4083 19        add hl,de
+4084 54        ld d,h
+4085 5D        ld e,l
+4086 3E 00     ld a,$00
+4088 12        ld (de),a
+4089 F8 02     ld hl,sp+2
+408B 2A        ld a,(hli)
+408C 56        ld d,(hl)
+408D 5F        ld e,a
+408E 21 16 00  ld hl,$0016
+4091 19        add hl,de
+4092 54        ld d,h
+4093 5D        ld e,l
+4094 3E 00     ld a,$00
+4096 12        ld (de),a
+4097 F8 02     ld hl,sp+2
+4099 2A        ld a,(hli)
+409A 56        ld d,(hl)
+409B 5F        ld e,a
+409C 21 07 00  ld hl,$0007
+409F 19        add hl,de
+40A0 54        ld d,h
+40A1 5D        ld e,l
+40A2 3E 01     ld a,$01
+40A4 12        ld (de),a
+40A5 F8 02     ld hl,sp+2
+40A7 2A        ld a,(hli)
+40A8 56        ld d,(hl)
+40A9 5F        ld e,a
+40AA 3E 01     ld a,$01
+40AC 12        ld (de),a
+40AD F8 02     ld hl,sp+2
+40AF 2A        ld a,(hli)
+40B0 56        ld d,(hl)
+40B1 5F        ld e,a
+40B2 21 0D 00  ld hl,$000D
+40B5 19        add hl,de
+40B6 54        ld d,h
+40B7 5D        ld e,l
+40B8 3E 01     ld a,$01
+40BA 12        ld (de),a
+40BB F8 02     ld hl,sp+2
+40BD 2A        ld a,(hli)
+40BE 56        ld d,(hl)
+40BF 5F        ld e,a
+40C0 21 21 00  ld hl,$0021
+40C3 19        add hl,de
+40C4 54        ld d,h
+40C5 5D        ld e,l
+40C6 3E FF     ld a,$FF
+40C8 12        ld (de),a
+40C9 C9        ret
+
+; ---- AUDIOIN1(n)
+40CA F8 02     ld hl,sp+2
+40CC 5E        ld e,(hl)
+40CD 7B        ld a,e
+40CE 83        add a,e
+40CF 5F        ld e,a
+40D0 EA B5 DB  ld ($DBB5),a
+40D3 F8 02     ld hl,sp+2
+40D5 5E        ld e,(hl)
+40D6 16 00     ld d,$00
+40D8 CB 23     sla e
+40DA CB 12     rl d
+40DC 21 1B 79  ld hl,$791B
+40DF 19        add hl,de
+40E0 54        ld d,h
+40E1 5D        ld e,l
+40E2 2A        ld a,(hli)
+40E3 56        ld d,(hl)
+40E4 5F        ld e,a
+40E5 EA B3 DB  ld ($DBB3),a
+40E8 7A        ld a,d
+40E9 EA B4 DB  ld ($DBB4),a
+40EC 3E 8A     ld a,$8A
+40EE EA B1 DB  ld ($DBB1),a
+40F1 3E 77     ld a,$77
+40F3 EA B2 DB  ld ($DBB2),a
+40F6 11 B0 DB  ld de,$DBB0
+40F9 D5        push de
+40FA CD 27 40  call $4027
+40FD E8 02     add sp,2
+40FF 3E FE     ld a,$FE
+4101 EA D4 DB  ld ($DBD4),a
+4104 F0 26     ldh a,($FF26)
+4106 F6 01     or $01
+4108 E0 26     ldh ($FF26),a
+410A C9        ret
+
+; ---- AUDIOIN2(n)
+410B F8 02     ld hl,sp+2
+410D 5E        ld e,(hl)
+410E 7B        ld a,e
+410F 83        add a,e
+4110 5F        ld e,a
+4111 EA 90 DB  ld ($DB90),a
+4114 F8 02     ld hl,sp+2
+4116 5E        ld e,(hl)
+4117 16 00     ld d,$00
+4119 CB 23     sla e
+411B CB 12     rl d
+411D 21 1B 79  ld hl,$791B
+4120 19        add hl,de
+4121 54        ld d,h
+4122 5D        ld e,l
+4123 2A        ld a,(hli)
+4124 56        ld d,(hl)
+4125 5F        ld e,a
+4126 EA 8E DB  ld ($DB8E),a
+4129 7A        ld a,d
+412A EA 8F DB  ld ($DB8F),a
+412D 3E 8A     ld a,$8A
+412F EA 8C DB  ld ($DB8C),a
+4132 3E 77     ld a,$77
+4134 EA 8D DB  ld ($DB8D),a
+4137 11 8B DB  ld de,$DB8B
+413A D5        push de
+413B CD 27 40  call $4027
+413E E8 02     add sp,2
+4140 3E FD     ld a,$FD
+4142 EA AF DB  ld ($DBAF),a
+4145 F0 26     ldh a,($FF26)
+4147 F6 02     or $02
+4149 E0 26     ldh ($FF26),a
+414B C9        ret
+
+; ---- AUDIOIN3(n)
+414C F8 02     ld hl,sp+2
+414E 5E        ld e,(hl)
+414F 7B        ld a,e
+4150 83        add a,e
+4151 5F        ld e,a
+4152 EA 6B DB  ld ($DB6B),a
+4155 F8 02     ld hl,sp+2
+4157 5E        ld e,(hl)
+4158 16 00     ld d,$00
+415A CB 23     sla e
+415C CB 12     rl d
+415E 21 1B 79  ld hl,$791B
+4161 19        add hl,de
+4162 54        ld d,h
+4163 5D        ld e,l
+4164 2A        ld a,(hli)
+4165 56        ld d,(hl)
+4166 5F        ld e,a
+4167 EA 69 DB  ld ($DB69),a
+416A 7A        ld a,d
+416B EA 6A DB  ld ($DB6A),a
+416E 3E 8A     ld a,$8A
+4170 EA 67 DB  ld ($DB67),a
+4173 3E 77     ld a,$77
+4175 EA 68 DB  ld ($DB68),a
+4178 11 66 DB  ld de,$DB66
+417B D5        push de
+417C CD 27 40  call $4027
+417F E8 02     add sp,2
+4181 3E FB     ld a,$FB
+4183 EA 8A DB  ld ($DB8A),a
+4186 F0 26     ldh a,($FF26)
+4188 F6 04     or $04
+418A E0 26     ldh ($FF26),a
+418C C9        ret
+
+; ---- AUDIOIN4(n)
+418D C5        push bc
+418E F8 04     ld hl,sp+4
+4190 5E        ld e,(hl)
+4191 7B        ld a,e
+4192 83        add a,e
+4193 4F        ld c,a
+4194 EA EA DA  ld ($DAEA),a
+4197 16 00     ld d,$00
+4199 CB 23     sla e
+419B CB 12     rl d
+419D 21 1B 79  ld hl,$791B
+41A0 19        add hl,de
+41A1 54        ld d,h
+41A2 5D        ld e,l
+41A3 2A        ld a,(hli)
+41A4 56        ld d,(hl)
+41A5 5F        ld e,a
+41A6 EA ED DA  ld ($DAED),a
+41A9 7A        ld a,d
+41AA EA EE DA  ld ($DAEE),a
+41AD 3E 8A     ld a,$8A
+41AF EA F1 DA  ld ($DAF1),a
+41B2 3E 77     ld a,$77
+41B4 EA F2 DA  ld ($DAF2),a
+41B7 3E 00     ld a,$00
+41B9 EA E4 DA  ld ($DAE4),a
+41BC 3E 00     ld a,$00
+41BE EA E0 DA  ld ($DAE0),a
+41C1 3E 00     ld a,$00
+41C3 EA E8 DA  ld ($DAE8),a
+41C6 3E 00     ld a,$00
+41C8 EA CE DA  ld ($DACE),a
+41CB 3E 00     ld a,$00
+41CD EA D0 DA  ld ($DAD0),a
+41D0 3E 01     ld a,$01
+41D2 EA E6 DA  ld ($DAE6),a
+41D5 3E 01     ld a,$01
+41D7 EA F4 DA  ld ($DAF4),a
+41DA 3E 01     ld a,$01
+41DC EA DC DA  ld ($DADC),a
+41DF 3E FF     ld a,$FF
+41E1 EA C8 DA  ld ($DAC8),a
+41E4 F0 26     ldh a,($FF26)
+41E6 F6 08     or $08
+41E8 E0 26     ldh ($FF26),a
+41EA C1        pop bc
+41EB C9        ret
+
+; ---- fxplay (ch 1-3)
+41EC E8 FA     add sp,-6
+41EE C5        push bc
+41EF        HL = &ch->NOTEINIT
+41FB 54        ld d,h
+41FC 5D        ld e,l
+41FD 1A        ld a,(de)
+41FE FE 00     cp $00
+4200 CA DF 42  jp z,$42DF
+4203        HL = &ch->AMPINDEX
+420F 54        ld d,h
+4210 5D        ld e,l
+4211 3E 00     ld a,$00
+4213 12        ld (de),a
+4214        HL = &ch->VIBINDEX
+4220 54        ld d,h
+4221 5D        ld e,l
+4222 3E 00     ld a,$00
+4224 12        ld (de),a
+4225        HL = &ch->ARPINDEX
+4231 54        ld d,h
+4232 5D        ld e,l
+4233 3E 00     ld a,$00
+4235 12        ld (de),a
+4236        HL = &ch->VIBDELAY
+4242 44        ld b,h
+4243 4D        ld c,l
+4244 21 1F 00  ld hl,$001F
+4247 19        add hl,de
+4248 54        ld d,h
+4249 5D        ld e,l
+424A 1A        ld a,(de)
+424B 5F        ld e,a
+424C CB 3B     srl e
+424E CB 3B     srl e
+4250 CB 3B     srl e
+4252 CB 3B     srl e
+4254 7B        ld a,e
+4255 02        ld (bc),a
+4256        HL = &ch->REALLENG
+4262 44        ld b,h
+4263 4D        ld c,l
+4264 0A        ld a,(bc)
+4265 4F        ld c,a
+4266 21 1A 00  ld hl,$001A
+4269 19        add hl,de
+426A 54        ld d,h
+426B 5D        ld e,l
+426C 1A        ld a,(de)
+426D 5F        ld e,a
+426E 79        ld a,c
+426F 93        sub e
+4270 5F        ld e,a
+4271 C6 80     add a,$80
+4273 FE 80     cp $80
+4275 DA 9A 42  jp c,$429A
+4278 CA 9A 42  jp z,$429A
+427B        HL = &ch->VIBDELAY
+4287 44        ld b,h
+4288 4D        ld c,l
+4289 21 0E 00  ld hl,$000E
+428C 19        add hl,de
+428D 54        ld d,h
+428E 5D        ld e,l
+428F 1A        ld a,(de)
+4290 5F        ld e,a
+4291 0A        ld a,(bc)
+4292 93        sub e
+4293 2F        cpl
+4294 3C        inc a
+4295 5F        ld e,a
+4296 02        ld (bc),a
+4297 C3 58 45  jp $4558
+429A        HL = &ch->FX01WORD
+42A6 54        ld d,h
+42A7 5D        ld e,l
+42A8 F8 04     ld hl,sp+4
+42AA 7B        ld a,e
+42AB 22        ld (hli),a
+42AC 72        ld (hl),d
+42AD 1A        ld a,(de)
+42AE 4F        ld c,a
+42AF 06 00     ld b,$00
+42B1 FA 89 7A  ld a,($7A89)    ; high byte of #$00F0
+42B4 57        ld d,a
+42B5 FA 88 7A  ld a,($7A88)    ; low byte of #$00F0
+42B8 5F        ld e,a
+42B9 A1        and c
+42BA 5F        ld e,a
+42BB 7A        ld a,d
+42BC A0        and b
+42BD 57        ld d,a
+42BE F8 04     ld hl,sp+4
+42C0 2A        ld a,(hli)
+42C1 46        ld b,(hl)
+42C2 4F        ld c,a
+42C3 7B        ld a,e
+42C4 02        ld (bc),a
+42C5        HL = &ch->VIBDELAY
+42D1 44        ld b,h
+42D2 4D        ld c,l
+42D3 21 0E 00  ld hl,$000E
+42D6 19        add hl,de
+42D7 54        ld d,h
+42D8 5D        ld e,l
+42D9 1A        ld a,(de)
+42DA 5F        ld e,a
+42DB 02        ld (bc),a
+42DC C3 58 45  jp $4558
+42DF        DE = ch
+42E7 01 66 DB  ld bc,$DB66
+42EA 79        ld a,c
+42EB BB        cp e
+42EC 20 05     jr nz,$42F3
+42EE 78        ld a,b
+42EF BA        cp d
+42F0 CA F1 43  jp z,$43F1
+42F3        HL = &ch->FX02WORD
+42FF 54        ld d,h
+4300 5D        ld e,l
+4301 1A        ld a,(de)
+4302 5F        ld e,a
+4303 3E 0F     ld a,$0F
+4305 A3        and e
+4306 5F        ld e,a
+4307 F8 06     ld hl,sp+6
+4309 73        ld (hl),e
+430A F8 06     ld hl,sp+6
+430C 3E 00     ld a,$00
+430E BE        cp (hl)
+430F CA F1 43  jp z,$43F1
+4312        HL = &ch->PULINDEX
+431E 54        ld d,h
+431F 5D        ld e,l
+4320 1A        ld a,(de)
+4321 5F        ld e,a
+4322 F8 06     ld hl,sp+6
+4324 4E        ld c,(hl)
+4325 06 00     ld b,$00
+4327 CB 21     sla c
+4329 CB 10     rl b
+432B 21 97 78  ld hl,$7897
+432E 09        add hl,bc
+432F 44        ld b,h
+4330 4D        ld c,l
+4331 2A        ld a,(hli)
+4332 46        ld b,(hl)
+4333 4F        ld c,a
+4334 7B        ld a,e
+4335 81        add a,c
+4336 5F        ld e,a
+4337 3E 00     ld a,$00
+4339 88        adc a,b
+433A 57        ld d,a
+433B 1A        ld a,(de)
+433C 5F        ld e,a
+433D F8 07     ld hl,sp+7
+433F 73        ld (hl),e
+4340 16 00     ld d,$00
+4342 FA 87 7A  ld a,($7A87)    ; high byte of #$00FE
+4345 47        ld b,a
+4346 FA 86 7A  ld a,($7A86)    ; low byte of #$00FE
+4349 4F        ld c,a
+434A BB        cp e
+434B 20 05     jr nz,$4352
+434D 78        ld a,b
+434E BA        cp d
+434F CA F1 43  jp z,$43F1
+4352 F8 07     ld hl,sp+7
+4354 5E        ld e,(hl)
+4355 16 00     ld d,$00
+4357 FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+435A 47        ld b,a
+435B FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+435E 4F        ld c,a
+435F BB        cp e
+4360 C2 CF 43  jp nz,$43CF
+4363 78        ld a,b
+4364 BA        cp d
+4365 C2 CF 43  jp nz,$43CF
+4368        HL = &ch->PULINDEX
+4374 54        ld d,h
+4375 5D        ld e,l
+4376 F8 04     ld hl,sp+4
+4378 7B        ld a,e
+4379 22        ld (hli),a
+437A 72        ld (hl),d
+437B 1A        ld a,(de)
+437C 4F        ld c,a
+437D 0C        inc c
+437E F8 06     ld hl,sp+6
+4380 46        ld b,(hl)
+4381 58        ld e,b
+4382 16 00     ld d,$00
+4384 CB 23     sla e
+4386 CB 12     rl d
+4388 21 97 78  ld hl,$7897
+438B 19        add hl,de
+438C 54        ld d,h
+438D 5D        ld e,l
+438E 2A        ld a,(hli)
+438F 56        ld d,(hl)
+4390 5F        ld e,a
+4391 79        ld a,c
+4392 83        add a,e
+4393 5F        ld e,a
+4394 3E 00     ld a,$00
+4396 8A        adc a,d
+4397 57        ld d,a
+4398 1A        ld a,(de)
+4399 5F        ld e,a
+439A F8 04     ld hl,sp+4
+439C 2A        ld a,(hli)
+439D 46        ld b,(hl)
+439E 4F        ld c,a
+439F 7B        ld a,e
+43A0 02        ld (bc),a
+43A1        HL = &ch->PULINDEX
+43AD 54        ld d,h
+43AE 5D        ld e,l
+43AF 1A        ld a,(de)
+43B0 5F        ld e,a
+43B1 F8 06     ld hl,sp+6
+43B3 4E        ld c,(hl)
+43B4 06 00     ld b,$00
+43B6 CB 21     sla c
+43B8 CB 10     rl b
+43BA 21 97 78  ld hl,$7897
+43BD 09        add hl,bc
+43BE 44        ld b,h
+43BF 4D        ld c,l
+43C0 2A        ld a,(hli)
+43C1 46        ld b,(hl)
+43C2 4F        ld c,a
+43C3 7B        ld a,e
+43C4 81        add a,c
+43C5 5F        ld e,a
+43C6 3E 00     ld a,$00
+43C8 88        adc a,b
+43C9 57        ld d,a
+43CA 1A        ld a,(de)
+43CB 5F        ld e,a
+43CC F8 07     ld hl,sp+7
+43CE 73        ld (hl),e
+43CF        HL = &ch->PULSVALU
+43DB 54        ld d,h
+43DC 5D        ld e,l
+43DD F8 07     ld hl,sp+7
+43DF 4E        ld c,(hl)
+43E0 79        ld a,c
+43E1 12        ld (de),a
+43E2        HL = &ch->PULINDEX
+43EE 54        ld d,h
+43EF 5D        ld e,l
+43F0 34        inc (hl)
+43F1        HL = &ch->FX01WORD
+43FD 54        ld d,h
+43FE 5D        ld e,l
+43FF 1A        ld a,(de)
+4400 5F        ld e,a
+4401 3E 0F     ld a,$0F
+4403 A3        and e
+4404 5F        ld e,a
+4405 F8 06     ld hl,sp+6
+4407 73        ld (hl),e
+4408 F8 06     ld hl,sp+6
+440A 3E 00     ld a,$00
+440C BE        cp (hl)
+440D CA 58 45  jp z,$4558
+4410        HL = &ch->VIBDELAY
+441C 44        ld b,h
+441D 4D        ld c,l
+441E 0A        ld a,(bc)
+441F 4F        ld c,a
+4420 21 0D 00  ld hl,$000D
+4423 19        add hl,de
+4424 54        ld d,h
+4425 5D        ld e,l
+4426 1A        ld a,(de)
+4427 B9        cp c
+4428 D2 58 45  jp nc,$4558
+442B        HL = &ch->VIBINDEX
+4437 54        ld d,h
+4438 5D        ld e,l
+4439 1A        ld a,(de)
+443A 5F        ld e,a
+443B F8 06     ld hl,sp+6
+443D 4E        ld c,(hl)
+443E 06 00     ld b,$00
+4440 CB 21     sla c
+4442 CB 10     rl b
+4444 21 8F 78  ld hl,$788F
+4447 09        add hl,bc
+4448 44        ld b,h
+4449 4D        ld c,l
+444A 2A        ld a,(hli)
+444B 46        ld b,(hl)
+444C 4F        ld c,a
+444D 7B        ld a,e
+444E 81        add a,c
+444F 5F        ld e,a
+4450 3E 00     ld a,$00
+4452 88        adc a,b
+4453 57        ld d,a
+4454 1A        ld a,(de)
+4455 5F        ld e,a
+4456 F8 07     ld hl,sp+7
+4458 73        ld (hl),e
+4459 16 00     ld d,$00
+445B FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+445E 47        ld b,a
+445F FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+4462 4F        ld c,a
+4463 BB        cp e
+4464 C2 AB 44  jp nz,$44AB
+4467 78        ld a,b
+4468 BA        cp d
+4469 C2 AB 44  jp nz,$44AB
+446C        HL = &ch->VIBINDEX
+4478 54        ld d,h
+4479 5D        ld e,l
+447A 3E 00     ld a,$00
+447C 12        ld (de),a
+447D        HL = &ch->VIBINDEX
+4489 54        ld d,h
+448A 5D        ld e,l
+448B 1A        ld a,(de)
+448C 5F        ld e,a
+448D F8 06     ld hl,sp+6
+448F 4E        ld c,(hl)
+4490 06 00     ld b,$00
+4492 CB 21     sla c
+4494 CB 10     rl b
+4496 21 8F 78  ld hl,$788F
+4499 09        add hl,bc
+449A 44        ld b,h
+449B 4D        ld c,l
+449C 2A        ld a,(hli)
+449D 46        ld b,(hl)
+449E 4F        ld c,a
+449F 7B        ld a,e
+44A0 81        add a,c
+44A1 5F        ld e,a
+44A2 3E 00     ld a,$00
+44A4 88        adc a,b
+44A5 57        ld d,a
+44A6 1A        ld a,(de)
+44A7 5F        ld e,a
+44A8 F8 07     ld hl,sp+7
+44AA 73        ld (hl),e
+44AB F8 07     ld hl,sp+7
+44AD 5E        ld e,(hl)
+44AE 16 00     ld d,$00
+44B0 FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+44B3 47        ld b,a
+44B4 FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+44B7 4F        ld c,a
+44B8 7A        ld a,d
+44B9 C6 80     add a,$80
+44BB 6F        ld l,a
+44BC 78        ld a,b
+44BD C6 80     add a,$80
+44BF BD        cp l
+44C0 20 02     jr nz,$44C4
+44C2 79        ld a,c
+44C3 BB        cp e
+44C4 D2 1C 45  jp nc,$451C
+44C7        HL = &ch->LOFRQWRD
+44D3 54        ld d,h
+44D4 5D        ld e,l
+44D5 F8 04     ld hl,sp+4
+44D7 7B        ld a,e
+44D8 22        ld (hli),a
+44D9 72        ld (hl),d
+44DA 62        ld h,d
+44DB 6B        ld l,e
+44DC 2A        ld a,(hli)
+44DD 46        ld b,(hl)
+44DE 4F        ld c,a
+44DF F8 02     ld hl,sp+2
+44E1 79        ld a,c
+44E2 22        ld (hli),a
+44E3 70        ld (hl),b
+44E4 FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+44E7 57        ld d,a
+44E8 FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+44EB 5F        ld e,a
+44EC F8 07     ld hl,sp+7
+44EE 4E        ld c,(hl)
+44EF 06 00     ld b,$00
+44F1 7B        ld a,e
+44F2 91        sub c
+44F3 5F        ld e,a
+44F4 7A        ld a,d
+44F5 98        sbc a,b
+44F6 57        ld d,a
+44F7 FA 81 7A  ld a,($7A81)    ; high byte of #$0001
+44FA 47        ld b,a
+44FB FA 80 7A  ld a,($7A80)    ; low byte of #$0001
+44FE 4F        ld c,a
+44FF 7B        ld a,e
+4500 81        add a,c
+4501 5F        ld e,a
+4502 7A        ld a,d
+4503 88        adc a,b
+4504 57        ld d,a
+4505 F8 02     ld hl,sp+2
+4507 2A        ld a,(hli)
+4508 46        ld b,(hl)
+4509 4F        ld c,a
+450A 93        sub e
+450B 5F        ld e,a
+450C 78        ld a,b
+450D 9A        sbc a,d
+450E 57        ld d,a
+450F F8 04     ld hl,sp+4
+4511 2A        ld a,(hli)
+4512 46        ld b,(hl)
+4513 4F        ld c,a
+4514 7B        ld a,e
+4515 02        ld (bc),a
+4516 03        inc bc
+4517 7A        ld a,d
+4518 02        ld (bc),a
+4519 C3 49 45  jp $4549
+451C        HL = &ch->LOFRQWRD
+4528 54        ld d,h
+4529 5D        ld e,l
+452A F8 04     ld hl,sp+4
+452C 7B        ld a,e
+452D 22        ld (hli),a
+452E 72        ld (hl),d
+452F 62        ld h,d
+4530 6B        ld l,e
+4531 2A        ld a,(hli)
+4532 46        ld b,(hl)
+4533 4F        ld c,a
+4534 F8 07     ld hl,sp+7
+4536 5E        ld e,(hl)
+4537 16 00     ld d,$00
+4539 79        ld a,c
+453A 83        add a,e
+453B 5F        ld e,a
+453C 78        ld a,b
+453D 8A        adc a,d
+453E 57        ld d,a
+453F F8 04     ld hl,sp+4
+4541 2A        ld a,(hli)
+4542 46        ld b,(hl)
+4543 4F        ld c,a
+4544 7B        ld a,e
+4545 02        ld (bc),a
+4546 03        inc bc
+4547 7A        ld a,d
+4548 02        ld (bc),a
+4549        HL = &ch->VIBINDEX
+4555 54        ld d,h
+4556 5D        ld e,l
+4557 34        inc (hl)
+4558        HL = &ch->AMPINDEX
+4564 44        ld b,h
+4565 4D        ld c,l
+4566 0A        ld a,(bc)
+4567 4F        ld c,a
+4568 21 20 00  ld hl,$0020
+456B 19        add hl,de
+456C 54        ld d,h
+456D 5D        ld e,l
+456E 1A        ld a,(de)
+456F 5F        ld e,a
+4570 3E 7F     ld a,$7F
+4572 A3        and e
+4573 5F        ld e,a
+4574 16 00     ld d,$00
+4576 CB 23     sla e
+4578 CB 12     rl d
+457A 21 5B 78  ld hl,$785B
+457D 19        add hl,de
+457E 54        ld d,h
+457F 5D        ld e,l
+4580 2A        ld a,(hli)
+4581 56        ld d,(hl)
+4582 5F        ld e,a
+4583 79        ld a,c
+4584 83        add a,e
+4585 5F        ld e,a
+4586 3E 00     ld a,$00
+4588 8A        adc a,d
+4589 57        ld d,a
+458A 1A        ld a,(de)
+458B 5F        ld e,a
+458C F8 07     ld hl,sp+7
+458E 73        ld (hl),e
+458F 16 00     ld d,$00
+4591 FA 87 7A  ld a,($7A87)    ; high byte of #$00FE
+4594 47        ld b,a
+4595 FA 86 7A  ld a,($7A86)    ; low byte of #$00FE
+4598 4F        ld c,a
+4599 BB        cp e
+459A 20 05     jr nz,$45A1
+459C 78        ld a,b
+459D BA        cp d
+459E CA F5 45  jp z,$45F5
+45A1        DE = ch
+45A9 01 66 DB  ld bc,$DB66
+45AC 79        ld a,c
+45AD BB        cp e
+45AE 20 05     jr nz,$45B5
+45B0 78        ld a,b
+45B1 BA        cp d
+45B2 CA D3 45  jp z,$45D3
+45B5        HL = &ch->AMPLITUD
+45C1 54        ld d,h
+45C2 5D        ld e,l
+45C3 F8 07     ld hl,sp+7
+45C5 4E        ld c,(hl)
+45C6 CB 21     sla c
+45C8 CB 21     sla c
+45CA CB 21     sla c
+45CC CB 21     sla c
+45CE 79        ld a,c
+45CF 12        ld (de),a
+45D0 C3 E6 45  jp $45E6
+45D3        HL = &ch->AMPLITUD
+45DF 54        ld d,h
+45E0 5D        ld e,l
+45E1 F8 07     ld hl,sp+7
+45E3 4E        ld c,(hl)
+45E4 79        ld a,c
+45E5 12        ld (de),a
+45E6        HL = &ch->AMPINDEX
+45F2 54        ld d,h
+45F3 5D        ld e,l
+45F4 34        inc (hl)
+45F5        HL = &ch->FX01WORD
+4601 54        ld d,h
+4602 5D        ld e,l
+4603 1A        ld a,(de)
+4604 5F        ld e,a
+4605 3E 40     ld a,$40
+4607 A3        and e
+4608 5F        ld e,a
+4609 FE 00     cp $00
+460B CA AA 47  jp z,$47AA
+460E        HL = &ch->ARPNUMBO
+461A 44        ld b,h
+461B 4D        ld c,l
+461C 0A        ld a,(bc)
+461D 4F        ld c,a
+461E F8 06     ld hl,sp+6
+4620 71        ld (hl),c
+4621 21 1E 00  ld hl,$001E
+4624 19        add hl,de
+4625 54        ld d,h
+4626 5D        ld e,l
+4627 1A        ld a,(de)
+4628 5F        ld e,a
+4629 16 00     ld d,$00
+462B FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+462E 47        ld b,a
+462F FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+4632 4F        ld c,a
+4633 A3        and e
+4634 5F        ld e,a
+4635 78        ld a,b
+4636 A2        and d
+4637 57        ld d,a
+4638 FA 7F 7A  ld a,($7A7F)    ; high byte of #$0000
+463B 47        ld b,a
+463C FA 7E 7A  ld a,($7A7E)    ; low byte of #$0000
+463F 4F        ld c,a
+4640 BB        cp e
+4641 20 05     jr nz,$4648
+4643 78        ld a,b
+4644 BA        cp d
+4645 CA 4E 46  jp z,$464E
+4648 F8 06     ld hl,sp+6
+464A 7E        ld a,(hl)
+464B C6 20     add a,$20
+464D 77        ld (hl),a
+464E        HL = &ch->ARPINDEX
+465A 54        ld d,h
+465B 5D        ld e,l
+465C 1A        ld a,(de)
+465D 5F        ld e,a
+465E F8 06     ld hl,sp+6
+4660 4E        ld c,(hl)
+4661 06 00     ld b,$00
+4663 CB 21     sla c
+4665 CB 10     rl b
+4667 21 A7 78  ld hl,$78A7
+466A 09        add hl,bc
+466B 44        ld b,h
+466C 4D        ld c,l
+466D 2A        ld a,(hli)
+466E 46        ld b,(hl)
+466F 4F        ld c,a
+4670 7B        ld a,e
+4671 81        add a,c
+4672 5F        ld e,a
+4673 3E 00     ld a,$00
+4675 88        adc a,b
+4676 57        ld d,a
+4677 1A        ld a,(de)
+4678 5F        ld e,a
+4679 F8 07     ld hl,sp+7
+467B 73        ld (hl),e
+467C 16 00     ld d,$00
+467E FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+4681 47        ld b,a
+4682 FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+4685 4F        ld c,a
+4686 BB        cp e
+4687 20 05     jr nz,$468E
+4689 78        ld a,b
+468A BA        cp d
+468B CA 71 47  jp z,$4771
+468E F8 07     ld hl,sp+7
+4690 5E        ld e,(hl)
+4691 16 00     ld d,$00
+4693 FA 87 7A  ld a,($7A87)    ; high byte of #$00FE
+4696 47        ld b,a
+4697 FA 86 7A  ld a,($7A86)    ; low byte of #$00FE
+469A 4F        ld c,a
+469B BB        cp e
+469C 20 05     jr nz,$46A3
+469E 78        ld a,b
+469F BA        cp d
+46A0 CA AA 47  jp z,$47AA
+46A3 F8 07     ld hl,sp+7
+46A5 5E        ld e,(hl)
+46A6 16 00     ld d,$00
+46A8 FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+46AB 47        ld b,a
+46AC FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+46AF 4F        ld c,a
+46B0 78        ld a,b
+46B1 C6 80     add a,$80
+46B3 6F        ld l,a
+46B4 7A        ld a,d
+46B5 C6 80     add a,$80
+46B7 BD        cp l
+46B8 20 02     jr nz,$46BC
+46BA 7B        ld a,e
+46BB B9        cp c
+46BC DA 10 47  jp c,$4710
+46BF        HL = &ch->ARPONOTO
+46CB 54        ld d,h
+46CC 5D        ld e,l
+46CD F8 07     ld hl,sp+7
+46CF 4E        ld c,(hl)
+46D0 3E 7F     ld a,$7F
+46D2 A1        and c
+46D3 4F        ld c,a
+46D4 12        ld (de),a
+46D5        HL = &ch->ARPINDEX
+46E1 54        ld d,h
+46E2 5D        ld e,l
+46E3 34        inc (hl)
+46E4        HL = &ch->LOFRQWRD
+46F0 44        ld b,h
+46F1 4D        ld c,l
+46F2 21 15 00  ld hl,$0015
+46F5 19        add hl,de
+46F6 54        ld d,h
+46F7 5D        ld e,l
+46F8 1A        ld a,(de)
+46F9 5F        ld e,a
+46FA 16 00     ld d,$00
+46FC CB 23     sla e
+46FE CB 12     rl d
+4700 21 7E 79  ld hl,$797E
+4703 19        add hl,de
+4704 54        ld d,h
+4705 5D        ld e,l
+4706 2A        ld a,(hli)
+4707 56        ld d,(hl)
+4708 5F        ld e,a
+4709 02        ld (bc),a
+470A 03        inc bc
+470B 7A        ld a,d
+470C 02        ld (bc),a
+470D C3 AA 47  jp $47AA
+4710        HL = &ch->ARPONOTO
+471C 44        ld b,h
+471D 4D        ld c,l
+471E F8 04     ld hl,sp+4
+4720 79        ld a,c
+4721 22        ld (hli),a
+4722 70        ld (hl),b
+4723 F8 07     ld hl,sp+7
+4725 4E        ld c,(hl)
+4726 21 0F 00  ld hl,$000F
+4729 19        add hl,de
+472A 54        ld d,h
+472B 5D        ld e,l
+472C 1A        ld a,(de)
+472D 81        add a,c
+472E 5F        ld e,a
+472F F8 04     ld hl,sp+4
+4731 2A        ld a,(hli)
+4732 46        ld b,(hl)
+4733 4F        ld c,a
+4734 7B        ld a,e
+4735 02        ld (bc),a
+4736        HL = &ch->ARPINDEX
+4742 54        ld d,h
+4743 5D        ld e,l
+4744 34        inc (hl)
+4745        HL = &ch->LOFRQWRD
+4751 44        ld b,h
+4752 4D        ld c,l
+4753 21 15 00  ld hl,$0015
+4756 19        add hl,de
+4757 54        ld d,h
+4758 5D        ld e,l
+4759 1A        ld a,(de)
+475A 5F        ld e,a
+475B 16 00     ld d,$00
+475D CB 23     sla e
+475F CB 12     rl d
+4761 21 7E 79  ld hl,$797E
+4764 19        add hl,de
+4765 54        ld d,h
+4766 5D        ld e,l
+4767 2A        ld a,(hli)
+4768 56        ld d,(hl)
+4769 5F        ld e,a
+476A 02        ld (bc),a
+476B 03        inc bc
+476C 7A        ld a,d
+476D 02        ld (bc),a
+476E C3 AA 47  jp $47AA
+4771        HL = &ch->ARPINDEX
+477D 54        ld d,h
+477E 5D        ld e,l
+477F F8 04     ld hl,sp+4
+4781 7B        ld a,e
+4782 22        ld (hli),a
+4783 72        ld (hl),d
+4784 1A        ld a,(de)
+4785 4F        ld c,a
+4786 0C        inc c
+4787 F8 06     ld hl,sp+6
+4789 46        ld b,(hl)
+478A 58        ld e,b
+478B 16 00     ld d,$00
+478D CB 23     sla e
+478F CB 12     rl d
+4791 21 A7 78  ld hl,$78A7
+4794 19        add hl,de
+4795 54        ld d,h
+4796 5D        ld e,l
+4797 2A        ld a,(hli)
+4798 56        ld d,(hl)
+4799 5F        ld e,a
+479A 79        ld a,c
+479B 83        add a,e
+479C 5F        ld e,a
+479D 3E 00     ld a,$00
+479F 8A        adc a,d
+47A0 57        ld d,a
+47A1 1A        ld a,(de)
+47A2 5F        ld e,a
+47A3 F8 04     ld hl,sp+4
+47A5 2A        ld a,(hli)
+47A6 46        ld b,(hl)
+47A7 4F        ld c,a
+47A8 7B        ld a,e
+47A9 02        ld (bc),a
+47AA C1        pop bc
+47AB E8 06     add sp,6
+47AD C9        ret
+
+; ---- audioplay (ch 1-3)
+47AE E8 FB     add sp,-5
+47B0 C5        push bc
+47B1        DE = ch
+47B9 1A        ld a,(de)
+47BA 5F        ld e,a
+47BB 3E 01     ld a,$01
+47BD A3        and e
+47BE 5F        ld e,a
+47BF FE 01     cp $01
+47C1 CA C7 47  jp z,$47C7
+47C4 C3 73 51  jp $5173
+47C7        DE = ch
+47CF 01 B0 DB  ld bc,$DBB0
+47D2 79        ld a,c
+47D3 BB        cp e
+47D4 C2 9A 48  jp nz,$489A
+47D7 78        ld a,b
+47D8 BA        cp d
+47D9 C2 9A 48  jp nz,$489A
+47DC 3E 00     ld a,$00
+47DE E0 10     ldh ($FF10),a
+47E0        HL = &ch->PULSVALU
+47EC 54        ld d,h
+47ED 5D        ld e,l
+47EE 1A        ld a,(de)
+47EF 5F        ld e,a
+47F0 E0 11     ldh ($FF11),a
+47F2        HL = &ch->LOFRQWRD
+47FE 54        ld d,h
+47FF 5D        ld e,l
+4800 2A        ld a,(hli)
+4801 56        ld d,(hl)
+4802 5F        ld e,a
+4803 FA 7D 7A  ld a,($7A7D)    ; high byte of #$00FF
+4806 47        ld b,a
+4807 FA 7C 7A  ld a,($7A7C)    ; low byte of #$00FF
+480A 4F        ld c,a
+480B A3        and e
+480C 5F        ld e,a
+480D 78        ld a,b
+480E A2        and d
+480F 57        ld d,a
+4810 7B        ld a,e
+4811 E0 13     ldh ($FF13),a
+4813        HL = &ch->AMPLITUD
+481F 44        ld b,h
+4820 4D        ld c,l
+4821 0A        ld a,(bc)
+4822 4F        ld c,a
+4823 21 21 00  ld hl,$0021
+4826 19        add hl,de
+4827 54        ld d,h
+4828 5D        ld e,l
+4829 1A        ld a,(de)
+482A B9        cp c
+482B CA 7F 48  jp z,$487F
+482E        HL = &ch->AMPLITUD
+483A 54        ld d,h
+483B 5D        ld e,l
+483C 1A        ld a,(de)
+483D 5F        ld e,a
+483E E0 12     ldh ($FF12),a
+4840        HL = &ch->AMPLSAME
+484C 44        ld b,h
+484D 4D        ld c,l
+484E 21 1C 00  ld hl,$001C
+4851 19        add hl,de
+4852 54        ld d,h
+4853 5D        ld e,l
+4854 1A        ld a,(de)
+4855 5F        ld e,a
+4856 02        ld (bc),a
+4857        HL = &ch->LOFRQWRD
+4863 54        ld d,h
+4864 5D        ld e,l
+4865 2A        ld a,(hli)
+4866 56        ld d,(hl)
+4867 5F        ld e,a
+4868 7A        ld a,d
+4869 5F        ld e,a
+486A AF        xor a
+486B 57        ld d,a
+486C FA 7B 7A  ld a,($7A7B)    ; high byte of #$0080
+486F 47        ld b,a
+4870 FA 7A 7A  ld a,($7A7A)    ; low byte of #$0080
+4873 4F        ld c,a
+4874 B3        or e
+4875 5F        ld e,a
+4876 78        ld a,b
+4877 B2        or d
+4878 57        ld d,a
+4879 7B        ld a,e
+487A E0 14     ldh ($FF14),a
+487C C3 16 4A  jp $4A16
+487F        HL = &ch->LOFRQWRD
+488B 54        ld d,h
+488C 5D        ld e,l
+488D 2A        ld a,(hli)
+488E 56        ld d,(hl)
+488F 5F        ld e,a
+4890 7A        ld a,d
+4891 5F        ld e,a
+4892 AF        xor a
+4893 57        ld d,a
+4894 7B        ld a,e
+4895 E0 14     ldh ($FF14),a
+4897 C3 16 4A  jp $4A16
+489A        DE = ch
+48A2 01 8B DB  ld bc,$DB8B
+48A5 79        ld a,c
+48A6 BB        cp e
+48A7 C2 69 49  jp nz,$4969
+48AA 78        ld a,b
+48AB BA        cp d
+48AC C2 69 49  jp nz,$4969
+48AF        HL = &ch->PULSVALU
+48BB 54        ld d,h
+48BC 5D        ld e,l
+48BD 1A        ld a,(de)
+48BE 5F        ld e,a
+48BF E0 16     ldh ($FF16),a
+48C1        HL = &ch->LOFRQWRD
+48CD 54        ld d,h
+48CE 5D        ld e,l
+48CF 2A        ld a,(hli)
+48D0 56        ld d,(hl)
+48D1 5F        ld e,a
+48D2 FA 7D 7A  ld a,($7A7D)    ; high byte of #$00FF
+48D5 47        ld b,a
+48D6 FA 7C 7A  ld a,($7A7C)    ; low byte of #$00FF
+48D9 4F        ld c,a
+48DA A3        and e
+48DB 5F        ld e,a
+48DC 78        ld a,b
+48DD A2        and d
+48DE 57        ld d,a
+48DF 7B        ld a,e
+48E0 E0 18     ldh ($FF18),a
+48E2        HL = &ch->AMPLITUD
+48EE 44        ld b,h
+48EF 4D        ld c,l
+48F0 0A        ld a,(bc)
+48F1 4F        ld c,a
+48F2 21 21 00  ld hl,$0021
+48F5 19        add hl,de
+48F6 54        ld d,h
+48F7 5D        ld e,l
+48F8 1A        ld a,(de)
+48F9 B9        cp c
+48FA CA 4E 49  jp z,$494E
+48FD        HL = &ch->AMPLITUD
+4909 54        ld d,h
+490A 5D        ld e,l
+490B 1A        ld a,(de)
+490C 5F        ld e,a
+490D E0 17     ldh ($FF17),a
+490F        HL = &ch->AMPLSAME
+491B 44        ld b,h
+491C 4D        ld c,l
+491D 21 1C 00  ld hl,$001C
+4920 19        add hl,de
+4921 54        ld d,h
+4922 5D        ld e,l
+4923 1A        ld a,(de)
+4924 5F        ld e,a
+4925 02        ld (bc),a
+4926        HL = &ch->LOFRQWRD
+4932 54        ld d,h
+4933 5D        ld e,l
+4934 2A        ld a,(hli)
+4935 56        ld d,(hl)
+4936 5F        ld e,a
+4937 7A        ld a,d
+4938 5F        ld e,a
+4939 AF        xor a
+493A 57        ld d,a
+493B FA 7B 7A  ld a,($7A7B)    ; high byte of #$0080
+493E 47        ld b,a
+493F FA 7A 7A  ld a,($7A7A)    ; low byte of #$0080
+4942 4F        ld c,a
+4943 B3        or e
+4944 5F        ld e,a
+4945 78        ld a,b
+4946 B2        or d
+4947 57        ld d,a
+4948 7B        ld a,e
+4949 E0 19     ldh ($FF19),a
+494B C3 16 4A  jp $4A16
+494E        HL = &ch->LOFRQWRD
+495A 54        ld d,h
+495B 5D        ld e,l
+495C 2A        ld a,(hli)
+495D 56        ld d,(hl)
+495E 5F        ld e,a
+495F 7A        ld a,d
+4960 5F        ld e,a
+4961 AF        xor a
+4962 57        ld d,a
+4963 7B        ld a,e
+4964 E0 19     ldh ($FF19),a
+4966 C3 16 4A  jp $4A16
+4969 3E 80     ld a,$80
+496B E0 1A     ldh ($FF1A),a
+496D 3E 00     ld a,$00
+496F E0 1B     ldh ($FF1B),a
+4971        HL = &ch->LOFRQWRD
+497D 54        ld d,h
+497E 5D        ld e,l
+497F 2A        ld a,(hli)
+4980 56        ld d,(hl)
+4981 5F        ld e,a
+4982 FA 7D 7A  ld a,($7A7D)    ; high byte of #$00FF
+4985 47        ld b,a
+4986 FA 7C 7A  ld a,($7A7C)    ; low byte of #$00FF
+4989 4F        ld c,a
+498A A3        and e
+498B 5F        ld e,a
+498C 78        ld a,b
+498D A2        and d
+498E 57        ld d,a
+498F 7B        ld a,e
+4990 E0 1D     ldh ($FF1D),a
+4992        HL = &ch->AMPLITUD
+499E 44        ld b,h
+499F 4D        ld c,l
+49A0 0A        ld a,(bc)
+49A1 4F        ld c,a
+49A2 21 21 00  ld hl,$0021
+49A5 19        add hl,de
+49A6 54        ld d,h
+49A7 5D        ld e,l
+49A8 1A        ld a,(de)
+49A9 B9        cp c
+49AA CA FE 49  jp z,$49FE
+49AD        HL = &ch->AMPLITUD
+49B9 54        ld d,h
+49BA 5D        ld e,l
+49BB 1A        ld a,(de)
+49BC 5F        ld e,a
+49BD E0 1C     ldh ($FF1C),a
+49BF        HL = &ch->AMPLSAME
+49CB 44        ld b,h
+49CC 4D        ld c,l
+49CD 21 1C 00  ld hl,$001C
+49D0 19        add hl,de
+49D1 54        ld d,h
+49D2 5D        ld e,l
+49D3 1A        ld a,(de)
+49D4 5F        ld e,a
+49D5 02        ld (bc),a
+49D6        HL = &ch->LOFRQWRD
+49E2 54        ld d,h
+49E3 5D        ld e,l
+49E4 2A        ld a,(hli)
+49E5 56        ld d,(hl)
+49E6 5F        ld e,a
+49E7 7A        ld a,d
+49E8 5F        ld e,a
+49E9 AF        xor a
+49EA 57        ld d,a
+49EB FA 7B 7A  ld a,($7A7B)    ; high byte of #$0080
+49EE 47        ld b,a
+49EF FA 7A 7A  ld a,($7A7A)    ; low byte of #$0080
+49F2 4F        ld c,a
+49F3 B3        or e
+49F4 5F        ld e,a
+49F5 78        ld a,b
+49F6 B2        or d
+49F7 57        ld d,a
+49F8 7B        ld a,e
+49F9 E0 1E     ldh ($FF1E),a
+49FB C3 16 4A  jp $4A16
+49FE        HL = &ch->LOFRQWRD
+4A0A 54        ld d,h
+4A0B 5D        ld e,l
+4A0C 2A        ld a,(hli)
+4A0D 56        ld d,(hl)
+4A0E 5F        ld e,a
+4A0F 7A        ld a,d
+4A10 5F        ld e,a
+4A11 AF        xor a
+4A12 57        ld d,a
+4A13 7B        ld a,e
+4A14 E0 1E     ldh ($FF1E),a
+4A16        HL = &ch->REALPLAY
+4A22 54        ld d,h
+4A23 5D        ld e,l
+4A24 3E 00     ld a,$00
+4A26 12        ld (de),a
+4A27        HL = &ch->SPDCOUNT
+4A33 54        ld d,h
+4A34 5D        ld e,l
+4A35 35        dec (hl)
+4A36        HL = &ch->SPDCOUNT
+4A42 54        ld d,h
+4A43 5D        ld e,l
+4A44 1A        ld a,(de)
+4A45 FE 00     cp $00
+4A47 C2 C3 4A  jp nz,$4AC3
+4A4A        HL = &ch->SPDCHECK
+4A56 54        ld d,h
+4A57 5D        ld e,l
+4A58 1A        ld a,(de)
+4A59 5F        ld e,a
+4A5A 16 00     ld d,$00
+4A5C FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+4A5F 47        ld b,a
+4A60 FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+4A63 4F        ld c,a
+4A64 BB        cp e
+4A65 C2 91 4A  jp nz,$4A91
+4A68 78        ld a,b
+4A69 BA        cp d
+4A6A C2 91 4A  jp nz,$4A91
+4A6D        HL = &ch->SPDCOUNT
+4A79 44        ld b,h
+4A7A 4D        ld c,l
+4A7B 21 05 00  ld hl,$0005
+4A7E 19        add hl,de
+4A7F 54        ld d,h
+4A80 5D        ld e,l
+4A81 1A        ld a,(de)
+4A82 5F        ld e,a
+4A83 C6 70     add a,$70
+4A85 5F        ld e,a
+4A86 3E 00     ld a,$00
+4A88 CE 59     adc a,$59
+4A8A 57        ld d,a
+4A8B 1A        ld a,(de)
+4A8C 5F        ld e,a
+4A8D 02        ld (bc),a
+4A8E C3 B2 4A  jp $4AB2
+4A91        HL = &ch->SPDCOUNT
+4A9D 44        ld b,h
+4A9E 4D        ld c,l
+4A9F 21 05 00  ld hl,$0005
+4AA2 19        add hl,de
+4AA3 54        ld d,h
+4AA4 5D        ld e,l
+4AA5 1A        ld a,(de)
+4AA6 5F        ld e,a
+4AA7 C6 6F     add a,$6F
+4AA9 5F        ld e,a
+4AAA 3E 00     ld a,$00
+4AAC CE 59     adc a,$59
+4AAE 57        ld d,a
+4AAF 1A        ld a,(de)
+4AB0 5F        ld e,a
+4AB1 02        ld (bc),a
+4AB2        HL = &ch->REALPLAY
+4ABE 54        ld d,h
+4ABF 5D        ld e,l
+4AC0 3E FF     ld a,$FF
+4AC2 12        ld (de),a
+4AC3        HL = &ch->REALPLAY
+4ACF 54        ld d,h
+4AD0 5D        ld e,l
+4AD1 1A        ld a,(de)
+4AD2 5F        ld e,a
+4AD3 16 00     ld d,$00
+4AD5 FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+4AD8 47        ld b,a
+4AD9 FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+4ADC 4F        ld c,a
+4ADD BB        cp e
+4ADE C2 F5 4A  jp nz,$4AF5
+4AE1 78        ld a,b
+4AE2 BA        cp d
+4AE3 C2 F5 4A  jp nz,$4AF5
+4AE6        HL = &ch->LENGCOPY
+4AF2 54        ld d,h
+4AF3 5D        ld e,l
+4AF4 35        dec (hl)
+4AF5        HL = &ch->LENGCOPY
+4B01 54        ld d,h
+4B02 5D        ld e,l
+4B03 1A        ld a,(de)
+4B04 FE 00     cp $00
+4B06 CA 42 4B  jp z,$4B42
+4B09        HL = &ch->REALNOTE
+4B15 54        ld d,h
+4B16 5D        ld e,l
+4B17 1A        ld a,(de)
+4B18 5F        ld e,a
+4B19 16 00     ld d,$00
+4B1B FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+4B1E 47        ld b,a
+4B1F FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+4B22 4F        ld c,a
+4B23 BB        cp e
+4B24 20 05     jr nz,$4B2B
+4B26 78        ld a,b
+4B27 BA        cp d
+4B28 CA 2E 4B  jp z,$4B2E
+4B2B CD EC 41  call $41EC
+4B2E        HL = &ch->NOTEINIT
+4B3A 54        ld d,h
+4B3B 5D        ld e,l
+4B3C 3E 00     ld a,$00
+4B3E 12        ld (de),a
+4B3F C3 73 51  jp $5173
+4B42        HL = &ch->GLDSPEED
+4B4E 54        ld d,h
+4B4F 5D        ld e,l
+4B50 3E 00     ld a,$00
+4B52 12        ld (de),a
+4B53        DE = ch
+4B5B 13        inc de
+4B5C 62        ld h,d
+4B5D 6B        ld l,e
+4B5E 2A        ld a,(hli)
+4B5F 46        ld b,(hl)
+4B60 4F        ld c,a
+4B61 0A        ld a,(bc)
+4B62 4F        ld c,a
+4B63 F8 06     ld hl,sp+6
+4B65 71        ld (hl),c
+4B66 62        ld h,d
+4B67 6B        ld l,e
+4B68 2A        ld a,(hli)
+4B69 46        ld b,(hl)
+4B6A 4F        ld c,a
+4B6B 03        inc bc
+4B6C 79        ld a,c
+4B6D 12        ld (de),a
+4B6E 13        inc de
+4B6F 78        ld a,b
+4B70 12        ld (de),a
+4B71 F8 06     ld hl,sp+6
+4B73 5E        ld e,(hl)
+4B74 16 00     ld d,$00
+4B76 FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+4B79 47        ld b,a
+4B7A FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+4B7D 4F        ld c,a
+4B7E BB        cp e
+4B7F C2 46 4D  jp nz,$4D46
+4B82 78        ld a,b
+4B83 BA        cp d
+4B84 C2 46 4D  jp nz,$4D46
+4B87        DE = ch
+4B8F 13        inc de
+4B90 13        inc de
+4B91 13        inc de
+4B92 62        ld h,d
+4B93 6B        ld l,e
+4B94 2A        ld a,(hli)
+4B95 46        ld b,(hl)
+4B96 4F        ld c,a
+4B97 0A        ld a,(bc)
+4B98 4F        ld c,a
+4B99 F8 06     ld hl,sp+6
+4B9B 71        ld (hl),c
+4B9C 62        ld h,d
+4B9D 6B        ld l,e
+4B9E 2A        ld a,(hli)
+4B9F 46        ld b,(hl)
+4BA0 4F        ld c,a
+4BA1 03        inc bc
+4BA2 79        ld a,c
+4BA3 12        ld (de),a
+4BA4 13        inc de
+4BA5 78        ld a,b
+4BA6 12        ld (de),a
+4BA7 F8 06     ld hl,sp+6
+4BA9 5E        ld e,(hl)
+4BAA 16 00     ld d,$00
+4BAC FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+4BAF 47        ld b,a
+4BB0 FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+4BB3 4F        ld c,a
+4BB4 BB        cp e
+4BB5 C2 2D 4C  jp nz,$4C2D
+4BB8 78        ld a,b
+4BB9 BA        cp d
+4BBA C2 2D 4C  jp nz,$4C2D
+4BBD        DE = ch
+4BC5 F8 04     ld hl,sp+4
+4BC7 7B        ld a,e
+4BC8 22        ld (hli),a
+4BC9 72        ld (hl),d
+4BCA 42        ld b,d
+4BCB 4B        ld c,e
+4BCC 03        inc bc
+4BCD 03        inc bc
+4BCE 03        inc bc
+4BCF F8 02     ld hl,sp+2
+4BD1 79        ld a,c
+4BD2 22        ld (hli),a
+4BD3 70        ld (hl),b
+4BD4 60        ld h,b
+4BD5 69        ld l,c
+4BD6 2A        ld a,(hli)
+4BD7 56        ld d,(hl)
+4BD8 5F        ld e,a
+4BD9 1A        ld a,(de)
+4BDA 5F        ld e,a
+4BDB F8 04     ld hl,sp+4
+4BDD 2A        ld a,(hli)
+4BDE 46        ld b,(hl)
+4BDF 4F        ld c,a
+4BE0 21 05 00  ld hl,$0005
+4BE3 09        add hl,bc
+4BE4 44        ld b,h
+4BE5 4D        ld c,l
+4BE6 0A        ld a,(bc)
+4BE7 4F        ld c,a
+4BE8 CB 39     srl c
+4BEA 06 00     ld b,$00
+4BEC CB 21     sla c
+4BEE CB 10     rl b
+4BF0 21 1B 79  ld hl,$791B
+4BF3 09        add hl,bc
+4BF4 44        ld b,h
+4BF5 4D        ld c,l
+4BF6 2A        ld a,(hli)
+4BF7 46        ld b,(hl)
+4BF8 4F        ld c,a
+4BF9 7B        ld a,e
+4BFA 81        add a,c
+4BFB 5F        ld e,a
+4BFC 3E 00     ld a,$00
+4BFE 88        adc a,b
+4BFF 57        ld d,a
+4C00 F8 02     ld hl,sp+2
+4C02 2A        ld a,(hli)
+4C03 46        ld b,(hl)
+4C04 4F        ld c,a
+4C05 7B        ld a,e
+4C06 02        ld (bc),a
+4C07 03        inc bc
+4C08 7A        ld a,d
+4C09 02        ld (bc),a
+4C0A        DE = ch
+4C12 13        inc de
+4C13 13        inc de
+4C14 13        inc de
+4C15 62        ld h,d
+4C16 6B        ld l,e
+4C17 2A        ld a,(hli)
+4C18 46        ld b,(hl)
+4C19 4F        ld c,a
+4C1A 0A        ld a,(bc)
+4C1B 4F        ld c,a
+4C1C F8 06     ld hl,sp+6
+4C1E 71        ld (hl),c
+4C1F 62        ld h,d
+4C20 6B        ld l,e
+4C21 2A        ld a,(hli)
+4C22 46        ld b,(hl)
+4C23 4F        ld c,a
+4C24 03        inc bc
+4C25 79        ld a,c
+4C26 12        ld (de),a
+4C27 13        inc de
+4C28 78        ld a,b
+4C29 12        ld (de),a
+4C2A C3 66 4C  jp $4C66
+4C2D F8 06     ld hl,sp+6
+4C2F 5E        ld e,(hl)
+4C30 16 00     ld d,$00
+4C32 FA 87 7A  ld a,($7A87)    ; high byte of #$00FE
+4C35 47        ld b,a
+4C36 FA 86 7A  ld a,($7A86)    ; low byte of #$00FE
+4C39 4F        ld c,a
+4C3A BB        cp e
+4C3B C2 66 4C  jp nz,$4C66
+4C3E 78        ld a,b
+4C3F BA        cp d
+4C40 C2 66 4C  jp nz,$4C66
+4C43        DE = ch
+4C4B 3E 00     ld a,$00
+4C4D 12        ld (de),a
+4C4E        HL = &ch->NR52MASK
+4C5A 54        ld d,h
+4C5B 5D        ld e,l
+4C5C 1A        ld a,(de)
+4C5D 5F        ld e,a
+4C5E F0 26     ldh a,($FF26)
+4C60 A3        and e
+4C61 E0 26     ldh ($FF26),a
+4C63 C3 73 51  jp $5173
+4C66 F8 06     ld hl,sp+6
+4C68 5E        ld e,(hl)
+4C69 16 00     ld d,$00
+4C6B FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+4C6E 47        ld b,a
+4C6F FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+4C72 4F        ld c,a
+4C73 78        ld a,b
+4C74 C6 80     add a,$80
+4C76 6F        ld l,a
+4C77 7A        ld a,d
+4C78 C6 80     add a,$80
+4C7A BD        cp l
+4C7B 20 02     jr nz,$4C7F
+4C7D 7B        ld a,e
+4C7E B9        cp c
+4C7F DA B8 4C  jp c,$4CB8
+4C82        HL = &ch->TRANBYTE
+4C8E 54        ld d,h
+4C8F 5D        ld e,l
+4C90 F8 06     ld hl,sp+6
+4C92 4E        ld c,(hl)
+4C93 3E 7F     ld a,$7F
+4C95 A1        and c
+4C96 4F        ld c,a
+4C97 12        ld (de),a
+4C98        DE = ch
+4CA0 13        inc de
+4CA1 13        inc de
+4CA2 13        inc de
+4CA3 62        ld h,d
+4CA4 6B        ld l,e
+4CA5 2A        ld a,(hli)
+4CA6 46        ld b,(hl)
+4CA7 4F        ld c,a
+4CA8 0A        ld a,(bc)
+4CA9 4F        ld c,a
+4CAA F8 06     ld hl,sp+6
+4CAC 71        ld (hl),c
+4CAD 62        ld h,d
+4CAE 6B        ld l,e
+4CAF 2A        ld a,(hli)
+4CB0 46        ld b,(hl)
+4CB1 4F        ld c,a
+4CB2 03        inc bc
+4CB3 79        ld a,c
+4CB4 12        ld (de),a
+4CB5 13        inc de
+4CB6 78        ld a,b
+4CB7 12        ld (de),a
+4CB8 F8 06     ld hl,sp+6
+4CBA 7E        ld a,(hl)
+4CBB FE 70     cp $70
+4CBD DA F6 4C  jp c,$4CF6
+4CC0        HL = &ch->SFXTRANS
+4CCC 54        ld d,h
+4CCD 5D        ld e,l
+4CCE F8 06     ld hl,sp+6
+4CD0 4E        ld c,(hl)
+4CD1 3E 0F     ld a,$0F
+4CD3 A1        and c
+4CD4 4F        ld c,a
+4CD5 12        ld (de),a
+4CD6        DE = ch
+4CDE 13        inc de
+4CDF 13        inc de
+4CE0 13        inc de
+4CE1 62        ld h,d
+4CE2 6B        ld l,e
+4CE3 2A        ld a,(hli)
+4CE4 46        ld b,(hl)
+4CE5 4F        ld c,a
+4CE6 0A        ld a,(bc)
+4CE7 4F        ld c,a
+4CE8 F8 06     ld hl,sp+6
+4CEA 71        ld (hl),c
+4CEB 62        ld h,d
+4CEC 6B        ld l,e
+4CED 2A        ld a,(hli)
+4CEE 46        ld b,(hl)
+4CEF 4F        ld c,a
+4CF0 03        inc bc
+4CF1 79        ld a,c
+4CF2 12        ld (de),a
+4CF3 13        inc de
+4CF4 78        ld a,b
+4CF5 12        ld (de),a
+4CF6        HL = &ch->STEPNUMB
+4D02 54        ld d,h
+4D03 5D        ld e,l
+4D04 F8 06     ld hl,sp+6
+4D06 4E        ld c,(hl)
+4D07 79        ld a,c
+4D08 12        ld (de),a
+4D09        DE = ch
+4D11 13        inc de
+4D12 F8 06     ld hl,sp+6
+4D14 4E        ld c,(hl)
+4D15 06 00     ld b,$00
+4D17 CB 21     sla c
+4D19 CB 10     rl b
+4D1B 21 9B 77  ld hl,$779B
+4D1E 09        add hl,bc
+4D1F 44        ld b,h
+4D20 4D        ld c,l
+4D21 2A        ld a,(hli)
+4D22 46        ld b,(hl)
+4D23 4F        ld c,a
+4D24 12        ld (de),a
+4D25 13        inc de
+4D26 78        ld a,b
+4D27 12        ld (de),a
+4D28        DE = ch
+4D30 13        inc de
+4D31 62        ld h,d
+4D32 6B        ld l,e
+4D33 2A        ld a,(hli)
+4D34 46        ld b,(hl)
+4D35 4F        ld c,a
+4D36 0A        ld a,(bc)
+4D37 4F        ld c,a
+4D38 F8 06     ld hl,sp+6
+4D3A 71        ld (hl),c
+4D3B 62        ld h,d
+4D3C 6B        ld l,e
+4D3D 2A        ld a,(hli)
+4D3E 46        ld b,(hl)
+4D3F 4F        ld c,a
+4D40 03        inc bc
+4D41 79        ld a,c
+4D42 12        ld (de),a
+4D43 13        inc de
+4D44 78        ld a,b
+4D45 12        ld (de),a
+4D46 F8 06     ld hl,sp+6
+4D48 5E        ld e,(hl)
+4D49 16 00     ld d,$00
+4D4B FA 79 7A  ld a,($7A79)    ; high byte of #$00FD
+4D4E 47        ld b,a
+4D4F FA 78 7A  ld a,($7A78)    ; low byte of #$00FD
+4D52 4F        ld c,a
+4D53 BB        cp e
+4D54 C2 0C 4E  jp nz,$4E0C
+4D57 78        ld a,b
+4D58 BA        cp d
+4D59 C2 0C 4E  jp nz,$4E0C
+4D5C        HL = &ch->GLDSPEED
+4D68 44        ld b,h
+4D69 4D        ld c,l
+4D6A 13        inc de
+4D6B 62        ld h,d
+4D6C 6B        ld l,e
+4D6D 2A        ld a,(hli)
+4D6E 56        ld d,(hl)
+4D6F 5F        ld e,a
+4D70 1A        ld a,(de)
+4D71 5F        ld e,a
+4D72 02        ld (bc),a
+4D73        DE = ch
+4D7B 13        inc de
+4D7C 62        ld h,d
+4D7D 6B        ld l,e
+4D7E 2A        ld a,(hli)
+4D7F 46        ld b,(hl)
+4D80 4F        ld c,a
+4D81 03        inc bc
+4D82 79        ld a,c
+4D83 12        ld (de),a
+4D84 13        inc de
+4D85 78        ld a,b
+4D86 12        ld (de),a
+4D87        HL = &ch->REALNOTE
+4D93 44        ld b,h
+4D94 4D        ld c,l
+4D95 F8 04     ld hl,sp+4
+4D97 79        ld a,c
+4D98 22        ld (hli),a
+4D99 70        ld (hl),b
+4D9A 42        ld b,d
+4D9B 4B        ld c,e
+4D9C 03        inc bc
+4D9D 60        ld h,b
+4D9E 69        ld l,c
+4D9F 2A        ld a,(hli)
+4DA0 46        ld b,(hl)
+4DA1 4F        ld c,a
+4DA2 0A        ld a,(bc)
+4DA3 4F        ld c,a
+4DA4 21 12 00  ld hl,$0012
+4DA7 19        add hl,de
+4DA8 54        ld d,h
+4DA9 5D        ld e,l
+4DAA 1A        ld a,(de)
+4DAB 81        add a,c
+4DAC 5F        ld e,a
+4DAD F8 04     ld hl,sp+4
+4DAF 2A        ld a,(hli)
+4DB0 46        ld b,(hl)
+4DB1 4F        ld c,a
+4DB2 7B        ld a,e
+4DB3 02        ld (bc),a
+4DB4        DE = ch
+4DBC 13        inc de
+4DBD 62        ld h,d
+4DBE 6B        ld l,e
+4DBF 2A        ld a,(hli)
+4DC0 46        ld b,(hl)
+4DC1 4F        ld c,a
+4DC2 03        inc bc
+4DC3 79        ld a,c
+4DC4 12        ld (de),a
+4DC5 13        inc de
+4DC6 78        ld a,b
+4DC7 12        ld (de),a
+4DC8        HL = &ch->DESTNOTE
+4DD4 44        ld b,h
+4DD5 4D        ld c,l
+4DD6 F8 02     ld hl,sp+2
+4DD8 79        ld a,c
+4DD9 22        ld (hli),a
+4DDA 70        ld (hl),b
+4DDB 42        ld b,d
+4DDC 4B        ld c,e
+4DDD 03        inc bc
+4DDE 60        ld h,b
+4DDF 69        ld l,c
+4DE0 2A        ld a,(hli)
+4DE1 46        ld b,(hl)
+4DE2 4F        ld c,a
+4DE3 0A        ld a,(bc)
+4DE4 4F        ld c,a
+4DE5 21 12 00  ld hl,$0012
+4DE8 19        add hl,de
+4DE9 54        ld d,h
+4DEA 5D        ld e,l
+4DEB 1A        ld a,(de)
+4DEC 81        add a,c
+4DED 5F        ld e,a
+4DEE F8 02     ld hl,sp+2
+4DF0 2A        ld a,(hli)
+4DF1 46        ld b,(hl)
+4DF2 4F        ld c,a
+4DF3 7B        ld a,e
+4DF4 02        ld (bc),a
+4DF5        DE = ch
+4DFD 13        inc de
+4DFE 62        ld h,d
+4DFF 6B        ld l,e
+4E00 2A        ld a,(hli)
+4E01 46        ld b,(hl)
+4E02 4F        ld c,a
+4E03 03        inc bc
+4E04 79        ld a,c
+4E05 12        ld (de),a
+4E06 13        inc de
+4E07 78        ld a,b
+4E08 12        ld (de),a
+4E09 C3 7A 4E  jp $4E7A
+4E0C F8 06     ld hl,sp+6
+4E0E 5E        ld e,(hl)
+4E0F 16 00     ld d,$00
+4E11 FA 77 7A  ld a,($7A77)    ; high byte of #$00E0
+4E14 47        ld b,a
+4E15 FA 76 7A  ld a,($7A76)    ; low byte of #$00E0
+4E18 4F        ld c,a
+4E19 78        ld a,b
+4E1A C6 80     add a,$80
+4E1C 6F        ld l,a
+4E1D 7A        ld a,d
+4E1E C6 80     add a,$80
+4E20 BD        cp l
+4E21 20 02     jr nz,$4E25
+4E23 7B        ld a,e
+4E24 B9        cp c
+4E25 DA 7A 4E  jp c,$4E7A
+4E28        HL = &ch->REALLENG
+4E34 54        ld d,h
+4E35 5D        ld e,l
+4E36 F8 06     ld hl,sp+6
+4E38 4E        ld c,(hl)
+4E39 3E 1F     ld a,$1F
+4E3B A1        and c
+4E3C 4F        ld c,a
+4E3D 12        ld (de),a
+4E3E        HL = &ch->REALNOTE
+4E4A 54        ld d,h
+4E4B 5D        ld e,l
+4E4C 3E FF     ld a,$FF
+4E4E 12        ld (de),a
+4E4F        HL = &ch->AMPLITUD
+4E5B 54        ld d,h
+4E5C 5D        ld e,l
+4E5D 3E 00     ld a,$00
+4E5F 12        ld (de),a
+4E60        HL = &ch->LENGCOPY
+4E6C 44        ld b,h
+4E6D 4D        ld c,l
+4E6E 21 0E 00  ld hl,$000E
+4E71 19        add hl,de
+4E72 54        ld d,h
+4E73 5D        ld e,l
+4E74 1A        ld a,(de)
+4E75 5F        ld e,a
+4E76 02        ld (bc),a
+4E77 C3 73 51  jp $5173
+4E7A F8 06     ld hl,sp+6
+4E7C 5E        ld e,(hl)
+4E7D 16 00     ld d,$00
+4E7F FA 75 7A  ld a,($7A75)    ; high byte of #$00C0
+4E82 47        ld b,a
+4E83 FA 74 7A  ld a,($7A74)    ; low byte of #$00C0
+4E86 4F        ld c,a
+4E87 78        ld a,b
+4E88 C6 80     add a,$80
+4E8A 6F        ld l,a
+4E8B 7A        ld a,d
+4E8C C6 80     add a,$80
+4E8E BD        cp l
+4E8F 20 02     jr nz,$4E93
+4E91 7B        ld a,e
+4E92 B9        cp c
+4E93 DA 29 4F  jp c,$4F29
+4E96        HL = &ch->REALSOUN
+4EA2 44        ld b,h
+4EA3 4D        ld c,l
+4EA4 21 0C 00  ld hl,$000C
+4EA7 19        add hl,de
+4EA8 54        ld d,h
+4EA9 5D        ld e,l
+4EAA 1A        ld a,(de)
+4EAB 5F        ld e,a
+4EAC F8 06     ld hl,sp+6
+4EAE 56        ld d,(hl)
+4EAF 3E 1F     ld a,$1F
+4EB1 A2        and d
+4EB2 57        ld d,a
+4EB3 7B        ld a,e
+4EB4 82        add a,d
+4EB5 5F        ld e,a
+4EB6 CB 23     sla e
+4EB8 CB 23     sla e
+4EBA 7B        ld a,e
+4EBB 02        ld (bc),a
+4EBC        DE = ch
+4EC4 13        inc de
+4EC5 62        ld h,d
+4EC6 6B        ld l,e
+4EC7 2A        ld a,(hli)
+4EC8 46        ld b,(hl)
+4EC9 4F        ld c,a
+4ECA 0A        ld a,(bc)
+4ECB 4F        ld c,a
+4ECC F8 06     ld hl,sp+6
+4ECE 71        ld (hl),c
+4ECF 62        ld h,d
+4ED0 6B        ld l,e
+4ED1 2A        ld a,(hli)
+4ED2 46        ld b,(hl)
+4ED3 4F        ld c,a
+4ED4 03        inc bc
+4ED5 79        ld a,c
+4ED6 12        ld (de),a
+4ED7 13        inc de
+4ED8 78        ld a,b
+4ED9 12        ld (de),a
+4EDA F8 06     ld hl,sp+6
+4EDC 5E        ld e,(hl)
+4EDD 16 00     ld d,$00
+4EDF FA 79 7A  ld a,($7A79)    ; high byte of #$00FD
+4EE2 47        ld b,a
+4EE3 FA 78 7A  ld a,($7A78)    ; low byte of #$00FD
+4EE6 4F        ld c,a
+4EE7 BB        cp e
+4EE8 C2 F3 4E  jp nz,$4EF3
+4EEB 78        ld a,b
+4EEC BA        cp d
+4EED C2 F3 4E  jp nz,$4EF3
+4EF0 C3 5C 4D  jp $4D5C
+4EF3 F8 06     ld hl,sp+6
+4EF5 5E        ld e,(hl)
+4EF6 16 00     ld d,$00
+4EF8 FA 75 7A  ld a,($7A75)    ; high byte of #$00C0
+4EFB 47        ld b,a
+4EFC FA 74 7A  ld a,($7A74)    ; low byte of #$00C0
+4EFF 4F        ld c,a
+4F00 78        ld a,b
+4F01 C6 80     add a,$80
+4F03 6F        ld l,a
+4F04 7A        ld a,d
+4F05 C6 80     add a,$80
+4F07 BD        cp l
+4F08 20 02     jr nz,$4F0C
+4F0A 7B        ld a,e
+4F0B B9        cp c
+4F0C D2 12 4F  jp nc,$4F12
+4F0F C3 29 4F  jp $4F29
+4F12        DE = ch
+4F1A 13        inc de
+4F1B 62        ld h,d
+4F1C 6B        ld l,e
+4F1D 2A        ld a,(hli)
+4F1E 46        ld b,(hl)
+4F1F 4F        ld c,a
+4F20 0B        dec bc
+4F21 79        ld a,c
+4F22 12        ld (de),a
+4F23 13        inc de
+4F24 78        ld a,b
+4F25 12        ld (de),a
+4F26 C3 42 50  jp $5042
+4F29 F8 06     ld hl,sp+6
+4F2B 5E        ld e,(hl)
+4F2C 16 00     ld d,$00
+4F2E FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+4F31 47        ld b,a
+4F32 FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+4F35 4F        ld c,a
+4F36 78        ld a,b
+4F37 C6 80     add a,$80
+4F39 6F        ld l,a
+4F3A 7A        ld a,d
+4F3B C6 80     add a,$80
+4F3D BD        cp l
+4F3E 20 02     jr nz,$4F42
+4F40 7B        ld a,e
+4F41 B9        cp c
+4F42 DA C8 4F  jp c,$4FC8
+4F45        HL = &ch->REALLENG
+4F51 54        ld d,h
+4F52 5D        ld e,l
+4F53 F8 06     ld hl,sp+6
+4F55 4E        ld c,(hl)
+4F56 3E 7F     ld a,$7F
+4F58 A1        and c
+4F59 4F        ld c,a
+4F5A 12        ld (de),a
+4F5B        DE = ch
+4F63 13        inc de
+4F64 62        ld h,d
+4F65 6B        ld l,e
+4F66 2A        ld a,(hli)
+4F67 46        ld b,(hl)
+4F68 4F        ld c,a
+4F69 0A        ld a,(bc)
+4F6A 4F        ld c,a
+4F6B F8 06     ld hl,sp+6
+4F6D 71        ld (hl),c
+4F6E 62        ld h,d
+4F6F 6B        ld l,e
+4F70 2A        ld a,(hli)
+4F71 46        ld b,(hl)
+4F72 4F        ld c,a
+4F73 03        inc bc
+4F74 79        ld a,c
+4F75 12        ld (de),a
+4F76 13        inc de
+4F77 78        ld a,b
+4F78 12        ld (de),a
+4F79 F8 06     ld hl,sp+6
+4F7B 5E        ld e,(hl)
+4F7C 16 00     ld d,$00
+4F7E FA 79 7A  ld a,($7A79)    ; high byte of #$00FD
+4F81 47        ld b,a
+4F82 FA 78 7A  ld a,($7A78)    ; low byte of #$00FD
+4F85 4F        ld c,a
+4F86 BB        cp e
+4F87 C2 92 4F  jp nz,$4F92
+4F8A 78        ld a,b
+4F8B BA        cp d
+4F8C C2 92 4F  jp nz,$4F92
+4F8F C3 5C 4D  jp $4D5C
+4F92 F8 06     ld hl,sp+6
+4F94 5E        ld e,(hl)
+4F95 16 00     ld d,$00
+4F97 FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+4F9A 47        ld b,a
+4F9B FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+4F9E 4F        ld c,a
+4F9F 78        ld a,b
+4FA0 C6 80     add a,$80
+4FA2 6F        ld l,a
+4FA3 7A        ld a,d
+4FA4 C6 80     add a,$80
+4FA6 BD        cp l
+4FA7 20 02     jr nz,$4FAB
+4FA9 7B        ld a,e
+4FAA B9        cp c
+4FAB D2 B1 4F  jp nc,$4FB1
+4FAE C3 C8 4F  jp $4FC8
+4FB1        DE = ch
+4FB9 13        inc de
+4FBA 62        ld h,d
+4FBB 6B        ld l,e
+4FBC 2A        ld a,(hli)
+4FBD 46        ld b,(hl)
+4FBE 4F        ld c,a
+4FBF 0B        dec bc
+4FC0 79        ld a,c
+4FC1 12        ld (de),a
+4FC2 13        inc de
+4FC3 78        ld a,b
+4FC4 12        ld (de),a
+4FC5 C3 42 50  jp $5042
+4FC8 F8 06     ld hl,sp+6
+4FCA 7E        ld a,(hl)
+4FCB FE 60     cp $60
+4FCD DA 26 50  jp c,$5026
+4FD0        HL = &ch->ARPNUMBO
+4FDC 54        ld d,h
+4FDD 5D        ld e,l
+4FDE F8 06     ld hl,sp+6
+4FE0 4E        ld c,(hl)
+4FE1 3E 1F     ld a,$1F
+4FE3 A1        and c
+4FE4 4F        ld c,a
+4FE5 12        ld (de),a
+4FE6        DE = ch
+4FEE 13        inc de
+4FEF 62        ld h,d
+4FF0 6B        ld l,e
+4FF1 2A        ld a,(hli)
+4FF2 46        ld b,(hl)
+4FF3 4F        ld c,a
+4FF4 0A        ld a,(bc)
+4FF5 4F        ld c,a
+4FF6 F8 06     ld hl,sp+6
+4FF8 71        ld (hl),c
+4FF9 62        ld h,d
+4FFA 6B        ld l,e
+4FFB 2A        ld a,(hli)
+4FFC 46        ld b,(hl)
+4FFD 4F        ld c,a
+4FFE 03        inc bc
+4FFF 79        ld a,c
+5000 12        ld (de),a
+5001 13        inc de
+5002 78        ld a,b
+5003 12        ld (de),a
+5004 F8 06     ld hl,sp+6
+5006 7E        ld a,(hl)
+5007 FE 60     cp $60
+5009 D2 0F 50  jp nc,$500F
+500C C3 26 50  jp $5026
+500F        DE = ch
+5017 13        inc de
+5018 62        ld h,d
+5019 6B        ld l,e
+501A 2A        ld a,(hli)
+501B 46        ld b,(hl)
+501C 4F        ld c,a
+501D 0B        dec bc
+501E 79        ld a,c
+501F 12        ld (de),a
+5020 13        inc de
+5021 78        ld a,b
+5022 12        ld (de),a
+5023 C3 42 50  jp $5042
+5026        HL = &ch->REALNOTE
+5032 44        ld b,h
+5033 4D        ld c,l
+5034 21 12 00  ld hl,$0012
+5037 19        add hl,de
+5038 54        ld d,h
+5039 5D        ld e,l
+503A 1A        ld a,(de)
+503B 5F        ld e,a
+503C F8 06     ld hl,sp+6
+503E 7B        ld a,e
+503F 86        add a,(hl)
+5040 5F        ld e,a
+5041 02        ld (bc),a
+5042        HL = &ch->NOTEINIT
+504E 54        ld d,h
+504F 5D        ld e,l
+5050 34        inc (hl)
+5051        DE = ch
+5059 01 66 DB  ld bc,$DB66
+505C 79        ld a,c
+505D BB        cp e
+505E 20 05     jr nz,$5065
+5060 78        ld a,b
+5061 BA        cp d
+5062 CA C8 50  jp z,$50C8
+5065        HL = &ch->REALSOUN
+5071 54        ld d,h
+5072 5D        ld e,l
+5073 1A        ld a,(de)
+5074 5F        ld e,a
+5075 C6 1A     add a,$1A
+5077 5F        ld e,a
+5078 3E 00     ld a,$00
+507A CE 60     adc a,$60
+507C 57        ld d,a
+507D 1A        ld a,(de)
+507E 5F        ld e,a
+507F F8 06     ld hl,sp+6
+5081 73        ld (hl),e
+5082 3E 08     ld a,$08
+5084 A3        and e
+5085 5F        ld e,a
+5086 FE 00     cp $00
+5088 C2 C8 50  jp nz,$50C8
+508B        HL = &ch->PULSVALU
+5097 54        ld d,h
+5098 5D        ld e,l
+5099 F8 04     ld hl,sp+4
+509B 7B        ld a,e
+509C 22        ld (hli),a
+509D 72        ld (hl),d
+509E F8 06     ld hl,sp+6
+50A0 4E        ld c,(hl)
+50A1 06 00     ld b,$00
+50A3 FA 75 7A  ld a,($7A75)    ; high byte of #$00C0
+50A6 57        ld d,a
+50A7 FA 74 7A  ld a,($7A74)    ; low byte of #$00C0
+50AA 5F        ld e,a
+50AB A1        and c
+50AC 5F        ld e,a
+50AD 7A        ld a,d
+50AE A0        and b
+50AF 57        ld d,a
+50B0 F8 04     ld hl,sp+4
+50B2 2A        ld a,(hli)
+50B3 46        ld b,(hl)
+50B4 4F        ld c,a
+50B5 7B        ld a,e
+50B6 02        ld (bc),a
+50B7        HL = &ch->PULINDEX
+50C3 54        ld d,h
+50C4 5D        ld e,l
+50C5 3E 00     ld a,$00
+50C7 12        ld (de),a
+50C8        HL = &ch->FX01WORD
+50D4 44        ld b,h
+50D5 4D        ld c,l
+50D6 21 0B 00  ld hl,$000B
+50D9 19        add hl,de
+50DA 54        ld d,h
+50DB 5D        ld e,l
+50DC 1A        ld a,(de)
+50DD 5F        ld e,a
+50DE 1C        inc e
+50DF 7B        ld a,e
+50E0 C6 1A     add a,$1A
+50E2 5F        ld e,a
+50E3 3E 00     ld a,$00
+50E5 CE 60     adc a,$60
+50E7 57        ld d,a
+50E8 1A        ld a,(de)
+50E9 5F        ld e,a
+50EA 02        ld (bc),a
+50EB        HL = &ch->FX02WORD
+50F7 44        ld b,h
+50F8 4D        ld c,l
+50F9 21 0B 00  ld hl,$000B
+50FC 19        add hl,de
+50FD 54        ld d,h
+50FE 5D        ld e,l
+50FF 1A        ld a,(de)
+5100 5F        ld e,a
+5101 1C        inc e
+5102 1C        inc e
+5103 7B        ld a,e
+5104 C6 1A     add a,$1A
+5106 5F        ld e,a
+5107 3E 00     ld a,$00
+5109 CE 60     adc a,$60
+510B 57        ld d,a
+510C 1A        ld a,(de)
+510D 5F        ld e,a
+510E 02        ld (bc),a
+510F        HL = &ch->FX03WORD
+511B 44        ld b,h
+511C 4D        ld c,l
+511D 21 0B 00  ld hl,$000B
+5120 19        add hl,de
+5121 54        ld d,h
+5122 5D        ld e,l
+5123 1A        ld a,(de)
+5124 5F        ld e,a
+5125 C6 03     add a,$03
+5127 5F        ld e,a
+5128 C6 1A     add a,$1A
+512A 5F        ld e,a
+512B 3E 00     ld a,$00
+512D CE 60     adc a,$60
+512F 57        ld d,a
+5130 1A        ld a,(de)
+5131 5F        ld e,a
+5132 02        ld (bc),a
+5133        HL = &ch->LOFRQWRD
+513F 44        ld b,h
+5140 4D        ld c,l
+5141 21 0F 00  ld hl,$000F
+5144 19        add hl,de
+5145 54        ld d,h
+5146 5D        ld e,l
+5147 1A        ld a,(de)
+5148 5F        ld e,a
+5149 16 00     ld d,$00
+514B CB 23     sla e
+514D CB 12     rl d
+514F 21 7E 79  ld hl,$797E
+5152 19        add hl,de
+5153 54        ld d,h
+5154 5D        ld e,l
+5155 2A        ld a,(hli)
+5156 56        ld d,(hl)
+5157 5F        ld e,a
+5158 02        ld (bc),a
+5159 03        inc bc
+515A 7A        ld a,d
+515B 02        ld (bc),a
+515C        HL = &ch->LENGCOPY
+5168 44        ld b,h
+5169 4D        ld c,l
+516A 21 0E 00  ld hl,$000E
+516D 19        add hl,de
+516E 54        ld d,h
+516F 5D        ld e,l
+5170 1A        ld a,(de)
+5171 5F        ld e,a
+5172 02        ld (bc),a
+5173 C1        pop bc
+5174 E8 05     add sp,5
+5176 C9        ret
+
+; ---- AUDIOPL1
+5177 3E B0     ld a,$B0
+5179 EA 64 DB  ld ($DB64),a
+517C 3E DB     ld a,$DB
+517E EA 65 DB  ld ($DB65),a
+5181 CD AE 47  call $47AE
+5184 C9        ret
+
+; ---- AUDIOPL2
+5185 3E 8B     ld a,$8B
+5187 EA 64 DB  ld ($DB64),a
+518A 3E DB     ld a,$DB
+518C EA 65 DB  ld ($DB65),a
+518F CD AE 47  call $47AE
+5192 C9        ret
+
+; ---- AUDIOPL3
+5193 3E 66     ld a,$66
+5195 EA 64 DB  ld ($DB64),a
+5198 3E DB     ld a,$DB
+519A EA 65 DB  ld ($DB65),a
+519D CD AE 47  call $47AE
+51A0 C9        ret
+
+; ---- fxplay4
+51A1 E8 FE     add sp,-2
+51A3 C5        push bc
+51A4 FA CE DA  ld a,($DACE)
+51A7 5F        ld e,a
+51A8 FA CA DA  ld a,($DACA)
+51AB 4F        ld c,a
+51AC 3E 7F     ld a,$7F
+51AE A1        and c
+51AF 4F        ld c,a
+51B0 06 00     ld b,$00
+51B2 CB 21     sla c
+51B4 CB 10     rl b
+51B6 21 5B 78  ld hl,$785B
+51B9 09        add hl,bc
+51BA 44        ld b,h
+51BB 4D        ld c,l
+51BC 2A        ld a,(hli)
+51BD 46        ld b,(hl)
+51BE 4F        ld c,a
+51BF 7B        ld a,e
+51C0 81        add a,c
+51C1 5F        ld e,a
+51C2 3E 00     ld a,$00
+51C4 88        adc a,b
+51C5 57        ld d,a
+51C6 1A        ld a,(de)
+51C7 5F        ld e,a
+51C8 F8 03     ld hl,sp+3
+51CA 73        ld (hl),e
+51CB 16 00     ld d,$00
+51CD FA 87 7A  ld a,($7A87)    ; high byte of #$00FE
+51D0 47        ld b,a
+51D1 FA 86 7A  ld a,($7A86)    ; low byte of #$00FE
+51D4 4F        ld c,a
+51D5 BB        cp e
+51D6 20 05     jr nz,$51DD
+51D8 78        ld a,b
+51D9 BA        cp d
+51DA CA F0 51  jp z,$51F0
+51DD F8 03     ld hl,sp+3
+51DF 5E        ld e,(hl)
+51E0 CB 23     sla e
+51E2 CB 23     sla e
+51E4 CB 23     sla e
+51E6 CB 23     sla e
+51E8 7B        ld a,e
+51E9 EA D0 DA  ld ($DAD0),a
+51EC 21 CE DA  ld hl,$DACE
+51EF 34        inc (hl)
+51F0 FA CC DA  ld a,($DACC)
+51F3 5F        ld e,a
+51F4 3E 40     ld a,$40
+51F6 A3        and e
+51F7 5F        ld e,a
+51F8 FE 00     cp $00
+51FA CA D8 52  jp z,$52D8
+51FD FA D4 DA  ld a,($DAD4)
+5200 5F        ld e,a
+5201 F8 02     ld hl,sp+2
+5203 73        ld (hl),e
+5204 FA CC DA  ld a,($DACC)
+5207 5F        ld e,a
+5208 16 00     ld d,$00
+520A FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+520D 47        ld b,a
+520E FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+5211 4F        ld c,a
+5212 A3        and e
+5213 5F        ld e,a
+5214 78        ld a,b
+5215 A2        and d
+5216 57        ld d,a
+5217 FA 7F 7A  ld a,($7A7F)    ; high byte of #$0000
+521A 47        ld b,a
+521B FA 7E 7A  ld a,($7A7E)    ; low byte of #$0000
+521E 4F        ld c,a
+521F BB        cp e
+5220 20 05     jr nz,$5227
+5222 78        ld a,b
+5223 BA        cp d
+5224 CA 2D 52  jp z,$522D
+5227 F8 02     ld hl,sp+2
+5229 7E        ld a,(hl)
+522A C6 20     add a,$20
+522C 77        ld (hl),a
+522D FA D6 DA  ld a,($DAD6)
+5230 5F        ld e,a
+5231 F8 02     ld hl,sp+2
+5233 4E        ld c,(hl)
+5234 06 00     ld b,$00
+5236 CB 21     sla c
+5238 CB 10     rl b
+523A 21 A7 78  ld hl,$78A7
+523D 09        add hl,bc
+523E 44        ld b,h
+523F 4D        ld c,l
+5240 2A        ld a,(hli)
+5241 46        ld b,(hl)
+5242 4F        ld c,a
+5243 7B        ld a,e
+5244 81        add a,c
+5245 5F        ld e,a
+5246 3E 00     ld a,$00
+5248 88        adc a,b
+5249 57        ld d,a
+524A 1A        ld a,(de)
+524B 5F        ld e,a
+524C F8 03     ld hl,sp+3
+524E 73        ld (hl),e
+524F 16 00     ld d,$00
+5251 FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+5254 47        ld b,a
+5255 FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+5258 4F        ld c,a
+5259 BB        cp e
+525A 20 05     jr nz,$5261
+525C 78        ld a,b
+525D BA        cp d
+525E CA B5 52  jp z,$52B5
+5261 F8 03     ld hl,sp+3
+5263 5E        ld e,(hl)
+5264 16 00     ld d,$00
+5266 FA 87 7A  ld a,($7A87)    ; high byte of #$00FE
+5269 47        ld b,a
+526A FA 86 7A  ld a,($7A86)    ; low byte of #$00FE
+526D 4F        ld c,a
+526E BB        cp e
+526F 20 05     jr nz,$5276
+5271 78        ld a,b
+5272 BA        cp d
+5273 CA D8 52  jp z,$52D8
+5276 F8 03     ld hl,sp+3
+5278 5E        ld e,(hl)
+5279 16 00     ld d,$00
+527B FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+527E 47        ld b,a
+527F FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+5282 4F        ld c,a
+5283 78        ld a,b
+5284 C6 80     add a,$80
+5286 6F        ld l,a
+5287 7A        ld a,d
+5288 C6 80     add a,$80
+528A BD        cp l
+528B 20 02     jr nz,$528F
+528D 7B        ld a,e
+528E B9        cp c
+528F DA A3 52  jp c,$52A3
+5292 F8 03     ld hl,sp+3
+5294 5E        ld e,(hl)
+5295 3E 7F     ld a,$7F
+5297 A3        and e
+5298 5F        ld e,a
+5299 EA D2 DA  ld ($DAD2),a
+529C 21 D6 DA  ld hl,$DAD6
+529F 34        inc (hl)
+52A0 C3 D8 52  jp $52D8
+52A3 F8 03     ld hl,sp+3
+52A5 5E        ld e,(hl)
+52A6 FA D8 DA  ld a,($DAD8)
+52A9 83        add a,e
+52AA 5F        ld e,a
+52AB EA D2 DA  ld ($DAD2),a
+52AE 21 D6 DA  ld hl,$DAD6
+52B1 34        inc (hl)
+52B2 C3 D8 52  jp $52D8
+52B5 FA D6 DA  ld a,($DAD6)
+52B8 5F        ld e,a
+52B9 1C        inc e
+52BA F8 02     ld hl,sp+2
+52BC 4E        ld c,(hl)
+52BD 06 00     ld b,$00
+52BF CB 21     sla c
+52C1 CB 10     rl b
+52C3 21 A7 78  ld hl,$78A7
+52C6 09        add hl,bc
+52C7 44        ld b,h
+52C8 4D        ld c,l
+52C9 2A        ld a,(hli)
+52CA 46        ld b,(hl)
+52CB 4F        ld c,a
+52CC 7B        ld a,e
+52CD 81        add a,c
+52CE 5F        ld e,a
+52CF 3E 00     ld a,$00
+52D1 88        adc a,b
+52D2 57        ld d,a
+52D3 1A        ld a,(de)
+52D4 5F        ld e,a
+52D5 EA D6 DA  ld ($DAD6),a
+52D8 C1        pop bc
+52D9 E8 02     add sp,2
+52DB C9        ret
+
+; ---- AUDIOPL4
+52DC 3B        dec sp
+52DD C5        push bc
+52DE FA F4 DA  ld a,($DAF4)
+52E1 5F        ld e,a
+52E2 3E 01     ld a,$01
+52E4 A3        and e
+52E5 5F        ld e,a
+52E6 FE 01     cp $01
+52E8 CA EE 52  jp z,$52EE
+52EB C3 8F 56  jp $568F
+52EE 3E 00     ld a,$00
+52F0 E0 20     ldh ($FF20),a
+52F2 FA D2 DA  ld a,($DAD2)
+52F5 5F        ld e,a
+52F6 C6 3E     add a,$3E
+52F8 5F        ld e,a
+52F9 3E 00     ld a,$00
+52FB CE 7A     adc a,$7A
+52FD 57        ld d,a
+52FE 1A        ld a,(de)
+52FF 5F        ld e,a
+5300 E0 22     ldh ($FF22),a
+5302 FA D0 DA  ld a,($DAD0)
+5305 5F        ld e,a
+5306 FA C8 DA  ld a,($DAC8)
+5309 BB        cp e
+530A CA 1E 53  jp z,$531E
+530D FA D0 DA  ld a,($DAD0)
+5310 5F        ld e,a
+5311 E0 21     ldh ($FF21),a
+5313 FA D0 DA  ld a,($DAD0)
+5316 5F        ld e,a
+5317 EA C8 DA  ld ($DAC8),a
+531A 3E 80     ld a,$80
+531C E0 23     ldh ($FF23),a
+531E 3E 00     ld a,$00
+5320 EA E2 DA  ld ($DAE2),a
+5323 21 E6 DA  ld hl,$DAE6
+5326 35        dec (hl)
+5327 FA E6 DA  ld a,($DAE6)
+532A FE 00     cp $00
+532C C2 70 53  jp nz,$5370
+532F FA E4 DA  ld a,($DAE4)
+5332 5F        ld e,a
+5333 16 00     ld d,$00
+5335 FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+5338 47        ld b,a
+5339 FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+533C 4F        ld c,a
+533D BB        cp e
+533E C2 5A 53  jp nz,$535A
+5341 78        ld a,b
+5342 BA        cp d
+5343 C2 5A 53  jp nz,$535A
+5346 FA EA DA  ld a,($DAEA)
+5349 5F        ld e,a
+534A C6 70     add a,$70
+534C 5F        ld e,a
+534D 3E 00     ld a,$00
+534F CE 59     adc a,$59
+5351 57        ld d,a
+5352 1A        ld a,(de)
+5353 5F        ld e,a
+5354 EA E6 DA  ld ($DAE6),a
+5357 C3 6B 53  jp $536B
+535A FA EA DA  ld a,($DAEA)
+535D 5F        ld e,a
+535E C6 6F     add a,$6F
+5360 5F        ld e,a
+5361 3E 00     ld a,$00
+5363 CE 59     adc a,$59
+5365 57        ld d,a
+5366 1A        ld a,(de)
+5367 5F        ld e,a
+5368 EA E6 DA  ld ($DAE6),a
+536B 3E FF     ld a,$FF
+536D EA E2 DA  ld ($DAE2),a
+5370 FA E2 DA  ld a,($DAE2)
+5373 5F        ld e,a
+5374 16 00     ld d,$00
+5376 FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+5379 47        ld b,a
+537A FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+537D 4F        ld c,a
+537E BB        cp e
+537F C2 8B 53  jp nz,$538B
+5382 78        ld a,b
+5383 BA        cp d
+5384 C2 8B 53  jp nz,$538B
+5387 21 DC DA  ld hl,$DADC
+538A 35        dec (hl)
+538B FA DC DA  ld a,($DADC)
+538E FE 00     cp $00
+5390 CA B4 53  jp z,$53B4
+5393 FA D8 DA  ld a,($DAD8)
+5396 5F        ld e,a
+5397 16 00     ld d,$00
+5399 FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+539C 47        ld b,a
+539D FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+53A0 4F        ld c,a
+53A1 BB        cp e
+53A2 20 05     jr nz,$53A9
+53A4 78        ld a,b
+53A5 BA        cp d
+53A6 CA AC 53  jp z,$53AC
+53A9 CD A1 51  call $51A1
+53AC 3E 00     ld a,$00
+53AE EA E0 DA  ld ($DAE0),a
+53B1 C3 8F 56  jp $568F
+53B4 FA F2 DA  ld a,($DAF2)
+53B7 57        ld d,a
+53B8 FA F1 DA  ld a,($DAF1)
+53BB 5F        ld e,a
+53BC 1A        ld a,(de)
+53BD 4F        ld c,a
+53BE F8 02     ld hl,sp+2
+53C0 71        ld (hl),c
+53C1 13        inc de
+53C2 7B        ld a,e
+53C3 EA F1 DA  ld ($DAF1),a
+53C6 7A        ld a,d
+53C7 EA F2 DA  ld ($DAF2),a
+53CA F8 02     ld hl,sp+2
+53CC 5E        ld e,(hl)
+53CD 16 00     ld d,$00
+53CF FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+53D2 47        ld b,a
+53D3 FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+53D6 4F        ld c,a
+53D7 BB        cp e
+53D8 C2 B4 54  jp nz,$54B4
+53DB 78        ld a,b
+53DC BA        cp d
+53DD C2 B4 54  jp nz,$54B4
+53E0 FA EE DA  ld a,($DAEE)
+53E3 57        ld d,a
+53E4 FA ED DA  ld a,($DAED)
+53E7 5F        ld e,a
+53E8 1A        ld a,(de)
+53E9 4F        ld c,a
+53EA F8 02     ld hl,sp+2
+53EC 71        ld (hl),c
+53ED 13        inc de
+53EE 7B        ld a,e
+53EF EA ED DA  ld ($DAED),a
+53F2 7A        ld a,d
+53F3 EA EE DA  ld ($DAEE),a
+53F6 F8 02     ld hl,sp+2
+53F8 5E        ld e,(hl)
+53F9 16 00     ld d,$00
+53FB FA 85 7A  ld a,($7A85)    ; high byte of #$00FF
+53FE 47        ld b,a
+53FF FA 84 7A  ld a,($7A84)    ; low byte of #$00FF
+5402 4F        ld c,a
+5403 BB        cp e
+5404 C2 50 54  jp nz,$5450
+5407 78        ld a,b
+5408 BA        cp d
+5409 C2 50 54  jp nz,$5450
+540C FA EE DA  ld a,($DAEE)
+540F 57        ld d,a
+5410 FA ED DA  ld a,($DAED)
+5413 5F        ld e,a
+5414 1A        ld a,(de)
+5415 5F        ld e,a
+5416 FA EA DA  ld a,($DAEA)
+5419 4F        ld c,a
+541A CB 39     srl c
+541C 06 00     ld b,$00
+541E CB 21     sla c
+5420 CB 10     rl b
+5422 21 1B 79  ld hl,$791B
+5425 09        add hl,bc
+5426 44        ld b,h
+5427 4D        ld c,l
+5428 2A        ld a,(hli)
+5429 46        ld b,(hl)
+542A 4F        ld c,a
+542B 7B        ld a,e
+542C 81        add a,c
+542D 5F        ld e,a
+542E 3E 00     ld a,$00
+5430 88        adc a,b
+5431 57        ld d,a
+5432 7B        ld a,e
+5433 EA ED DA  ld ($DAED),a
+5436 7A        ld a,d
+5437 EA EE DA  ld ($DAEE),a
+543A 57        ld d,a
+543B FA ED DA  ld a,($DAED)
+543E 5F        ld e,a
+543F 1A        ld a,(de)
+5440 4F        ld c,a
+5441 F8 02     ld hl,sp+2
+5443 71        ld (hl),c
+5444 13        inc de
+5445 7B        ld a,e
+5446 EA ED DA  ld ($DAED),a
+5449 7A        ld a,d
+544A EA EE DA  ld ($DAEE),a
+544D C3 83 54  jp $5483
+5450 F8 02     ld hl,sp+2
+5452 5E        ld e,(hl)
+5453 16 00     ld d,$00
+5455 FA 87 7A  ld a,($7A87)    ; high byte of #$00FE
+5458 47        ld b,a
+5459 FA 86 7A  ld a,($7A86)    ; low byte of #$00FE
+545C 4F        ld c,a
+545D BB        cp e
+545E C2 83 54  jp nz,$5483
+5461 78        ld a,b
+5462 BA        cp d
+5463 C2 83 54  jp nz,$5483
+5466 3E 00     ld a,$00
+5468 EA F4 DA  ld ($DAF4),a
+546B F0 26     ldh a,($FF26)
+546D 5F        ld e,a
+546E 16 00     ld d,$00
+5470 FA 73 7A  ld a,($7A73)    ; high byte of #$00F7
+5473 47        ld b,a
+5474 FA 72 7A  ld a,($7A72)    ; low byte of #$00F7
+5477 4F        ld c,a
+5478 A3        and e
+5479 5F        ld e,a
+547A 78        ld a,b
+547B A2        and d
+547C 57        ld d,a
+547D 7B        ld a,e
+547E E0 26     ldh ($FF26),a
+5480 C3 8F 56  jp $568F
+5483 F8 02     ld hl,sp+2
+5485 5E        ld e,(hl)
+5486 7B        ld a,e
+5487 EA E8 DA  ld ($DAE8),a
+548A 4B        ld c,e
+548B 06 00     ld b,$00
+548D CB 21     sla c
+548F CB 10     rl b
+5491 21 9B 77  ld hl,$779B
+5494 09        add hl,bc
+5495 54        ld d,h
+5496 5D        ld e,l
+5497 2A        ld a,(hli)
+5498 56        ld d,(hl)
+5499 5F        ld e,a
+549A EA F1 DA  ld ($DAF1),a
+549D 7A        ld a,d
+549E EA F2 DA  ld ($DAF2),a
+54A1 57        ld d,a
+54A2 FA F1 DA  ld a,($DAF1)
+54A5 5F        ld e,a
+54A6 1A        ld a,(de)
+54A7 4F        ld c,a
+54A8 F8 02     ld hl,sp+2
+54AA 71        ld (hl),c
+54AB 13        inc de
+54AC 7B        ld a,e
+54AD EA F1 DA  ld ($DAF1),a
+54B0 7A        ld a,d
+54B1 EA F2 DA  ld ($DAF2),a
+54B4 F8 02     ld hl,sp+2
+54B6 5E        ld e,(hl)
+54B7 16 00     ld d,$00
+54B9 FA 77 7A  ld a,($7A77)    ; high byte of #$00E0
+54BC 47        ld b,a
+54BD FA 76 7A  ld a,($7A76)    ; low byte of #$00E0
+54C0 4F        ld c,a
+54C1 78        ld a,b
+54C2 C6 80     add a,$80
+54C4 6F        ld l,a
+54C5 7A        ld a,d
+54C6 C6 80     add a,$80
+54C8 BD        cp l
+54C9 20 02     jr nz,$54CD
+54CB 7B        ld a,e
+54CC B9        cp c
+54CD DA EE 54  jp c,$54EE
+54D0 F8 02     ld hl,sp+2
+54D2 5E        ld e,(hl)
+54D3 3E 1F     ld a,$1F
+54D5 A3        and e
+54D6 5F        ld e,a
+54D7 EA DA DA  ld ($DADA),a
+54DA 3E FF     ld a,$FF
+54DC EA D8 DA  ld ($DAD8),a
+54DF 3E 00     ld a,$00
+54E1 EA D0 DA  ld ($DAD0),a
+54E4 FA DA DA  ld a,($DADA)
+54E7 5F        ld e,a
+54E8 EA DC DA  ld ($DADC),a
+54EB C3 8F 56  jp $568F
+54EE F8 02     ld hl,sp+2
+54F0 5E        ld e,(hl)
+54F1 16 00     ld d,$00
+54F3 FA 75 7A  ld a,($7A75)    ; high byte of #$00C0
+54F6 47        ld b,a
+54F7 FA 74 7A  ld a,($7A74)    ; low byte of #$00C0
+54FA 4F        ld c,a
+54FB 78        ld a,b
+54FC C6 80     add a,$80
+54FE 6F        ld l,a
+54FF 7A        ld a,d
+5500 C6 80     add a,$80
+5502 BD        cp l
+5503 20 02     jr nz,$5507
+5505 7B        ld a,e
+5506 B9        cp c
+5507 DA 7B 55  jp c,$557B
+550A F8 02     ld hl,sp+2
+550C 5E        ld e,(hl)
+550D 3E 1F     ld a,$1F
+550F A3        and e
+5510 5F        ld e,a
+5511 CB 23     sla e
+5513 CB 23     sla e
+5515 7B        ld a,e
+5516 EA DE DA  ld ($DADE),a
+5519 FA F2 DA  ld a,($DAF2)
+551C 57        ld d,a
+551D FA F1 DA  ld a,($DAF1)
+5520 5F        ld e,a
+5521 1A        ld a,(de)
+5522 4F        ld c,a
+5523 F8 02     ld hl,sp+2
+5525 71        ld (hl),c
+5526 13        inc de
+5527 7B        ld a,e
+5528 EA F1 DA  ld ($DAF1),a
+552B 7A        ld a,d
+552C EA F2 DA  ld ($DAF2),a
+552F F8 02     ld hl,sp+2
+5531 5E        ld e,(hl)
+5532 16 00     ld d,$00
+5534 FA 79 7A  ld a,($7A79)    ; high byte of #$00FD
+5537 47        ld b,a
+5538 FA 78 7A  ld a,($7A78)    ; low byte of #$00FD
+553B 4F        ld c,a
+553C BB        cp e
+553D C2 48 55  jp nz,$5548
+5540 78        ld a,b
+5541 BA        cp d
+5542 C2 48 55  jp nz,$5548
+5545 C3 B4 54  jp $54B4
+5548 F8 02     ld hl,sp+2
+554A 5E        ld e,(hl)
+554B 16 00     ld d,$00
+554D FA 75 7A  ld a,($7A75)    ; high byte of #$00C0
+5550 47        ld b,a
+5551 FA 74 7A  ld a,($7A74)    ; low byte of #$00C0
+5554 4F        ld c,a
+5555 78        ld a,b
+5556 C6 80     add a,$80
+5558 6F        ld l,a
+5559 7A        ld a,d
+555A C6 80     add a,$80
+555C BD        cp l
+555D 20 02     jr nz,$5561
+555F 7B        ld a,e
+5560 B9        cp c
+5561 D2 67 55  jp nc,$5567
+5564 C3 7B 55  jp $557B
+5567 FA F2 DA  ld a,($DAF2)
+556A 57        ld d,a
+556B FA F1 DA  ld a,($DAF1)
+556E 5F        ld e,a
+556F 1B        dec de
+5570 7B        ld a,e
+5571 EA F1 DA  ld ($DAF1),a
+5574 7A        ld a,d
+5575 EA F2 DA  ld ($DAF2),a
+5578 C3 55 56  jp $5655
+557B F8 02     ld hl,sp+2
+557D 5E        ld e,(hl)
+557E 16 00     ld d,$00
+5580 FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+5583 47        ld b,a
+5584 FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+5587 4F        ld c,a
+5588 78        ld a,b
+5589 C6 80     add a,$80
+558B 6F        ld l,a
+558C 7A        ld a,d
+558D C6 80     add a,$80
+558F BD        cp l
+5590 20 02     jr nz,$5594
+5592 7B        ld a,e
+5593 B9        cp c
+5594 DA 03 56  jp c,$5603
+5597 F8 02     ld hl,sp+2
+5599 5E        ld e,(hl)
+559A 3E 7F     ld a,$7F
+559C A3        and e
+559D 5F        ld e,a
+559E EA DA DA  ld ($DADA),a
+55A1 FA F2 DA  ld a,($DAF2)
+55A4 57        ld d,a
+55A5 FA F1 DA  ld a,($DAF1)
+55A8 5F        ld e,a
+55A9 1A        ld a,(de)
+55AA 4F        ld c,a
+55AB F8 02     ld hl,sp+2
+55AD 71        ld (hl),c
+55AE 13        inc de
+55AF 7B        ld a,e
+55B0 EA F1 DA  ld ($DAF1),a
+55B3 7A        ld a,d
+55B4 EA F2 DA  ld ($DAF2),a
+55B7 F8 02     ld hl,sp+2
+55B9 5E        ld e,(hl)
+55BA 16 00     ld d,$00
+55BC FA 79 7A  ld a,($7A79)    ; high byte of #$00FD
+55BF 47        ld b,a
+55C0 FA 78 7A  ld a,($7A78)    ; low byte of #$00FD
+55C3 4F        ld c,a
+55C4 BB        cp e
+55C5 C2 D0 55  jp nz,$55D0
+55C8 78        ld a,b
+55C9 BA        cp d
+55CA C2 D0 55  jp nz,$55D0
+55CD C3 B4 54  jp $54B4
+55D0 F8 02     ld hl,sp+2
+55D2 5E        ld e,(hl)
+55D3 16 00     ld d,$00
+55D5 FA 83 7A  ld a,($7A83)    ; high byte of #$0080
+55D8 47        ld b,a
+55D9 FA 82 7A  ld a,($7A82)    ; low byte of #$0080
+55DC 4F        ld c,a
+55DD 78        ld a,b
+55DE C6 80     add a,$80
+55E0 6F        ld l,a
+55E1 7A        ld a,d
+55E2 C6 80     add a,$80
+55E4 BD        cp l
+55E5 20 02     jr nz,$55E9
+55E7 7B        ld a,e
+55E8 B9        cp c
+55E9 D2 EF 55  jp nc,$55EF
+55EC C3 03 56  jp $5603
+55EF FA F2 DA  ld a,($DAF2)
+55F2 57        ld d,a
+55F3 FA F1 DA  ld a,($DAF1)
+55F6 5F        ld e,a
+55F7 1B        dec de
+55F8 7B        ld a,e
+55F9 EA F1 DA  ld ($DAF1),a
+55FC 7A        ld a,d
+55FD EA F2 DA  ld ($DAF2),a
+5600 C3 55 56  jp $5655
+5603 F8 02     ld hl,sp+2
+5605 7E        ld a,(hl)
+5606 FE 60     cp $60
+5608 DA 4A 56  jp c,$564A
+560B F8 02     ld hl,sp+2
+560D 5E        ld e,(hl)
+560E 3E 1F     ld a,$1F
+5610 A3        and e
+5611 5F        ld e,a
+5612 EA D4 DA  ld ($DAD4),a
+5615 FA F2 DA  ld a,($DAF2)
+5618 57        ld d,a
+5619 FA F1 DA  ld a,($DAF1)
+561C 5F        ld e,a
+561D 1A        ld a,(de)
+561E 4F        ld c,a
+561F F8 02     ld hl,sp+2
+5621 71        ld (hl),c
+5622 13        inc de
+5623 7B        ld a,e
+5624 EA F1 DA  ld ($DAF1),a
+5627 7A        ld a,d
+5628 EA F2 DA  ld ($DAF2),a
+562B F8 02     ld hl,sp+2
+562D 7E        ld a,(hl)
+562E FE 60     cp $60
+5630 D2 36 56  jp nc,$5636
+5633 C3 4A 56  jp $564A
+5636 FA F2 DA  ld a,($DAF2)
+5639 57        ld d,a
+563A FA F1 DA  ld a,($DAF1)
+563D 5F        ld e,a
+563E 1B        dec de
+563F 7B        ld a,e
+5640 EA F1 DA  ld ($DAF1),a
+5643 7A        ld a,d
+5644 EA F2 DA  ld ($DAF2),a
+5647 C3 55 56  jp $5655
+564A F8 02     ld hl,sp+2
+564C 5E        ld e,(hl)
+564D 7B        ld a,e
+564E EA D8 DA  ld ($DAD8),a
+5651 7B        ld a,e
+5652 EA D2 DA  ld ($DAD2),a
+5655 21 E0 DA  ld hl,$DAE0
+5658 34        inc (hl)
+5659 3E 00     ld a,$00
+565B EA CE DA  ld ($DACE),a
+565E 3E 00     ld a,$00
+5660 EA D6 DA  ld ($DAD6),a
+5663 FA DE DA  ld a,($DADE)
+5666 5F        ld e,a
+5667 4B        ld c,e
+5668 0C        inc c
+5669 79        ld a,c
+566A C6 1A     add a,$1A
+566C 4F        ld c,a
+566D 3E 00     ld a,$00
+566F CE 60     adc a,$60
+5671 47        ld b,a
+5672 0A        ld a,(bc)
+5673 4F        ld c,a
+5674 EA CC DA  ld ($DACC),a
+5677 7B        ld a,e
+5678 C6 03     add a,$03
+567A 5F        ld e,a
+567B C6 1A     add a,$1A
+567D 5F        ld e,a
+567E 3E 00     ld a,$00
+5680 CE 60     adc a,$60
+5682 57        ld d,a
+5683 1A        ld a,(de)
+5684 5F        ld e,a
+5685 EA CA DA  ld ($DACA),a
+5688 FA DA DA  ld a,($DADA)
+568B 5F        ld e,a
+568C EA DC DA  ld ($DADC),a
+568F C1        pop bc
+5690 33        inc sp
+5691 C9        ret
+
+; ---- init_all(n1,n2,n3,n4)
+5692 CD 00 40  call $4000
+5695 F8 02     ld hl,sp+2
+5697 7E        ld a,(hl)
+5698 F5        push af
+5699 33        inc sp
+569A CD CA 40  call $40CA
+569D 33        inc sp
+569E F8 03     ld hl,sp+3
+56A0 7E        ld a,(hl)
+56A1 F5        push af
+56A2 33        inc sp
+56A3 CD 0B 41  call $410B
+56A6 33        inc sp
+56A7 F8 04     ld hl,sp+4
+56A9 7E        ld a,(hl)
+56AA F5        push af
+56AB 33        inc sp
+56AC CD 4C 41  call $414C
+56AF 33        inc sp
+56B0 F8 05     ld hl,sp+5
+56B2 7E        ld a,(hl)
+56B3 F5        push af
+56B4 33        inc sp
+56B5 CD 8D 41  call $418D
+56B8 33        inc sp
+56B9 C9        ret
+
+; ---- play_all
+56BA CD 77 51  call $5177
+56BD CD 85 51  call $5185
+56C0 CD 93 51  call $5193
+56C3 CD DC 52  call $52DC
+56C6 C9        ret
+
+; ---- stop_all
+56C7 3E 00     ld a,$00
+56C9 F5        push af
+56CA 33        inc sp
+56CB 3E 00     ld a,$00
+56CD F5        push af
+56CE 33        inc sp
+56CF 3E 00     ld a,$00
+56D1 F5        push af
+56D2 33        inc sp
+56D3 3E 00     ld a,$00
+56D5 F5        push af
+56D6 33        inc sp
+56D7 CD 92 56  call $5692
+56DA E8 04     add sp,4
+56DC CD BA 56  call $56BA
+56DF C9        ret
+
+; ---- save_state (unused)
+56E0 FA 71 7A  ld a,($7A71)    ; high byte of #$0025
+56E3 57        ld d,a
+56E4 FA 70 7A  ld a,($7A70)    ; low byte of #$0025
+56E7 5F        ld e,a
+56E8 D5        push de
+56E9 11 B0 DB  ld de,$DBB0
+56EC D5        push de
+56ED 11 3F DB  ld de,$DB3F
+56F0 D5        push de
+56F1 CD FD 30  call $30FD
+56F4 E8 06     add sp,6
+56F6 FA 71 7A  ld a,($7A71)    ; high byte of #$0025
+56F9 57        ld d,a
+56FA FA 70 7A  ld a,($7A70)    ; low byte of #$0025
+56FD 5F        ld e,a
+56FE D5        push de
+56FF 11 8B DB  ld de,$DB8B
+5702 D5        push de
+5703 11 1A DB  ld de,$DB1A
+5706 D5        push de
+5707 CD FD 30  call $30FD
+570A E8 06     add sp,6
+570C FA 71 7A  ld a,($7A71)    ; high byte of #$0025
+570F 57        ld d,a
+5710 FA 70 7A  ld a,($7A70)    ; low byte of #$0025
+5713 5F        ld e,a
+5714 D5        push de
+5715 11 66 DB  ld de,$DB66
+5718 D5        push de
+5719 11 F5 DA  ld de,$DAF5
+571C D5        push de
+571D CD FD 30  call $30FD
+5720 E8 06     add sp,6
+5722 FA F4 DA  ld a,($DAF4)
+5725 5F        ld e,a
+5726 EA F3 DA  ld ($DAF3),a
+5729 FA F2 DA  ld a,($DAF2)
+572C 57        ld d,a
+572D FA F1 DA  ld a,($DAF1)
+5730 5F        ld e,a
+5731 EA EF DA  ld ($DAEF),a
+5734 7A        ld a,d
+5735 EA F0 DA  ld ($DAF0),a
+5738 FA EE DA  ld a,($DAEE)
+573B 57        ld d,a
+573C FA ED DA  ld a,($DAED)
+573F 5F        ld e,a
+5740 EA EB DA  ld ($DAEB),a
+5743 7A        ld a,d
+5744 EA EC DA  ld ($DAEC),a
+5747 FA EA DA  ld a,($DAEA)
+574A 5F        ld e,a
+574B EA E9 DA  ld ($DAE9),a
+574E FA E8 DA  ld a,($DAE8)
+5751 5F        ld e,a
+5752 EA E7 DA  ld ($DAE7),a
+5755 FA E6 DA  ld a,($DAE6)
+5758 5F        ld e,a
+5759 EA E5 DA  ld ($DAE5),a
+575C FA E4 DA  ld a,($DAE4)
+575F 5F        ld e,a
+5760 EA E3 DA  ld ($DAE3),a
+5763 FA E2 DA  ld a,($DAE2)
+5766 5F        ld e,a
+5767 EA E1 DA  ld ($DAE1),a
+576A FA E0 DA  ld a,($DAE0)
+576D 5F        ld e,a
+576E EA DF DA  ld ($DADF),a
+5771 FA DE DA  ld a,($DADE)
+5774 5F        ld e,a
+5775 EA DD DA  ld ($DADD),a
+5778 FA DC DA  ld a,($DADC)
+577B 5F        ld e,a
+577C EA DB DA  ld ($DADB),a
+577F FA DA DA  ld a,($DADA)
+5782 5F        ld e,a
+5783 EA D9 DA  ld ($DAD9),a
+5786 FA D8 DA  ld a,($DAD8)
+5789 5F        ld e,a
+578A EA D7 DA  ld ($DAD7),a
+578D FA D6 DA  ld a,($DAD6)
+5790 5F        ld e,a
+5791 EA D5 DA  ld ($DAD5),a
+5794 FA D4 DA  ld a,($DAD4)
+5797 5F        ld e,a
+5798 EA D3 DA  ld ($DAD3),a
+579B FA D2 DA  ld a,($DAD2)
+579E 5F        ld e,a
+579F EA D1 DA  ld ($DAD1),a
+57A2 FA D0 DA  ld a,($DAD0)
+57A5 5F        ld e,a
+57A6 EA CF DA  ld ($DACF),a
+57A9 FA CE DA  ld a,($DACE)
+57AC 5F        ld e,a
+57AD EA CD DA  ld ($DACD),a
+57B0 FA CC DA  ld a,($DACC)
+57B3 5F        ld e,a
+57B4 EA CB DA  ld ($DACB),a
+57B7 FA CA DA  ld a,($DACA)
+57BA 5F        ld e,a
+57BB EA C9 DA  ld ($DAC9),a
+57BE FA C8 DA  ld a,($DAC8)
+57C1 5F        ld e,a
+57C2 EA C7 DA  ld ($DAC7),a
+57C5 C9        ret
+
+; ---- restore_state (unused)
+57C6 FA 71 7A  ld a,($7A71)    ; high byte of #$0025
+57C9 57        ld d,a
+57CA FA 70 7A  ld a,($7A70)    ; low byte of #$0025
+57CD 5F        ld e,a
+57CE D5        push de
+57CF 11 3F DB  ld de,$DB3F
+57D2 D5        push de
+57D3 11 B0 DB  ld de,$DBB0
+57D6 D5        push de
+57D7 CD FD 30  call $30FD
+57DA E8 06     add sp,6
+57DC FA 71 7A  ld a,($7A71)    ; high byte of #$0025
+57DF 57        ld d,a
+57E0 FA 70 7A  ld a,($7A70)    ; low byte of #$0025
+57E3 5F        ld e,a
+57E4 D5        push de
+57E5 11 1A DB  ld de,$DB1A
+57E8 D5        push de
+57E9 11 8B DB  ld de,$DB8B
+57EC D5        push de
+57ED CD FD 30  call $30FD
+57F0 E8 06     add sp,6
+57F2 FA 71 7A  ld a,($7A71)    ; high byte of #$0025
+57F5 57        ld d,a
+57F6 FA 70 7A  ld a,($7A70)    ; low byte of #$0025
+57F9 5F        ld e,a
+57FA D5        push de
+57FB 11 F5 DA  ld de,$DAF5
+57FE D5        push de
+57FF 11 66 DB  ld de,$DB66
+5802 D5        push de
+5803 CD FD 30  call $30FD
+5806 E8 06     add sp,6
+5808 FA F3 DA  ld a,($DAF3)
+580B 5F        ld e,a
+580C EA F4 DA  ld ($DAF4),a
+580F FA F0 DA  ld a,($DAF0)
+5812 57        ld d,a
+5813 FA EF DA  ld a,($DAEF)
+5816 5F        ld e,a
+5817 EA F1 DA  ld ($DAF1),a
+581A 7A        ld a,d
+581B EA F2 DA  ld ($DAF2),a
+581E FA EC DA  ld a,($DAEC)
+5821 57        ld d,a
+5822 FA EB DA  ld a,($DAEB)
+5825 5F        ld e,a
+5826 EA ED DA  ld ($DAED),a
+5829 7A        ld a,d
+582A EA EE DA  ld ($DAEE),a
+582D FA E9 DA  ld a,($DAE9)
+5830 5F        ld e,a
+5831 EA EA DA  ld ($DAEA),a
+5834 FA E7 DA  ld a,($DAE7)
+5837 5F        ld e,a
+5838 EA E8 DA  ld ($DAE8),a
+583B FA E5 DA  ld a,($DAE5)
+583E 5F        ld e,a
+583F EA E6 DA  ld ($DAE6),a
+5842 FA E3 DA  ld a,($DAE3)
+5845 5F        ld e,a
+5846 EA E4 DA  ld ($DAE4),a
+5849 FA E1 DA  ld a,($DAE1)
+584C 5F        ld e,a
+584D EA E2 DA  ld ($DAE2),a
+5850 FA DF DA  ld a,($DADF)
+5853 5F        ld e,a
+5854 EA E0 DA  ld ($DAE0),a
+5857 FA DD DA  ld a,($DADD)
+585A 5F        ld e,a
+585B EA DE DA  ld ($DADE),a
+585E FA DB DA  ld a,($DADB)
+5861 5F        ld e,a
+5862 EA DC DA  ld ($DADC),a
+5865 FA D9 DA  ld a,($DAD9)
+5868 5F        ld e,a
+5869 EA DA DA  ld ($DADA),a
+586C FA D7 DA  ld a,($DAD7)
+586F 5F        ld e,a
+5870 EA D8 DA  ld ($DAD8),a
+5873 FA D5 DA  ld a,($DAD5)
+5876 5F        ld e,a
+5877 EA D6 DA  ld ($DAD6),a
+587A FA D3 DA  ld a,($DAD3)
+587D 5F        ld e,a
+587E EA D4 DA  ld ($DAD4),a
+5881 FA D1 DA  ld a,($DAD1)
+5884 5F        ld e,a
+5885 EA D2 DA  ld ($DAD2),a
+5888 FA CF DA  ld a,($DACF)
+588B 5F        ld e,a
+588C EA D0 DA  ld ($DAD0),a
+588F FA CD DA  ld a,($DACD)
+5892 5F        ld e,a
+5893 EA CE DA  ld ($DACE),a
+5896 FA CB DA  ld a,($DACB)
+5899 5F        ld e,a
+589A EA CC DA  ld ($DACC),a
+589D FA C9 DA  ld a,($DAC9)
+58A0 5F        ld e,a
+58A1 EA CA DA  ld ($DACA),a
+58A4 FA C7 DA  ld a,($DAC7)
+58A7 5F        ld e,a
+58A8 EA C8 DA  ld ($DAC8),a
+58AB C9        ret
+58AC 01 04 07  ld bc,$0704
+58AF 0A        ld a,(bc)
+58B0 0D        dec c
+58B1 10 13     stop
+58B3 17        rla
+58B4 00        nop
+58B5 00        nop
+58B6 00        nop
+58B7 00        nop
+58B8 00        nop
+58B9 00        nop
+58BA 00        nop
+58BB 00        nop
+58BC 00        nop
+58BD 00        nop
+58BE 00        nop
+58BF 00        nop
+58C0 00        nop
+58C1 00        nop
+58C2 00        nop
+58C3 00        nop
+58C4 00        nop
+58C5 00        nop
+58C6 00        nop
+58C7 00        nop
+58C8 00        nop
+58C9 00        nop
+58CA 00        nop
+58CB 00        nop
+58CC 00        nop
+58CD 00        nop
+58CE 00        nop
+58CF 00        nop
+58D0 00        nop
+58D1 00        nop
+58D2 00        nop
+58D3 00        nop
+58D4 00        nop
+58D5 00        nop
+58D6 00        nop
+58D7 00        nop
+58D8 00        nop
+58D9 00        nop
+58DA 00        nop
+58DB 00        nop
+58DC 00        nop
+58DD 00        nop
+58DE 00        nop
+58DF 00        nop
+58E0 00        nop
+58E1 00        nop
+58E2 00        nop
+58E3 00        nop
+58E4 00        nop
+58E5 14        inc d
+58E6 18 1B     jr $5903
+58E8 1C        inc e
+58E9 1D        dec e
+58EA 1E 1F     ld e,$1F
+58EC 20 21     jr nz,$590F
+58EE 22        ld (hli),a
+58EF 23        inc hl
+58F0 24        inc h
+58F1 25        dec h
+58F2 26 00     ld h,$00
+58F4 00        nop
+58F5 00        nop
+58F6 00        nop
+58F7 00        nop
+58F8 00        nop
+58F9 00        nop
+58FA 00        nop
+58FB 00        nop
+58FC 00        nop
+58FD 00        nop
+58FE 00        nop
+58FF 00        nop
+5900 00        nop
+5901 00        nop
+5902 00        nop
+5903 00        nop
+5904 00        nop
+5905 00        nop
+5906 00        nop
+5907 00        nop
+5908 00        nop
+5909 00        nop
+590A 00        nop
+590B 00        nop
+590C 00        nop
+590D 00        nop
+590E 00        nop
+590F 02        ld (bc),a
+5910 05        dec b
+5911 08 0B 0E  ld ($0E0B),sp
+5914 11 15 19  ld de,$1915
+5917 00        nop
+5918 00        nop
+5919 00        nop
+591A 00        nop
+591B 00        nop
+591C 00        nop
+591D 00        nop
+591E 00        nop
+591F 00        nop
+5920 00        nop
+5921 00        nop
+5922 00        nop
+5923 00        nop
+5924 00        nop
+5925 00        nop
+5926 00        nop
+5927 00        nop
+5928 00        nop
+5929 00        nop
+592A 00        nop
+592B 00        nop
+592C 00        nop
+592D 00        nop
+592E 00        nop
+592F 00        nop
+5930 00        nop
+5931 00        nop
+5932 00        nop
+5933 00        nop
+5934 00        nop
+5935 00        nop
+5936 00        nop
+5937 00        nop
+5938 00        nop
+5939 00        nop
+593A 00        nop
+593B 00        nop
+593C 00        nop
+593D 00        nop
+593E 00        nop
+593F 03        inc bc
+5940 06 09     ld b,$09
+5942 0C        inc c
+5943 0F        rrca
+5944 12        ld (de),a
+5945 16 1A     ld d,$1A
+5947 00        nop
+5948 00        nop
+5949 00        nop
+594A 00        nop
+594B 00        nop
+594C 00        nop
+594D 00        nop
+594E 00        nop
+594F 00        nop
+5950 00        nop
+5951 00        nop
+5952 00        nop
+5953 00        nop
+5954 00        nop
+5955 00        nop
+5956 00        nop
+5957 00        nop
+5958 00        nop
+5959 00        nop
+595A 00        nop
+595B 00        nop
+595C 00        nop
+595D 00        nop
+595E 00        nop
+595F 00        nop
+5960 00        nop
+5961 00        nop
+5962 00        nop
+5963 00        nop
+5964 00        nop
+5965 00        nop
+5966 00        nop
+5967 00        nop
+5968 00        nop
+5969 00        nop
+596A 00        nop
+596B 00        nop
+596C 00        nop
+596D 00        nop
+596E 00        nop

@@ -1,0 +1,21 @@
+JB scenario  0 (music 2, 60 events):  26852 writes, OK
+JB scenario  1 (music 6, 49 events):  26497 writes, OK
+JB scenario  2 (music 3, 45 events):  29085 writes, OK
+JB scenario  3 (music 4, 85 events):  26193 writes, OK
+JB scenario  4 (music 6, 77 events):  26876 writes, OK
+JB scenario  5 (music 10, 38 events):  28289 writes, OK
+JB scenario  6 (music 10, 77 events):  26594 writes, OK
+JB scenario  7 (music 8, 44 events):  27943 writes, OK
+JB scenario  8 (music 6, 68 events):  27079 writes, OK
+JB scenario  9 (music 11, 56 events):  24814 writes, OK
+JB scenario 10 (music 4, 83 events):  28208 writes, OK
+JB scenario 11 (music 6, 42 events):  27892 writes, OK
+JB scenario 12 (music 8, 67 events):  28337 writes, OK
+JB scenario 13 (music 0, 49 events):  19404 writes, OK
+JB scenario 14 (music 11, 77 events):  26167 writes, OK
+JB scenario 15 (music 3, 24 events):  31310 writes, OK
+JB scenario 16 (music 5, 83 events):  30101 writes, OK
+JB scenario 17 (music 2, 31 events):  29915 writes, OK
+JB scenario 18 (music 10, 39 events):  28185 writes, OK
+JB scenario 19 (music 2, 32 events):  30140 writes, OK
+scenarios total writes 549881 differing frames 0

@@ -1,0 +1,3 @@
+byte-identical: bank $0F $4000-$5E56 (7767 bytes)
+byte-identical: bank $02 $4000-$7F33 (16180 bytes)
+byte-identical: bank $0A $4000-$7FBF (16320 bytes)

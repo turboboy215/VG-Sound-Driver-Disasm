@@ -1,0 +1,21 @@
+MK2 scenario  0 (music 1, 63 events):  27181 writes, OK
+MK2 scenario  1 (music 4, 59 events):   5043 writes, OK
+MK2 scenario  2 (music 1, 66 events):  30744 writes, OK
+MK2 scenario  3 (music 4, 37 events):  17880 writes, OK
+MK2 scenario  4 (music 1, 37 events):  10467 writes, OK
+MK2 scenario  5 (music 2, 38 events):  29826 writes, OK
+MK2 scenario  6 (music 1, 40 events):  31316 writes, OK
+MK2 scenario  7 (music 2, 32 events):  34140 writes, OK
+MK2 scenario  8 (music 3, 80 events):  16372 writes, OK
+MK2 scenario  9 (music 3, 74 events):   9420 writes, OK
+MK2 scenario 10 (music 2, 56 events):  33442 writes, OK
+MK2 scenario 11 (music 2, 65 events):  29866 writes, OK
+MK2 scenario 12 (music 3, 42 events):   4559 writes, OK
+MK2 scenario 13 (music 2, 73 events):  10441 writes, OK
+MK2 scenario 14 (music 1, 25 events):  30842 writes, OK
+MK2 scenario 15 (music 4, 33 events):   2866 writes, OK
+MK2 scenario 16 (music 2, 83 events):  25841 writes, OK
+MK2 scenario 17 (music 4, 72 events):   3521 writes, OK
+MK2 scenario 18 (music 1, 29 events):  31970 writes, OK
+MK2 scenario 19 (music 1, 73 events):  10451 writes, OK
+scenarios total writes 396188 differing frames 0

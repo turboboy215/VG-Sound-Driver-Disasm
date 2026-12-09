@@ -1,0 +1,21 @@
+PM scenario  0 (music 2, 63 events):  27769 writes, OK
+PM scenario  1 (music 9, 59 events):  30250 writes, OK
+PM scenario  2 (music 3, 66 events):  27446 writes, OK
+PM scenario  3 (music 8, 37 events):  27859 writes, OK
+PM scenario  4 (music 10, 39 events):  27535 writes, OK
+PM scenario  5 (music 9, 61 events):  28977 writes, OK
+PM scenario  6 (music 8, 80 events):  27967 writes, OK
+PM scenario  7 (music 12, 41 events):  27430 writes, OK
+PM scenario  8 (music 3, 47 events):  27545 writes, OK
+PM scenario  9 (music 7, 56 events):  14416 writes, OK
+PM scenario 10 (music 6, 68 events):  27011 writes, OK
+PM scenario 11 (music 0, 28 events):  30378 writes, OK
+PM scenario 12 (music 4, 67 events):  29274 writes, OK
+PM scenario 13 (music 4, 54 events):  26876 writes, OK
+PM scenario 14 (music 5, 78 events):  13480 writes, OK
+PM scenario 15 (music 4, 57 events):  28128 writes, OK
+PM scenario 16 (music 5, 88 events):  20557 writes, OK
+PM scenario 17 (music 12, 72 events):  31250 writes, OK
+PM scenario 18 (music 10, 75 events):  26526 writes, OK
+PM scenario 19 (music 9, 35 events):  30819 writes, OK
+scenarios total writes 531493 differing frames 0

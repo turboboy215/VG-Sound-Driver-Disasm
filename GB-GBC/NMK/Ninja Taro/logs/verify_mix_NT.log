@@ -1,0 +1,21 @@
+scenario  0: 69 sounds, 11973 writes, 0 differing updates
+scenario  1: 72 sounds, 13594 writes, 0 differing updates
+scenario  2: 72 sounds, 12094 writes, 0 differing updates
+scenario  3: 50 sounds, 13336 writes, 0 differing updates
+scenario  4: 72 sounds, 13150 writes, 0 differing updates
+scenario  5: 55 sounds, 10869 writes, 0 differing updates
+scenario  6: 42 sounds, 11864 writes, 0 differing updates
+scenario  7: 54 sounds, 10176 writes, 0 differing updates
+scenario  8: 76 sounds, 9941 writes, 0 differing updates
+scenario  9: 53 sounds, 10731 writes, 0 differing updates
+scenario 10: 38 sounds, 9615 writes, 0 differing updates
+scenario 11: 22 sounds, 11416 writes, 0 differing updates
+scenario 12: 66 sounds, 11622 writes, 0 differing updates
+scenario 13: 49 sounds, 12787 writes, 0 differing updates
+scenario 14: 66 sounds, 13703 writes, 0 differing updates
+scenario 15: 52 sounds, 11459 writes, 0 differing updates
+scenario 16: 36 sounds, 12202 writes, 0 differing updates
+scenario 17: 78 sounds, 13229 writes, 0 differing updates
+scenario 18: 76 sounds, 11870 writes, 0 differing updates
+scenario 19: 75 sounds, 12725 writes, 0 differing updates
+TOTAL NT: 238356 writes, 0 differing updates

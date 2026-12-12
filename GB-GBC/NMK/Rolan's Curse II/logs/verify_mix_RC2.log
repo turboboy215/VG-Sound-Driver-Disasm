@@ -1,0 +1,21 @@
+scenario  0: 28 sounds, 10970 writes, 0 differing updates
+scenario  1: 25 sounds, 12712 writes, 0 differing updates
+scenario  2: 49 sounds, 11789 writes, 0 differing updates
+scenario  3: 46 sounds, 10151 writes, 0 differing updates
+scenario  4: 53 sounds, 10960 writes, 0 differing updates
+scenario  5: 49 sounds, 10907 writes, 0 differing updates
+scenario  6: 64 sounds, 11074 writes, 0 differing updates
+scenario  7: 65 sounds, 11177 writes, 0 differing updates
+scenario  8: 67 sounds, 14165 writes, 0 differing updates
+scenario  9: 22 sounds, 10651 writes, 0 differing updates
+scenario 10: 57 sounds, 12608 writes, 0 differing updates
+scenario 11: 78 sounds, 12409 writes, 0 differing updates
+scenario 12: 23 sounds, 13329 writes, 0 differing updates
+scenario 13: 62 sounds, 10827 writes, 0 differing updates
+scenario 14: 74 sounds, 11499 writes, 0 differing updates
+scenario 15: 74 sounds, 11487 writes, 0 differing updates
+scenario 16: 73 sounds, 12896 writes, 0 differing updates
+scenario 17: 78 sounds, 12368 writes, 0 differing updates
+scenario 18: 37 sounds, 13204 writes, 0 differing updates
+scenario 19: 80 sounds, 11964 writes, 0 differing updates
+TOTAL RC2: 237147 writes, 0 differing updates

@@ -1,0 +1,180 @@
+== RC1
+ 0 $6A72 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+ 1 $6A99 music speeds [2] | T4 loop 897+896, T5 loop 896+896, T6 loop 897+896, T7 loop 896+896
+ 2 $6B42 music speeds [3] | T4 loop 3265+3072, T5 loop 1729+1536, T6 loop 1728+1536, T7 loop 1728+1536
+ 3 $6C7D music speeds [0, 2] | T4 loop 2689+2688, T5 loop 897+896, T6 loop 896+896, T7 ends 0
+ 4 $6D2A music speeds [3] | T4 loop 769+768, T5 loop 769+768, T6 loop 24+24, T7 loop 96+96
+ 5 $6DD1 music speeds [0, 2] | T4 loop 1121+1120, T5 loop 1121+1120, T6 ?, T7 ends 0
+ 6 $6E8B music speeds [2] | T4 loop 224+224, T5 loop 225+224, T6 loop 226+224, T7 loop 224+224
+ 7 $6F80 music speeds [0, 2] | T4 loop 449+448, T5 loop 449+448, T6 loop 560+560, T7 ends 0
+ 8 $7047 music speeds [3] | T4 loop 385+384, T5 loop 385+384, T6 loop 384+384, T7 loop 2304+768
+ 9 $713E music speeds [3] | T4 loop 1729+1536, T5 loop 1729+1536, T6 loop 1728+1536, T7 loop 48+48
+10 $7230 music speeds [2] | T4 loop 3585+3584, T5 loop 1793+1792, T6 loop 1792+1792, T7 loop 1792+1792
+11 $7384 music speeds [0, 3] | T4 loop 769+768, T5 loop 769+768, T6 loop 3072+3072, T7 ends 0
+12 $7443 music speeds [3] | T4 loop 960+768, T5 loop 960+768, T6 loop 1152+768, T7 loop 48+48
+13 $74CD music speeds [2, 3] | T4 loop 3841+2304, T5 loop 3840+2304, T6 loop 3840+2304, T7 loop 2304+768
+14 $765D music speeds [3] | T4 loop 385+384, T5 loop 193+192, T6 loop 192+192, T7 loop 192+192
+15 $7754 music speeds [0] | T4 loop 2448+2304, T5 loop 2449+2304, T6 loop 2449+2304, T7 loop 2449+2304
+16 $78F2 music speeds [2] | T4 loop 3585+2240, T5 loop 3585+2240, T6 loop 3584+2240, T7 loop 3584+2240
+17 $7B61 music speeds [0, 2] | T4 ends 449, T5 ends 455, T6 ends 449, T7 ends 0
+18 $7BCB music speeds [0, 2] | T4 ends 178, T5 ends 178, T6 ends 178, T7 ends 0
+19 $7C48 music speeds [0] | T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+20 $7C55 sfx   speeds [3] | T3 ends 6
+21 $7C59 sfx   speeds [3] | T0 ends 120, T1 ends 120, T2 ends 120, T3 ends 120
+22 $7C66 sfx   speeds [3] | T0 ends 96, T1 ends 96, T2 ends 90, T3 ends 100
+23 $7C73 sfx   speeds [3] | T1 ends 6
+24 $7C77 empty speeds [] | 
+25 $7C78 sfx   speeds [3] | T0 ends 18
+26 $7C7C sfx   speeds [3] | T0 ends 12
+27 $7C80 empty speeds [] | 
+28 $7C81 sfx   speeds [3] | T0 ends 3
+29 $7C85 sfx   speeds [3] | T0 ends 6, T3 ends 10
+30 $7C8C sfx   speeds [3] | T0 ends 30
+31 $7C90 sfx   speeds [3] | T0 ends 14
+32 $7C94 sfx   speeds [3] | T0 ends 10, T3 ends 13
+33 $7C9B sfx   speeds [3] | T3 ends 16
+34 $7C9F sfx   speeds [3] | T0 ends 16
+35 $7CA3 empty speeds [] | 
+36 $7CA4 sfx   speeds [3] | T1 ends 9, T3 ends 9
+37 $7CAB sfx   speeds [3] | T1 ends 12, T3 ends 12
+38 $7CB2 sfx   speeds [3] | T3 ends 9
+39 $7CB6 sfx   speeds [3] | T1 ends 8, T2 ends 6, T3 ends 24
+40 $7CC0 sfx   speeds [3] | T1 ends 2, T3 ends 16
+41 $7CC7 sfx   speeds [3] | T1 ends 12, T3 ends 12
+42 $7CCE empty speeds [] | 
+43 $7CCF empty speeds [] | 
+44 $7CD0 empty speeds [] | 
+45 $7CD1 empty speeds [] | 
+46 $7CD2 empty speeds [] | 
+47 $7CD3 empty speeds [] | 
+48 $7CD4 sfx   speeds [3] | T0 ends 132, T2 ends 132
+49 $7CDB sfx   speeds [3] | T1 ends 98, T3 ends 8
+50 $7CE2 sfx   speeds [3] | T1 ends 9, T3 ends 7
+51 $7CE9 empty speeds [] | 
+52 $7CEA empty speeds [] | 
+53 $7CEB empty speeds [] | 
+54 $7CEC empty speeds [] | 
+55 $7CED empty speeds [] | 
+56 $7CEE sfx   speeds [3] | T1 ends 21
+57 $7CF2 sfx   speeds [3] | T1 ends 18
+58 $7CF6 sfx   speeds [3] | T1 ends 3
+59 $7CFA sfx   speeds [3] | T1 ends 24
+60 $7CFE sfx   speeds [3] | T1 ends 24
+61 $7D02 sfx   speeds [3] | T1 ends 18
+62 $7D06 sfx   speeds [3] | T1 ends 6
+63 $7D0A sfx   speeds [3] | T1 ends 18
+== NT
+ 0 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+ 1 $6B5F music speeds [0, 1] | T4 loop 1152+1152, T5 loop 1153+1152, T6 loop 1152+1152, T7 ends 0
+ 2 $6C21 music speeds [1] | T4 loop 1728+1536, T5 loop 1732+1536, T6 loop 1728+1536, T7 ?
+ 3 $6D43 music speeds [0, 2] | T4 loop 2912+2688, T5 loop 2916+2688, T6 loop 57+56, T7 ends 0
+ 4 $6DC2 music speeds [3] | T4 loop 4032+3840, T5 loop 4036+3840, T6 loop 4032+3840, T7 loop 4033+3840
+ 5 $6EE6 music speeds [2] | T4 loop 2352+2016, T5 loop 2356+2016, T6 loop 2352+2016, T7 loop 2353+2016
+ 6 $7040 music speeds [3] | T4 loop 2496+2304, T5 loop 2500+2304, T6 loop 2496+2304, T7 loop 2497+2304
+ 7 $7151 music speeds [3] | T4 loop 3936+3840, T5 loop 3937+3840, T6 loop 3936+3840, T7 loop 3937+3840
+ 8 $72F4 music speeds [1] | T4 loop 1024+1024, T5 loop 1025+1024, T6 loop 1024+1024, T7 loop 1025+1024
+ 9 $73BE music speeds [0, 1] | T4 loop 2048+2048, T5 loop 1025+1024, T6 loop 1024+1024, T7 ends 0
+10 $7439 music speeds [0, 1, 2, 3] | T4 loop 5148+4320, T5 loop 880+54, T6 loop 1692+864, T7 loop 937+108
+11 $7562 music speeds [0, 1] | T4 loop 2304+2304, T5 loop 769+768, T6 loop 768+768, T7 ends 0
+12 $7617 music speeds [1] | T4 loop 1152+1152, T5 loop 1153+1152, T6 loop 1152+1152, T7 loop 193+192
+13 $76E0 music speeds [1] | T4 loop 3072+3072, T5 loop 3077+3072, T6 loop 3072+3072, T7 loop 3073+3072
+14 $77F7 music speeds [1] | T4 loop 3328+3072, T5 loop 3333+3072, T6 loop 3328+3072, T7 loop 3329+3072
+15 $78EC music speeds [0, 3] | T4 ends 288, T5 ends 289, T6 ends 288, T7 ends 0
+16 $7927 music speeds [0, 3] | T4 ends 288, T5 ends 289, T6 ends 288, T7 ends 0
+17 $7973 music speeds [0, 3] | T4 ends 96, T5 ends 97, T6 ends 96, T7 ends 0
+18 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+19 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+20 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+21 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+22 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+23 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+24 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+25 $6B38 music speeds [0] | T0 ends 0, T1 ends 0, T2 ends 0, T3 ends 0, T4 ends 0, T5 ends 0, T6 ends 0, T7 ends 0
+26 $7AC5 sfx   speeds [3] | T0 ends 7, T1 ends 9, T2 ends 9, T3 ends 6
+27 $7AD2 sfx   speeds [3] | T0 ends 112, T1 ends 112, T2 ends 64, T3 ends 64
+28 $7ADF sfx   speeds [3] | T0 ends 18, T3 ends 21
+29 $7AE6 empty speeds [] | 
+30 $7AE7 empty speeds [] | 
+31 $7AE8 empty speeds [] | 
+32 $7AE9 sfx   speeds [3] | T0 ends 7
+33 $7AED sfx   speeds [3] | T0 ends 20
+34 $7AF1 sfx   speeds [3] | T0 ends 16, T2 ends 16
+35 $7AF8 sfx   speeds [3] | T0 ends 46, T3 ends 40
+36 $7AFF sfx   speeds [3] | T0 ends 30
+37 $7B03 sfx   speeds [3] | T0 ends 5, T1 ends 6
+38 $7B0A sfx   speeds [3] | T0 ends 7, T2 ends 7
+39 $7B11 empty speeds [] | 
+40 $7B12 empty speeds [] | 
+41 $7B13 empty speeds [] | 
+42 $7B14 sfx   speeds [3] | T1 ends 12, T3 ends 12
+43 $7B1B sfx   speeds [3] | T1 ends 2, T3 ends 6
+44 $7B22 sfx   speeds [3] | T1 ends 19, T2 ends 21, T3 ends 33
+45 $7B2C sfx   speeds [3] | T1 ends 7, T3 ends 8
+46 $7B33 empty speeds [] | 
+47 $7B34 empty speeds [] | 
+48 $7B35 sfx   speeds [3] | T1 ends 3, T3 ends 9
+49 $7B3C sfx   speeds [3] | T1 ends 7, T3 ends 9
+50 $7B43 sfx   speeds [3] | T1 ends 2, T3 ends 16
+51 $7B4A empty speeds [] | 
+52 $7B4B empty speeds [] | 
+53 $7B4C empty speeds [] | 
+54 $7B4D sfx   speeds [3] | T1 ends 9
+55 $7B51 sfx   speeds [3] | T1 ends 4
+56 $7B55 sfx   speeds [3] | T1 ends 7
+57 $7B59 sfx   speeds [3] | T1 ends 8
+58 $7B5D sfx   speeds [3] | T1 ends 6
+59 $7B61 sfx   speeds [3] | T1 ends 6
+60 $7B65 sfx   speeds [3] | T1 ends 3
+61 $7B69 sfx   speeds [3] | T1 ends 5
+62 $7B6D sfx   speeds [3] | T1 ends 9
+63 $7B71 sfx   speeds [3] | T1 ends 9
+== RC2
+ 0 $5DC3 music speeds [0] | T0 ends 1, T1 ends 1, T2 ends 1, T3 ends 1, T4 ends 1, T5 ends 1, T6 ends 1, T7 ends 1
+ 1 $5DDF music speeds [1] | T4 loop 4097+4096, T5 loop 4113+4096, T6 loop 256+256, T7 loop 256+256
+ 2 $5EE7 music speeds [0] | T4 loop 3601+3600, T5 loop 3610+3600, T6 loop 3744+3600, T7 loop 3744+3600
+ 3 $60B9 music speeds [0] | T4 loop 4033+4032, T5 loop 4051+4032, T6 loop 144+144, T7 loop 288+288
+ 4 $61C2 music speeds [2] | T4 loop 2689+2688, T5 loop 2710+2688, T6 loop 2688+2688, T7 loop 336+336
+ 5 $62D5 music speeds [3] | T4 loop 3073+3072, T5 loop 3085+3072, T6 loop 3072+3072, T7 loop 3072+3072
+ 6 $64F5 music speeds [3] | T4 loop 3073+3072, T5 loop 3085+3072, T6 loop 3072+3072, T7 loop 3072+3072
+ 7 $667A music speeds [2] | T4 loop 2689+2688, T5 loop 2703+2688, T6 loop 2688+2688, T7 loop 2688+2688
+ 8 $6A63 music speeds [3] | T4 loop 3073+3072, T5 loop 3085+3072, T6 loop 3072+3072, T7 loop 3072+3072
+ 9 $6F6E sfx   speeds [3] | T0 ends 190, T1 ends 202, T2 ends 190, T3 ends 192
+10 $6FDD music speeds [1] | T4 loop 2305+2304, T5 loop 2321+2304, T6 loop 2304+2304, T7 loop 192+192
+11 $71D9 music speeds [3] | T4 loop 3097+3072, T5 loop 3109+3072, T6 loop 3096+3072, T7 loop 3096+3072
+12 $755B music speeds [0, 3] | T4 loop 2065+1536, T5 loop 2077+1536, T6 loop 2064+1536, T7 loop 2832+1536
+13 $77C7 music speeds [2] | T4 loop 1793+1792, T5 loop 1807+1792, T6 loop 1792+1792, T7 loop 112+112
+14 $78E4 sfx   speeds [2, 3] | T0 ends 196, T1 ends 194, T2 ends 192, T3 ends 194
+15 $7952 music speeds [0, 1, 2] | T4 ends 192, T5 ends 188, T6 ends 184, T7 ends 1, T3 ends 1
+16 $79A2 music speeds [0, 2, 3] | T4 ends 466, T5 ends 480, T6 ends 466, T7 ends 479
+17 $7A83 sfx   speeds [2] | T3 ends 35
+18 $7A96 music speeds [2] | T7 loop 4+4
+19 $7A96 music speeds [2] | T7 loop 4+4
+20 $7AA9 sfx   speeds [2] | T1 ends 16
+21 $7ABF sfx   speeds [2] | T1 ends 18
+22 $7AD5 music speeds [2] | T4 loop 1344+1344, T5 loop 1358+1344, T6 loop 112+112, T7 loop 1344+1344
+23 $7B6B sfx   speeds [2] | T1 ends 45
+24 $7B80 sfx   speeds [2, 3] | T1 ends 16
+25 $7B98 sfx   speeds [2] | T1 ends 24
+26 $7BAB sfx   speeds [2] | T3 ends 42
+27 $7BC7 sfx   speeds [2] | T1 ends 48
+28 $7BEF sfx   speeds [2] | T1 ends 10
+29 $7BFE sfx   speeds [2] | T1 ends 6
+30 $7C0D sfx   speeds [2] | T1 ends 14
+31 $7C23 sfx   speeds [2] | T3 ends 10
+32 $7C36 sfx   speeds [2] | T1 ends 18
+33 $7C5B sfx   speeds [2] | T1 ends 30, T3 ends 10
+34 $7C7B sfx   speeds [2] | T1 ends 5
+35 $7C8B sfx   speeds [2] | T3 ends 28
+36 $7C9B sfx   speeds [2] | T3 ends 168
+37 $7CB9 sfx   speeds [2] | T1 ends 22
+38 $7CD6 sfx   speeds [2] | T3 ends 8
+39 $7CE6 sfx   speeds [2] | T3 ends 70
+40 $7D00 sfx   speeds [2] | T3 ends 17
+41 $7D0F sfx   speeds [2] | T3 ends 7
+42 $7D1E sfx   speeds [2] | T3 ends 14
+43 $7D2E sfx   speeds [2] | T3 ends 203
+44 $7D5B sfx   speeds [2, 3] | T0 ends 84, T1 ends 72
+45 $7D82 sfx   speeds [2, 3] | T0 ends 84, T1 ends 72
+46 $7D92 sfx   speeds [2, 3] | T0 ends 84, T1 ends 72
+47 $7DA6 sfx   speeds [0, 2] | T0 ends 126, T1 ends 112, T2 ends 1, T3 ends 1
+48 $7DD9 sfx   speeds [2] | T1 ends 2

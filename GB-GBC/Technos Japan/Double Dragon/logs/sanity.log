@@ -1,0 +1,6 @@
+WriteReg does not mute music under sound effects   DD1 260  DIG 176  DD2 451  UB 74
+gate length without the minimum of 1               DD1 11  DIG 0  DD2 0  UB 0
+exact period difference for fine pitch             DD1 0  DIG 0  DD2 0  UB 0
+DD2 tracks 0 and 2 start with timer 1              DD2 16853
+UB without the music pan writes                    UB 1908
+Dig Dug ticks all 4 music tracks while $C1F4 = 0   DIG 11501

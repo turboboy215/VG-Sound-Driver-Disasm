@@ -1,0 +1,4 @@
+DD1: $4000-$640B (9228 bytes): byte-identical
+DIG: $4000-$5B08 (6921 bytes): byte-identical
+DD2: $4000-$7117 (12568 bytes): byte-identical
+UB: $4000-$6681 (9858 bytes): byte-identical

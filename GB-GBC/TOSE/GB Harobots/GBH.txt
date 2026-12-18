@@ -1,0 +1,304 @@
+# GB Harobots (version 5): new driver design (8 slots, events read by address, shadow registers)
+2D51 SoundReset: ; (bc = 0, not used)
+2D54 SoundInit: ; sound off, all slots stopped, RAM cleared; then sound on
+2D55 ; NR52 = 0 (APU off: clears the registers)
+2D5B |wSlots
+2D5E ; 8 slots
+2D60 ; first two bytes = $FF
+2D62 .stopSlots
+2D64 |SLOT_SIZE ; (hl is back at byte 0)
+2D6C |wActive ; clear wActive .. wTempo
+2D9A ; music volume factor = 15 (full)
+2D9F ; clear the 8 slots (240 bytes)
+2DA2 |wSlots
+2DA5 .clearSlots
+2DA9 ; clear the loop counters: every third byte from wLoops, 120 times (runs on past the 32 records, harmless)
+2DAC |wLoops
+2DAF .clearLoops
+2DBC ; NR52 = $80: sound on
+2DC0 ; NR51 = $FF
+2DC7 ; NR50 = $77
+2DCC SoundResume: ; music slots saved by SoundPause run again
+2DD8 SoundPause: ; music slots stop (saved in wSavedMusic); their channels are silenced now
+2DEF ; write the silence now
+2DF3 SoundStopEffects: ; a = channels: stop their sound effect slots; then silence every channel without a sound effect (music too, until its next note)
+2E0C GameChannel1Off: ; wGameCh1 = 0: the driver takes channel 1 back; music slot 1 gets its settings again (silent until its next note)
+2E10 ; (a = $20, overwritten)
+2E12 ; music slot 1 running?
+2E18 ; wCurBit = slot 5: RefreshMusic refreshes slot 1
+2E20 ; slot 1: silence request
+2E28 GameChannel1On: ; wGameCh1 = 1: the game plays its own tone on channel 1 (see GameChannel1)
+2E2E SoundFadeSlots: ; a = frames per step: start the $AD fade on every slot (info bit 3 clear: all of them)
+2E31 .loop
+2E41 .next
+2E49 SetTempo: ; a = tempo; only for music slots ($AF and the stream header)
+2E55 SelectBank: ; writes a to $2E55, an MBC bank register address (not used by the driver)
+2E59 SetMasterVolume: ; NR50 = a (low nibble) on both sides
+2E64 SoundFadeOut: ; a = frames per step: lower NR50 from 7 to 0, then SoundInit (0 = nothing)
+2E74 SoundPlay4: ; start sounds [wSoundReq] ... +3
+2E77 SoundPlay3: ; start sounds [wSoundReq] ... +2
+2E7A SoundPlay2: ; start sounds [wSoundReq], +1
+2E7D SoundPlay: ; start sound [wSoundReq] (16 bits); wSoundReq + 1
+2E80 ; SoundUpdate must not run meanwhile
+2E85 ; NR50 = $77 (also ends a master fade's level)
+2E89 |BankTable ; find the first entry whose first id is above the id, take the one before it
+2E8C .find
+2E9D .found ; save the mapped bank
+2EA1 ; map the bank of the previous entry
+2EA7 ; de = its sound table
+2EAC ; bc = first id
+2EB0 ; hl = id - first id
+2EBA ; * 4
+2EBF ; info = header byte 0 | (byte 1 & 3): bits 0-2 slot, bits 4-6 priority
+2ECC ; the slot runs a sound of higher priority: do not start
+2ED3 ; mark the slot as running
+2ED6 ; hl = the slot
+2EDF .mul
+2EE4 .slotAddr
+2EE7 |wSlots
+2EEB ; byte 0 = info
+2EF1 ; stream pointer = address after the 4-byte stream header
+2EFF ; header byte 0: tempo (music only)
+2F04 ; header byte 1: duty (wave: wave number)
+2F07 ; not on the noise slots: duty update
+2F16 .noNoise ; header byte 2: volume
+2F1B ; volume update
+2F26 ; header byte 3: as $A1 (NR10 / wave length)
+2F2D ; alternate table off, detune off, random pitch off
+2F42 ; fill the rest of the slot
+2F64 ; hBank
+2F68 ; hSweep (as set by $A1)
+2F73 ; clear the slot's loop records
+2F7A |wLoops
+2F8B ; a sound start ends a master fade
+2F8E .done ; map the previous bank again
+2F92 ; wSoundReq + 1
+2F9C .noCarry
+2FA4 SlotBusy: ; c = slot: wCurBit = its bit; a = 1 if it runs a sound of higher priority
+2FAA |wSlots
+2FB5 .mul
+2FBB .addr
+2FD1 .free
+2FD6 .busy
+2FDC SlotStart: ; wActive |= wCurBit
+2FEA SoundUpdate: ; one frame: output last frame's registers, then run and mix the slots
+2FF9 ; save the mapped bank
+2FFD ; frame counter + 1
+3001 ; write the registers computed in the last frame
+3004 ; clear the requests
+3007 ; slots 7 .. 0
+3009 ;
+300E ; the game uses channel 1 and sound effect slot 5 runs: skip slot 7 (bug? only the first slot)
+301D .slotLoop
+3027 ; copy the slot to the work area
+302B ; map the stream's bank
+3030 ; read events
+3033 ; effects
+3037 ; copy back
+303A .nextSlot
+3045 ; choose a slot per channel and compute the register values
+3048 ; master fade running?
+3052 .done ; map the previous bank again
+305B CopyOut: ; slot b <- work area
+3060 CopyIn: ; work area <- slot b
+3063 .copy
+306D .mul
+3072 .addr
+3074 |hInfo
+307F .bytes
+3081 .loop
+3089 SlotStep: ; read events when the duration has run out
+308E ; tempo 0 counts as 1
+3092 .tempo ; sound effect slots (4-7): duration in frames
+3099 .effectLoop
+30A3 .readEffect ; read an event
+30A7 ; until the slot has ended
+30B2 .music ; music slots: 16-bit duration minus the tempo
+30C0 .count
+30CA .readMusic ; less than the tempo left: keep the rest in hDurRem, read an event
+30D2 ; until the slot has ended
+30DD ReadEvent: ; h = byte 0, l = byte 1; pointer + 2
+30F3 SlotEffects: ; every frame
+30FD MasterVolume: ; hVolume = volume * wMasterVol / 16 (music slots)
+3110 .vol
+311F ; (wCurBit is 0 here: the wave branch is never taken)
+3134 .set
+313D Mix: ; per channel: the sound effect slot if it runs, else the music slot
+3141 .chanLoop
+3153 .music
+315E .slot
+3164 ; rest: silence the channel
+3174 .vol ; new volume: (music) scaled by wMasterVol
+3185 .volSet
+3197 .note ; new note
+31B3 .alt ; alternate table
+31C8 .pan ; pan: NR51 bits of the channel
+31D9 .rot
+31E2 .panSet
+31F9 .duty ; duty (wave: wave number)
+3215 .sweep ; channel 0: NR10
+322F .waveLen ; channel 2: NR31 = cpl hSweep (0: no length)
+3242 ;
+3248 .noLen
+324C .vib ; (wCurBit is 0 here: never skipped) vibrato offset
+3276 .detune ; detune: vibrato offset + cpl hDetune
+32A5 .nextChan
+32AE ; clear the requests of the slots
+32BB .none ; no slot: silence the channel if a slot ended this frame
+32C9 Output: ; write the registers of the 4 channels from the shadow values
+32CB ; channel 0: hl = period (if requested)
+32D9 ; silence: NR12 = $08, trigger
+32E3 .ch0
+32E8 ; NR10
+32ED .ch0duty
+32F2 ; NR11 = duty << 6
+32FF .ch0vol
+3304 ; volume: d = NR12 value, trigger
+330E .ch0write
+3313 ; duty not written: NR11 = NR11 & $C0 (length bits 0)
+331A .ch0len
+3320 .ch0per
+3328 ; NR12 only with the trigger
+332B .ch0hi
+332E .ch1 ; the game uses channel 1: its own tone
+3340 .ch1driver
+335A .ch1duty
+336C .ch1vol
+337B .ch1write
+3387 .ch1len
+338D .ch1per
+3398 .ch1hi
+339B .ch2 ; channel 2 (wave)
+33B4 ; (silence: no period, volume 0)
+33B8 .ch2wave ; load the wave
+33C4 .ch2per
+33C9 ; NR31, NR33
+33D3 .ch2ofs
+33DB .ch2vol ; NR32
+33E9 .ch2trig
+33F8 .ch2noLen ; trigger if the DAC was off; NR30 = $80
+3406 .ch3 ; channel 3 (noise)
+3411 ; silence: NR42 = $08, trigger
+341B .ch3note ; NR43 = note byte
+3425 .ch3vol
+3435 .pan ; NR51
+3443 .done
+3444 ChanPeriod: ; b = channel: hl = period from wChanNote (+ alternate table, + 8 * offset); d = note byte
+3455 ; alternate table: entries 12-23
+3457 .table
+3465 |PeriodTable
+3479 ; negative offset
+3489 .plus
+3490 .octave
+3498 .shift
+349F .noShift ; period = $800 - value
+34A8 ClearRequests:
+34BA LoadWave: ; wave wChanDuty+2 to wave RAM (NR30 = 0)
+34BD |WaveTable
+34CE |_AUD3WAVERAM
+34D3 .copy
+34DC Command: ; h = event byte 0, l = byte 1
+34E4 .A0
+34E9 ; $A0 x: volume (applied at the next note)
+34F1 .A1
+34F6 ; $A1 x: channel 0: NR10 value
+350B .A1wave ; wave channel: NR31 = cpl x
+3515 .A2
+351A ; $A2 x: duty (wave: wave number); not on the noise channel
+352D .A3
+3532 ; $A3 x: detune x (0 = off)
+3543 .A3off
+354F .A4
+3554 ; $A4 x: random note offset on / off
+3561 .A4off
+356B .A5
+3570 ; $A5 x: pan
+357F .A7
+3584 ; $A7 x: wait (duration as for a note, no new note)
+358E .A8
+3593 ; $A8 n + address: play the part at the address n times (0: nothing, the address is read as an event)
+3596 ;
+3598 .callSub ; read the address; return address after it
+35AF .A9
+35B4 ; $A9: end of the part: again, or back after the $A8
+35C5 .return
+35CE .AB
+35D3 ; $AB x (wave channel): wave RAM bytes 7-9 = x
+35EC .AD
+35F1 ; $AD n: fade out the slot, a step every n frames
+35FA .AE
+35FF ; $AE x: alternate period table on / off
+360F .AEoff
+3618 .AF
+361D ; $AF x: tempo
+3622 .B0
+3629 ; $Bn m: loop to mark m; n = 0: always
+363C .counting
+3640 .load
+3643 .setCount
+3645 .dec
+364F .C0
+3654 ; $C0 n: attack length
+365A .C1
+365F ; $C1 n: decay length
+3665 .D0
+366A ; $D0 n: vibrato delay
+3670 .D1
+3675 ; $D1 n: vibrato depth
+3679 .D2
+367E ; $D2 n: vibrato rate
+3684 .E0 ; $Ex: nothing
+368C .FD
+3691 ; $FD m: mark m = the address of the next event
+36A2 SlotEnd: ; $FF: the slot ends; its channel is silenced now
+36A6 ;
+36C5 .silence
+36C9 ; write the silence now
+36D9 ; a sound effect ended: refresh the music slot of the channel
+36DD Note: ; $00-$9F: note h, length l
+36E5 ; music: length in tempo units (75 * l + rest)
+36E8 .setDur
+36F8 ; random pitch: note + RandomTable[frame]
+370F .noRandom
+3713 ; semitone 14, 15: rest (silence)
+3724 .notRest ; new note, new volume; restart attack, decay, vibrato
+3741 ; wave channel: NR31 update
+374C LoopRecord: ; l = mark: de = slot * 12 + (l & 15) * 3
+3751 .bit
+3769 Length: ; l = length: hl = 75 * l + hDurRem
+377C .mul
+3787 RefreshMusic: ; the music slot of the channel: new volume, duty, pan, NR10/NR31
+37A6 Envelope: ; attack, then decay ($C0, $C1)
+37C3 .attackCount
+37CB .dec
+37CD .noAttack ; attack over: volume without envelope
+37FA .decay
+383B .decayCount
+3840 EnvLevel: ; c = l / volume + 1 (at most 7): the envelope pace
+384A .div
+384E .done
+3855 Vibrato: ; triangle: offset +1 / -1 every hVibRate frames up to +-depth
+3863 .delayOver
+386D .step
+3881 ; going up
+388A .top
+3891 .down ; going down
+389E .bottom
+38A5 FadeSlot: ; $AD: lower the volume one step every hFadeRate frames; after 16 steps the slot ends
+38B4 .count
+38CE .next
+38D3 FadeVolume: ; volume = base - step (wave: Table3972 levels)
+38F4 .tone
+3900 .set
+390C MasterFade: ; SoundFadeOut: NR50 one level lower every n frames; at 0: SoundInit
+3929 GameChannel1: ; channel 1 plays the game's tone: NR23 = wGameCh1Freq, NR21 = $80, NR22 = $80, NR24
+393B .write
+393E .same
+39E2 SoundRequest: ; a = index into SoundList: start its sounds (1-4)
+39E5 ;
+39ED ; wSoundReq = first id
+39F5 ; number of sounds
+3A06 ; (other counts: nothing)
+3C25 SoundList: ; first id (16 bits), number of sounds, 0
+311B .mul
+359E .readAddr

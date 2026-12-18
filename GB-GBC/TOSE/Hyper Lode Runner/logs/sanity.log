@@ -1,0 +1,7 @@
+SANITY YC: YC with the CS4 claim check on every NRx2 write (VolSlide, $A0): 12 of 12 scenarios differ
+SANITY KBB: KBB $A0 writes the new volume (instead of $08): 12 of 12 scenarios differ
+SANITY KBB: KBB with the version 2 speed counter: 12 of 12 scenarios differ
+SANITY KBB: KBB: NR32 read back without the unused bits: 12 of 12 scenarios differ
+SANITY CS4: CS4 SoundInit with a ret (no sounds $FF, 0, 1, 2): 12 of 12 scenarios differ
+SANITY HLR: HLR SoundPlay removes the old channel from NR51 (as version 2): 11 of 12 scenarios differ
+SANITY YC: period low byte not clamped to 2..253 (vibrato base): 0 of 12 scenarios differ

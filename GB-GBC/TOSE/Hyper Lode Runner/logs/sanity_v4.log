@@ -1,0 +1,6 @@
+SANITY LRK: LRK: the wave reload at a note keeps the period (no hl clobber): 10 of 12 scenarios differ
+SANITY BRM: BRM: wave reload at a note keeps the period: 5 of 12 scenarios differ
+SANITY BRM: BRM: SoundPlay takes the old channel from the channel byte (not the step high byte): 12 of 12 scenarios differ
+SANITY STK: STK: reload flag tests the channel bits only (not the whole hChan): 0 of 12 scenarios differ
+SANITY STK: STK: speed accumulator starts at the speed (as BRM): 12 of 12 scenarios differ
+SANITY BRM: BRM: wave command writes NR30 = 0 before the claim check (as STK): 6 of 12 scenarios differ

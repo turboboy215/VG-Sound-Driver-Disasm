@@ -1,0 +1,8 @@
+SANITY HKB: HKB without ClearLength (NRx1 not rewritten after a trigger): 12 of 12 scenarios differ
+SANITY HKB: HKB: unused channels stay in NR51: 8 of 12 scenarios differ
+SANITY LK2: LK2: SyncApply writes byte 5 (the Bakuchou bug): 5 of 12 scenarios differ
+SANITY DWM: DWM: SyncApply writes hSpeed (byte 5) instead of hBank: 3 of 12 scenarios differ
+SANITY MGS: MGS: the echo does not shorten the note: 2 of 12 scenarios differ
+SANITY GBH: GBH: the tempo is read once per frame (not again after each event): 11 of 12 scenarios differ
+SANITY GBH: GBH: NR52 = 0 does not clear the registers (NR21 read back keeps its duty): 7 of 12 scenarios differ
+SANITY GBH: GBH: SoundPlay does not cancel SoundFadeOut: 11 of 12 scenarios differ

@@ -1,0 +1,4 @@
+HLR: synthetic, 4 scenarios x 4000 steps, 134904 writes, 0 differ
+YC: synthetic, 4 scenarios x 4000 steps, 76066 writes, 0 differ
+CS4: synthetic, 4 scenarios x 4000 steps, 66744 writes, 0 differ
+KBB: synthetic, 4 scenarios x 4000 steps, 87955 writes, 0 differ

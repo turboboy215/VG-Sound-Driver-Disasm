@@ -1,0 +1,55 @@
+# Metal Gear Solid (version 4m): what differs from Legend of the River King 2
+1D28 .shift
+1D2E .done
+1D4D .slot
+1D59 .next
+1D6B .clear
+1D79 SoundPlay: ; start sound [wSoundReq] (16 bits, written by the game); the bank and table come from BankTable; wSoundReq + 1
+1D7C ; wSoundId = wSoundReq
+1D88 |BankTable ; find the first entry whose first id is above the id (16-bit compare), take the one before it
+1D8B .find ; hl = id - first id
+1D9C ; negative: found
+1DA1 ; next entry (5 bytes)
+1DA7 .found ; hl = that entry + 1
+1DAD ; back to the bank byte of the previous entry: map it
+1DB3 ; de = its sound table
+1DB7 ; bc = -first id
+1DBF ; hl = id - first id
+1DC8 ; * 4
+1DF1 .chanBits
+1E10 ; hEnvTable = 0, echo off (hEchoCnt, hEcho, hEchoVol = 0)
+1E26 ; wSoundReq + 1 (next id for SoundPlay4/3/2)
+1EBD .noDelay ; duration running: count it down
+1EC2 ; duration 0 (echo part): echo off -> read events
+1ECE ; echo part over: restore the volume saved in hEchoVol
+1EDA .noteEnd ; the note ends: mark the slot for SetSync
+1EE6 .echoStart ; first tick of the echo part: volume * (factor + 1) / 16, written with a retrigger
+1EEE ; scale the volume
+1EF1 ; NRx2 = new volume, NRx4 = hFreqHi (also when the channel is claimed)
+1EF8 .count ; duration - 1
+1EFD ; reached 0: with echo, wait (the echo part follows), else read events
+2047 ; game variable wSoundEnded = 0
+2058 .down
+21D0 .setVar ; $A9 x < $80: hBranch = x
+21D9 .setGame ; $A9 $80 + x: wBranch = x
+21E1 .inc ; $A9 $F0: hBranch + 1
+21E9 .dec ; $A9 $F1: hBranch - 1
+21F1 .gameInc ; $A9 $F2: wBranch + 1
+21FB .gameDec ; $A9 $F3: wBranch - 1
+2205 .AA ; $AA $nf: echo n ticks at level factor f; n = 0: off
+220F ; hEchoCnt = n, hEcho = $F0 | n
+2217 ; hEchoVol low nibble = f
+2225 .echoOff
+2282 NoteOn: ; $00-$9F: note, arg = length in ticks (with echo: length - n, the echo part follows)
+2289 ; echo: hEchoCnt = n, duration = length - n
+2298 .plain ; duration = length
+229B .chanType ; noise channel?
+23A5 .down
+274E .copy
+276F EchoVolume: ; hEchoVol high nibble = volume; volume = round down(volume * (factor + 1) / 16) (at least 1)
+2782 .mul
+27A2 .scaled ; (16 becomes $01 after the swap: bug)
+27BA SetMasterVolume: ; NR50 = a (low nibble) on both sides (not called by the driver)
+1EC8 - ; echo counter - 1
+1EDD .readEvents ; vibrato delay restarts
+1DA9 - ; save the mapped bank

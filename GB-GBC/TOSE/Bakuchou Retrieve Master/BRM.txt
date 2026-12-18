@@ -1,0 +1,278 @@
+# Bakuchou Retrieve Master (version 4) driver annotations
+3560 SoundNop: ; (unused entry)
+3561 SoundReset: ; SetSync(0, 0), then SoundInit
+3564 ;
+3567 SoundInit: ; sound on, all slots stopped
+3569 ; NR52 = $80
+356C ; NR51 = 0
+356E ; shadow NR51 = 0
+3573 ; NR50 = $77
+3578 ; 6 slots
+357A ; step = $FFFF: stopped
+357C .loop
+357E |SLOT_SIZE
+3585 ; clear the loop records (6 slots x 4 marks x 3 bytes)
+358B .clear
+3590 ; not paused
+3593 ; no wave reload pending
+3597 SoundResume: ; all 6 slots run again
+359B ; NR51 shadow = wSavedNR51 (nothing ever writes it)
+35A2 SoundPause: ; only 2 slots run (see SoundUpdate); NR51 shadow = 0
+35AC SetSync: ; b = slots (bit per slot), c = speed: change their speed once all of them end a note together
+35B9 SyncMark: ; wSyncDone |= 1 << wSlotIdx (the slot reads events this update)
+35CF SyncApply: ; when every slot of wSyncMask has marked: set their speed, clear the mask
+35D9 |wSlots + (hBank - hStepLo) ; (bug: offset 5 is hBank in this layout, not hSpeed)
+35F2 |SLOT_SIZE
+3608 SoundPlay4: ; start sounds a, a+1, a+2, a+3
+360B SoundPlay3: ; start sounds a, a+1, a+2
+360E SoundPlay2: ; start sounds a, a+1
+3611 SoundPlay: ; start sound a; the bank and table come from BankTable; returns a+1
+3614 ; wSoundId = a
+3617 |BankTable ; find the last entry whose first id is <= a
+3623 .found ; save the mapped bank
+3627 ; map the entry's bank
+362C ; de = its sound table
+3630 ; a - first id
+3637 ; * 4
+363C ; slot offset
+3645 ; step low = $FF: slot stopped
+364A ; running: take its "channel" from byte 1, which is the step high byte (bug), out of NR51
+3667 .stopped ; step = 0: start at the next update
+366A ; channel byte
+366D ; stream pointer
+3673 ; hBank = the bank number stored at $4000 of the mapped bank
+367C ; hSweep = $FF: the wave channel takes the wave from the header
+3681 |hEnvTable - hUnused11 ; hEnvTable = 0
+3689 ; map the previous bank again
+368D ; return a + 1
+3695 SoundUpdate: ; one frame: run the slots in priority order
+3699 ; slot index starts at wFirstSlot (4 = paused: only slots 0 and 1 run, as slots 4 and 5)
+36A0 ; no channel claimed yet
+36A3 ; frame counter + 1 (vibrato phase)
+36AA .slotLoop ; step = $FFFF: stopped, skipped
+36B4 |LOW(hStepLo) ; copy the slot into the HRAM work area
+36B6 |SLOT_SIZE
+36B8 .copyIn
+36BE ; map the stream's bank
+36C3 ; channel 0-3
+36CB ; register offset = channel * 5
+36D1 ; NR51 bits: $11 << channel
+36D4 .bit
+36DE ; step = 0: header not read yet
+36E8 ; vibrato (every frame)
+36EB ; soft envelope (every frame)
+36EE ; envelope position + 1, at most the envelope length
+36F8 .envPos
+36FA ; speed accumulator += speed
+3704 ; carry out of 16: no tick in this frame
+370B .tick
+370C ; volume slide (every tick)
+370F ; vibrato delay - 1
+3717 .noDelay ; duration - 1
+371D ; the note ends: mark the slot for SetSync
+3720 .readEvents ; vibrato delay restarts
+3724 ; read events
+3727 .waveReload ; reload pending (a sound effect on the wave channel ended)?
+372D ; on the wave channel
+3734 ; music slot (index >= 2)
+373B ; channel not claimed
+3745 ; wave of this slot already loaded?
+374E ; no: load it with NR30 = 0, then NR30 = $80
+3762 .claim ; mark the channel as claimed
+376F |LOW(hStepLo) ; copy the work area back to the slot
+3771 |SLOT_SIZE
+3773 .copyOut
+377A .nextSlot |SLOT_SIZE
+378A ; NR51 = shadow
+378F ; map the previous bank again
+3793 ; speed change of SetSync
+3797 SlotStart: ; step 0: read the 4-byte stream header
+379D ; byte 0: speed (low nibble)
+37A1 ; speed accumulator = speed
+37A8 ; wave channel?
+37AA ; byte 1: duty (bits 0-1) -> bits 6-7
+37B0 .setSpeed
+37B2 ; byte 2: volume, swapped = NRx2
+37BC ; wave channel: wave from the header
+37BE ; byte 3: NR10 value
+37C1 .clear ; clear branch variable, envelope, slide
+37CC ;
+37CD ; pan = $FF
+37CF ; step = 2
+37D3 ; read the first events now
+37D6 .wave ; wave: byte 1 = decay length
+37DC .loadWave ; NR30 = 0 while wave RAM is written
+37E0 ; wave number in hSweep, $FF after SoundPlay
+37E7 ; $FF: byte 3 = wave number
+37EB .getWave ; wWaveLoaded = wave
+37EE ; wave * 16
+37F0 |WaveTable
+37F4 |LOW(_AUD3WAVERAM)
+37F8 .copyWave
+3800 SlotStep: ; read events until a note, a wait or the end
+3806 ; step * 2 + stream pointer
+380E .next ; step + 1 (16 bits)
+381A ; event byte 0
+381B ; $D0-$FF
+381F ; $B0-$CF
+3823 ; $A0-$AF
+3828 ; $00-$9F: note or rest
+382B .cmdF0
+3835 .mark ; $FD m: loop record m = counter 0, the next step
+3843 .skipArg
+3846 .end ; $FF: end, step = $FFFF
+384A ; a sound effect (slot 0 or 1) on the wave channel ends:
+3858 ; reload the music's wave later
+385D .off ; channel off in NR51
+3861 .cmdD0 ; $D0-$EF: volume slide
+3871 .rate
+3881 .slideDone
+3884 .cmdC0 ; $Cn: soft envelope shape n, length = arg frames (if the NRx2 envelope bits are 0)
+389C .envDone
+38A0 .cmdB0 ; $B0-$BF
+38A4 ; n = 0: $B0
+38A9 ; $Bn m: loop to mark m
+38AC ; record of mark m
+38AF ; counter + 1
+38B1 ; reached n + 1: loop done, go on
+38B5 ; else jump to the mark
+38BB .loopDone
+38BF .goto ; $B0 $Fm: jump to mark m; $B0 with another argument: nothing
+38C8 ; record of mark m
+38CD ; its step
+38D8 .ignore
+38DC CmdA0: ; $A0-$AF commands
+38E0 ; $A0 x: volume = swapped x
+38E5 ; not written if the channel is claimed
+38F0 ; a = 0 here (the claim test): NRx2 = $08, not the volume (bug)
+38F6 .A1
+38FA ; $A1 x: NR10 value; wave channel: load wave x now
+3907 .A1wave ; hSweep = wave number
+390B ; (nothing if the channel is claimed)
+3918 .load ; NR30 = 0
+391E ; wWaveLoaded = wave
+3923 |WaveTable
+3927 |LOW(_AUD3WAVERAM)
+392B .copyWave
+3935 .A2
+3940 ; $A2 x: duty = x & 3
+3950 .A2wave ; wave channel: decay length
+3956 .A3
+3958 ; (compared twice)
+395C ; $A3 $FE: vibrato off
+3961 ; delay = (x & 15) * 2 ticks
+3969 ; shape + 1 in the high nibble of hChan (x = $Fn gives 0: off)
+3974 .setChan
+3979 .vibOff
+397F .A5
+3983 ; $A5 x: pan; 1 swaps the nibbles
+398C .setPan
+3991 .A6
+3995 ; $A6 x: NR50 = x
+399B .A7
+399F ; $A7 x: wait x ticks (no new note)
+39A2 ; only the NR51 bits are written
+39A5 .A8
+39A9 ; $A8 x: soft envelope table x
+39AF .A9
+39B3 ; $A9 x: branch commands
+39C4 ; $A9 $FF: index = hBranch
+39C8 .game ; $A9 $FE: index = wBranch (set by the game)
+39CB .table ; step = table word [index] after the command
+39DC .setBranch ; $A9 x: hBranch = x
+39E1 .inc ; $A9 $F0: hBranch + 1
+39E9 .dec ; $A9 $F1: hBranch - 1
+39F1 .AE
+39F5 ; $AE x: bit 4 = alternate period table
+3A03 .AF
+3A07 ; $AF x: speed = x & 15, also the accumulator
+3A17 .other ; $A4, $AA-$AD: skip the argument
+3A2B NoteRest: ; rest: hFreqLo = 0, hFreqHi = $80 mark the rest
+3A39 ; NRx2 = $08 (silent)
+3A3D .wave ; wave: NR30 = 0
+3A44 NoteOn: ; $00-$9F: note, arg = length in ticks
+3A48 ; noise channel?
+3A50 ; $1F: rest
+3A54 ; $00-$0F: NR43 from NoiseTable
+3A58 |NoiseTable
+3A66 .noiseRaw ; $10-$9E: NR43 = event byte
+3A6B .tone
+3A6E ; $xC-$xF: rest
+3A72 ; semitone * 2
+3A74 ; alternate table?
+3A7E .table
+3A80 |PeriodTable
+3A87 ; high nibble = octave
+3A8F .octave ; value >> octave
+3A96 .period ; period = $800 - value
+3A9E .write ; envelope position = 0
+3AA1 ; skip all output if the channel is claimed
+3AAB ; wave: load the slot's wave if another is loaded (hl, the period, is lost: bug)
+3AAE ; NR30 = $80
+3AB2 .vol ; volume (NRx2)
+3ABB ; channel 0: NR10 = sweep byte
+3ABD |LOW(rNR10)
+3AC2 ; NRx3 = period low
+3AC3 |LOW(rNR13)
+3AC8 ; keep it in 2..253 for the vibrato
+3AD5 .lo
+3AD7 .clamp
+3AE4 ; channels 0, 1: NRx1 = duty | 63
+3AEA |LOW(rNR11)
+3AEF .high ; NRx4 = period high + trigger
+3AF4 .setHigh
+3AF6 |LOW(rNR14)
+3AFB SetPan: ; shadow NR51: channel bits from hPan
+3B0E .wave ; wave: NR31 = 0
+3B11 ; channel 3 still on: no trigger
+3B1C VolSlide: ; volume slide, every tick
+3B5B Vibrato: ; every frame
+3B5E ; not on the noise channel
+3B64 ; delay running
+3B68 ; vibrato shape + 1 (0 = off)
+3B70 ; + frame counter & 15
+3B79 |VibTable
+3B7D ; base period low + offset -> NRx3 (no trigger)
+3B80 |LOW(rNR13)
+3B84 WriteVolume: ; NRx2 at key-on
+3B8B ; soft envelope?
+3B90 .plain
+3B92 WriteNRx2: ; NRx2 = a (envelope bits 0 -> |8: DAC on) if it differs, then NRx4 = hFreqHi
+3B9B .cmp
+3B9E |LOW(rNR12)
+3BA6 ; NRx4 = hFreqHi (retrigger)
+3BA8 |LOW(rNR14)
+3BAA WriteReg: ; [$FF00 + register offset + c] = a
+3BB3 .wave ; NR32 = hVolume
+3BB5 |LOW(rNR12)
+3BB9 WaveDecay: ; wave channel: level from the envelope position
+3BCA SoftEnvelope: ; every frame
+3BCD ; rest (hFreqLo = 0, hFreqHi = $80): keep NRx2 at $08
+3BD9 .run
+3BE4 .env ; length 0: off
+3BE8 ; e = 16 * position / length (0..15)
+3BEF .div
+3BF4 .bit
+3C01 ; shape | fraction
+3C08 ; table pointer EnvTables[hEnvTable]
+3C0A |EnvTables
+3C1A ; - 16 (shape 1 is first)
+3C23 ; e = level | volume
+3C2E ; bit 2: no hardware pace
+3C33 ; pace from the length high nibble, scaled by the volume
+3C4B .pace
+3C50 .noPace
+3C52 .halve ; bit 1: half the pace (always, see the doc)
+3C5B .dir ; + direction bit (bit 3)
+3C60 ; bit 0: write now
+3C64 |VolTable
+3C6D .dirOnly |LOW(rNR12) ; write only if the direction changed
+3C7D |VolTable
+3C86 Silence: ; NRx2 = $08
+3C8E ChannelOff: ; remove the channel from the shadow NR51
+3C9E CheckClaimed: ; return to the caller's caller if a higher slot holds the channel
+3CA7 ; drop the return address
+3EC9 WaveReload: ; if wWaveLoaded differs from hSweep: NR30 = 0, copy the wave (uses hl)
+3EDA WaveCopy: ; copy wave e/16 to wave RAM
+3EDB |WaveTable
+3EEB LoopRecord: ; hl = wLoops + slot * 12 + (b & 15) * 3

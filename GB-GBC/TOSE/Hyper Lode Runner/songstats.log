@@ -1,0 +1,499 @@
+HLR bank 01 id   0     single slots [1] channels [1]: ends after 4 updates
+HLR bank 01 id   1     single slots [1] channels [1]: ends after 3 updates
+HLR bank 01 id   2     single slots [4] channels [0]: ends after 9 updates
+HLR bank 01 id   3     single slots [4] channels [0]: ends after 25 updates
+HLR bank 01 id   4     single slots [0] channels [0]: ends after 17 updates
+HLR bank 01 id   5     single slots [4] channels [0]: ends after 5 updates
+HLR bank 01 id   6-7   group slots [0, 1] channels [0, 1]: ends after 61 updates
+HLR bank 01 id   8     single slots [0] channels [0]: ends after 241 updates
+HLR bank 01 id   9     single slots [0] channels [0]: ends after 17 updates
+HLR bank 01 id  10     single slots [0] channels [0]: ends after 65 updates
+HLR bank 01 id  11     single slots [4] channels [0]: ends after 2 updates
+HLR bank 01 id  12-13  group slots [0, 1] channels [0, 1]: ends after 33 updates
+HLR bank 01 id  14     single slots [0] channels [0]: ends after 9 updates
+HLR bank 01 id  15     single slots [0] channels [0]: ends after 23 updates
+HLR bank 01 id  16     single slots [4] channels [0]: ends after 25 updates
+HLR bank 01 id  17     single slots [5] channels [2]: loops: from update 144, every 1008 updates
+HLR bank 01 id  18     single slots [5] channels [2]: loops: from update 0, every 784 updates
+HLR bank 01 id  19-20  group slots [0, 1] channels [0, 1]: ends after 59 updates
+HLR bank 01 id  21     single slots [0] channels [0]: ends after 64 updates
+HLR bank 01 id  22-24  group slots [0, 2, 3] channels [0, 2, 3]: ends after 1513 updates
+HLR bank 01 id  25     single slots [0] channels [0]: ends after 55 updates
+HLR bank 01 id  26     single slots [3] channels [3]: ends after 21 updates
+HLR bank 01 id  27     single slots [1] channels [1]: ends after 145 updates
+HLR bank 01 id  28     single slots [0] channels [0]: ends after 31 updates
+HLR bank 01 id  29-32  group slots [0, 1, 2, 3] channels [0, 1, 2, 3]: ends after 181 updates
+HLR bank 01 id  33-35  group slots [0, 2, 3] channels [0, 2, 3]: ends after 71 updates
+HLR bank 01 id  36-38  group slots [0, 1, 3] channels [0, 1, 3]: loops: from update 144, every 1008 updates
+HLR bank 01 id  39-42  group slots [0, 1, 2, 3] channels [0, 1, 2, 3]: ends after 97 updates
+HLR bank 01 id  43     single slots [0] channels [0]: ends after 65 updates
+HLR bank 01 id  44     single slots [0] channels [0]: ends after 19 updates
+YC bank 03 id   0     single slots [0] channels [0]: ends after 1 updates
+YC bank 03 id   1     single slots [1] channels [1]: ends after 1 updates
+YC bank 03 id   2-3   group slots [2, 3] channels [2, 3]: ends after 1 updates
+YC bank 03 id   4     single slots [0] channels [0]: ends after 21 updates
+YC bank 03 id   5     single slots [0] channels [0]: ends after 13 updates
+YC bank 03 id   6     single slots [1] channels [0]: ends after 13 updates
+YC bank 03 id   7-10  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 60, every 3072 updates
+YC bank 03 id  11-14  group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: loops: from update 24, every 3840 updates
+YC bank 03 id  15-17  group slots [2, 3, 4] channels [0, 1, 2]: ends after 55 updates
+YC bank 03 id  18-20  group slots [2, 3, 4] channels [0, 1, 2]: ends after 193 updates
+YC bank 03 id  21     single slots [3] channels [1]: loops: from update 0, every 1152 updates
+YC bank 03 id  22     single slots [2] channels [0]: loops: from update 144, every 1152 updates
+YC bank 03 id  23-24  group slots [4, 5] channels [2, 3]: loops: from update 18, every 1152 updates
+YC bank 03 id  25     single slots [0] channels [0]: ends after 13 updates
+YC bank 03 id  26     single slots [0] channels [0]: ends after 127 updates
+YC bank 03 id  27     single slots [1] channels [3]: ends after 128 updates
+YC bank 03 id  28     single slots [0] channels [0]: ends after 31 updates
+YC bank 03 id  29     single slots [1] channels [1]: ends after 25 updates
+YC bank 03 id  30-31  group slots [2, 3] channels [0, 1]: ends after 211 updates
+YC bank 03 id  32-35  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 96, every 1152 updates
+YC bank 03 id  36-39  group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: ends after 1897 updates
+YC bank 03 id  40-43  group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: loops: from update 96, every 384 updates
+YC bank 03 id  44-47  group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: loops: from update 6, every 1536 updates
+YC bank 03 id  48-51  group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: loops: from update 96, every 240 updates
+YC bank 03 id  52-55  group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: loops: from update 12, every 384 updates
+YC bank 03 id  56-59  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 14, every 448 updates
+YC bank 03 id  60-61  group slots [2, 3] channels [0, 1]: ends after 109 updates
+YC bank 03 id  62-64  group slots [2, 3, 4] channels [0, 1, 2]: ends after 121 updates
+YC bank 03 id  65     single slots [0] channels [0]: ends after 55 updates
+YC bank 03 id  66     single slots [1] channels [1]: ends after 55 updates
+YC bank 03 id  67     single slots [0] channels [0]: ends after 73 updates
+YC bank 03 id  68     single slots [1] channels [1]: ends after 73 updates
+YC bank 03 id  69-72  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 12, every 192 updates
+YC bank 03 id  73     single slots [0] channels [0]: ends after 5 updates
+YC bank 03 id  74     single slots [0] channels [0]: ends after 19 updates
+YC bank 03 id  75     single slots [0] channels [0]: ends after 5 updates
+YC bank 03 id  76     single slots [0] channels [0]: ends after 7 updates
+YC bank 03 id  77     single slots [0] channels [3]: ends after 8 updates
+YC bank 03 id  78     single slots [0] channels [0]: ends after 19 updates
+YC bank 03 id  79     single slots [1] channels [3]: ends after 4 updates
+YC bank 03 id  80     single slots [0] channels [0]: ends after 19 updates
+YC bank 03 id  81     single slots [0] channels [0]: ends after 97 updates
+YC bank 03 id  82     single slots [0] channels [0]: ends after 25 updates
+YC bank 03 id  83     single slots [0] channels [0]: ends after 13 updates
+YC bank 03 id  84     single slots [0] channels [0]: ends after 17 updates
+YC bank 03 id  85     single slots [0] channels [0]: ends after 193 updates
+YC bank 03 id  86     single slots [0] channels [0]: ends after 17 updates
+YC bank 03 id  87     single slots [0] channels [0]: ends after 25 updates
+YC bank 03 id  88     single slots [0] channels [0]: ends after 217 updates
+YC bank 03 id  89     single slots [1] channels [1]: ends after 217 updates
+YC bank 03 id  90     single slots [0] channels [0]: ends after 13 updates
+YC bank 03 id  91     single slots [0] channels [0]: ends after 19 updates
+YC bank 03 id  92     single slots [1] channels [3]: ends after 13 updates
+YC bank 03 id  93     single slots [1] channels [0]: ends after 37 updates
+YC bank 03 id  94-97  group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: loops: from update 1152, every 1920 updates
+YC bank 03 id  98     single slots [0] channels [0]: ends after 22 updates
+YC bank 03 id  99     single slots [0] channels [0]: ends after 30 updates
+YC bank 03 id 100     single slots [1] channels [1]: ends after 30 updates
+YC bank 03 id 101-104 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 12, every 384 updates
+YC bank 03 id 105-108 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 12, every 384 updates
+YC bank 03 id 109-112 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 14, every 1792 updates
+YC bank 03 id 113-115 group slots [2, 3, 4] channels [0, 1, 2]: ends after 85 updates
+YC bank 03 id 116-119 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 896, every 1792 updates
+YC bank 03 id 120-123 group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: loops: from update 8, every 1024 updates
+YC bank 03 id 124-127 group slots [2, 3, 4, 5] channels [1, 0, 2, 3]: loops: from update 160, every 2240 updates
+YC bank 03 id 128     single slots [0] channels [0]: ends after 49 updates
+YC bank 03 id 129     single slots [1] channels [1]: ends after 49 updates
+YC bank 03 id 130     single slots [0] channels [0]: ends after 109 updates
+YC bank 03 id 131     single slots [1] channels [1]: ends after 109 updates
+YC bank 03 id 132     single slots [0] channels [0]: ends after 13 updates
+CS4 bank 07 id   0-3   group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 12, every 1152 updates
+CS4 bank 07 id   4-7   group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 275, every 2432 updates
+CS4 bank 07 id   8-11  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 576, every 3072 updates
+CS4 bank 07 id  12-15  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 10, every 1280 updates
+CS4 bank 07 id  16-19  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 409 updates
+CS4 bank 07 id  20-23  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 193 updates
+CS4 bank 07 id  24-27  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+CS4 bank 07 id  28-31  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 12, every 1344 updates
+CS4 bank 07 id  32-35  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 8, every 512 updates
+CS4 bank 07 id  36-39  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 12, every 576 updates
+CS4 bank 07 id  40-43  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 1040, every 1280 updates
+CS4 bank 07 id  44-47  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: no repeat within 12000 updates
+CS4 bank 07 id  48-51  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 307 updates
+CS4 bank 07 id  52-55  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 121 updates
+CS4 bank 07 id  56-59  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 145 updates
+CS4 bank 07 id  60-63  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 1152, every 2304 updates
+CS4 bank 07 id  64     single slots [1] channels [0]: ends after 12 updates
+CS4 bank 07 id  65     single slots [1] channels [0]: ends after 3 updates
+CS4 bank 07 id  66     single slots [1] channels [0]: ends after 18 updates
+CS4 bank 07 id  67     single slots [1] channels [3]: ends after 4 updates
+CS4 bank 07 id  68     single slots [0] channels [0]: ends after 13 updates
+CS4 bank 07 id  69     single slots [1] channels [0]: ends after 25 updates
+CS4 bank 07 id  70     single slots [0] channels [0]: ends after 59 updates
+CS4 bank 07 id  71     single slots [1] channels [1]: ends after 59 updates
+CS4 bank 07 id  72     single slots [1] channels [0]: ends after 73 updates
+CS4 bank 07 id  73     single slots [0] channels [0]: ends after 64 updates
+CS4 bank 07 id  74     single slots [1] channels [1]: ends after 66 updates
+CS4 bank 07 id  75     single slots [1] channels [0]: ends after 11 updates
+CS4 bank 07 id  76     single slots [1] channels [0]: ends after 8 updates
+CS4 bank 07 id  77     single slots [1] channels [3]: ends after 41 updates
+CS4 bank 07 id  78     single slots [1] channels [0]: ends after 301 updates
+CS4 bank 07 id  79     single slots [1] channels [0]: ends after 10 updates
+CS4 bank 07 id  80     single slots [1] channels [0]: ends after 33 updates
+CS4 bank 07 id  81     single slots [1] channels [0]: ends after 5 updates
+CS4 bank 07 id  82     single slots [1] channels [0]: ends after 129 updates
+CS4 bank 07 id  83     single slots [1] channels [0]: ends after 22 updates
+CS4 bank 07 id  84     single slots [1] channels [0]: ends after 41 updates
+CS4 bank 07 id  85-88  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 108 updates
+CS4 bank 07 id  89     single slots [1] channels [0]: ends after 25 updates
+CS4 bank 07 id  90     single slots [1] channels [0]: ends after 41 updates
+CS4 bank 07 id  91     single slots [1] channels [0]: ends after 65 updates
+CS4 bank 07 id  92     single slots [1] channels [0]: ends after 58 updates
+CS4 bank 07 id  93     single slots [1] channels [0]: ends after 3 updates
+CS4 bank 07 id  94     single slots [0] channels [0]: ends after 16 updates
+CS4 bank 07 id  95     single slots [1] channels [1]: ends after 19 updates
+CS4 bank 07 id  96-99  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 896, every 1024 updates
+CS4 bank 07 id 100-103 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 361 updates
+CS4 bank 07 id 104     single slots [1] channels [3]: ends after 40 updates
+KBB bank 11 id   0     single slots [0] channels [0]: ends after 13 updates
+KBB bank 11 id   1     single slots [0] channels [0]: ends after 13 updates
+KBB bank 11 id   2     single slots [0] channels [0]: ends after 13 updates
+KBB bank 11 id   3     single slots [0] channels [0]: ends after 13 updates
+KBB bank 11 id   4     single slots [0] channels [0]: ends after 14 updates
+KBB bank 11 id   5     single slots [0] channels [3]: ends after 45 updates
+KBB bank 11 id   6     single slots [0] channels [3]: ends after 16 updates
+KBB bank 11 id   7     single slots [0] channels [3]: ends after 13 updates
+KBB bank 11 id   8     single slots [0] channels [0]: ends after 5 updates
+KBB bank 11 id   9     single slots [0] channels [3]: ends after 8 updates
+KBB bank 11 id  10     single slots [0] channels [3]: ends after 16 updates
+KBB bank 11 id  11     single slots [0] channels [0]: ends after 8 updates
+KBB bank 11 id  12     single slots [0] channels [0]: ends after 62 updates
+KBB bank 11 id  13     single slots [1] channels [1]: ends after 63 updates
+KBB bank 11 id  14     single slots [0] channels [0]: ends after 67 updates
+KBB bank 11 id  15     single slots [1] channels [1]: ends after 64 updates
+KBB bank 11 id  16     single slots [0] channels [0]: ends after 31 updates
+KBB bank 11 id  17     single slots [0] channels [0]: ends after 25 updates
+KBB bank 11 id  18     single slots [1] channels [3]: ends after 14 updates
+KBB bank 11 id  19     single slots [0] channels [3]: ends after 40 updates
+KBB bank 11 id  20     single slots [0] channels [0]: ends after 12 updates
+KBB bank 11 id  21     single slots [0] channels [0]: ends after 10 updates
+KBB bank 11 id  22     single slots [0] channels [0]: ends after 24 updates
+KBB bank 11 id  23     single slots [1] channels [1]: ends after 26 updates
+KBB bank 11 id  24     single slots [0] channels [0]: ends after 12 updates
+KBB bank 11 id  25     single slots [0] channels [0]: ends after 48 updates
+KBB bank 11 id  26     single slots [0] channels [0]: ends after 26 updates
+KBB bank 11 id  27     single slots [1] channels [1]: ends after 44 updates
+KBB bank 11 id  28     single slots [0] channels [0]: ends after 33 updates
+KBB bank 11 id  29     single slots [0] channels [0]: ends after 33 updates
+KBB bank 11 id  30     single slots [0] channels [0]: ends after 21 updates
+KBB bank 11 id  31     single slots [0] channels [0]: ends after 58 updates
+KBB bank 11 id  32     single slots [1] channels [1]: ends after 58 updates
+KBB bank 11 id  33     single slots [0] channels [0]: ends after 49 updates
+KBB bank 11 id  34     single slots [1] channels [1]: ends after 51 updates
+KBB bank 11 id  35     single slots [0] channels [3]: loops: from update 0, every 55 updates
+KBB bank 11 id  36     single slots [0] channels [0]: ends after 24 updates
+KBB bank 11 id  37     single slots [0] channels [0]: ends after 1 updates
+KBB bank 11 id  38     single slots [0] channels [0]: ends after 93 updates
+KBB bank 11 id  39     single slots [0] channels [3]: ends after 1 updates
+KBB bank 11 id  40     single slots [0] channels [3]: ends after 25 updates
+KBB bank 11 id  41     single slots [0] channels [0]: ends after 45 updates
+KBB bank 11 id  42     single slots [0] channels [0]: ends after 81 updates
+KBB bank 11 id  43     single slots [0] channels [0]: ends after 26 updates
+KBB bank 11 id  44     single slots [0] channels [0]: ends after 21 updates
+KBB bank 11 id  45     single slots [0] channels [0]: ends after 30 updates
+KBB bank 11 id  46     single slots [0] channels [3]: ends after 25 updates
+KBB bank 11 id  47     single slots [0] channels [3]: ends after 8 updates
+KBB bank 11 id  48     single slots [0] channels [0]: ends after 20 updates
+KBB bank 11 id  49     single slots [0] channels [3]: ends after 75 updates
+KBB bank 11 id  50     single slots [0] channels [3]: ends after 114 updates
+KBB bank 11 id  51     single slots [0] channels [0]: ends after 16 updates
+KBB bank 11 id  52     single slots [1] channels [1]: ends after 1 updates
+KBB bank 11 id  53     single slots [2] channels [2]: ends after 23 updates
+KBB bank 11 id  54     single slots [0] channels [0]: ends after 12 updates
+KBB bank 11 id  55     single slots [3] channels [3]: ends after 16 updates
+KBB bank 11 id  56     single slots [0] channels [0]: ends after 1 updates
+KBB bank 11 id  57     single slots [0] channels [0]: ends after 22 updates
+KBB bank 11 id  58     single slots [0] channels [0]: ends after 71 updates
+KBB bank 11 id  59     single slots [1] channels [1]: ends after 71 updates
+KBB bank 11 id  60     single slots [0] channels [0]: ends after 45 updates
+KBB bank 11 id  61     single slots [0] channels [1]: ends after 45 updates
+KBB bank 11 id  62-63  group slots [2, 3] channels [2, 3]: ends after 71 updates
+KBB bank 11 id  64     single slots [0] channels [0]: ends after 1 updates
+KBB bank 11 id  65     single slots [0] channels [3]: ends after 1 updates
+KBB bank 11 id  66     single slots [0] channels [0]: ends after 1 updates
+KBB bank 11 id  67     single slots [1] channels [1]: ends after 1 updates
+KBB bank 11 id  68-71  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 11 id  72     single slots [0] channels [0]: ends after 161 updates
+KBB bank 11 id  73     single slots [1] channels [1]: ends after 164 updates
+KBB bank 11 id  74     single slots [0] channels [0]: ends after 421 updates
+KBB bank 11 id  75     single slots [1] channels [1]: ends after 423 updates
+KBB bank 11 id  76-79  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 11 id  80-83  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 11 id  84-87  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 1872, every 2064 updates
+KBB bank 11 id  88-91  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 11 id  92-95  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 198, every 1536 updates
+KBB bank 11 id  96-99  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 960, every 1536 updates
+KBB bank 11 id 100-103 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 2047, every 8192 updates
+KBB bank 11 id 104-107 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 11 id 108-111 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 384, every 1536 updates
+KBB bank 11 id 112-115 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 24, every 2304 updates
+KBB bank 11 id 116-119 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 11 id 120-123 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 11 id 124-127 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 14, every 2688 updates
+KBB bank 11 id 128-131 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 11 id 132     single slots [0] channels [0]: ends after 43 updates
+KBB bank 11 id 133     single slots [0] channels [0]: ends after 21 updates
+KBB bank 11 id 134     single slots [1] channels [1]: ends after 40 updates
+KBB bank 11 id 135     single slots [0] channels [0]: ends after 41 updates
+KBB bank 11 id 136     single slots [0] channels [2]: ends after 26 updates
+KBB bank 11 id 137     single slots [1] channels [3]: ends after 25 updates
+KBB bank 11 id 138     single slots [0] channels [1]: ends after 84 updates
+KBB bank 11 id 139     single slots [1] channels [0]: ends after 86 updates
+KBB bank 11 id 140     single slots [0] channels [1]: ends after 23 updates
+KBB bank 11 id 141     single slots [1] channels [0]: ends after 24 updates
+KBB bank 11 id 142     single slots [0] channels [0]: ends after 48 updates
+KBB bank 11 id 143     single slots [1] channels [1]: ends after 48 updates
+KBB bank 11 id 144     single slots [0] channels [0]: ends after 24 updates
+KBB bank 11 id 145     single slots [0] channels [0]: ends after 44 updates
+KBB bank 11 id 146     single slots [1] channels [1]: ends after 44 updates
+KBB bank 11 id 147     single slots [0] channels [0]: ends after 12 updates
+KBB bank 11 id 148     single slots [0] channels [0]: ends after 13 updates
+KBB bank 11 id 149     single slots [1] channels [1]: ends after 12 updates
+KBB bank 11 id 150     single slots [0] channels [0]: ends after 61 updates
+KBB bank 11 id 151     single slots [1] channels [1]: ends after 63 updates
+KBB bank 11 id 152     single slots [0] channels [2]: ends after 18 updates
+KBB bank 11 id 153     single slots [0] channels [0]: ends after 43 updates
+KBB bank 11 id 154     single slots [1] channels [3]: ends after 31 updates
+KBB bank 11 id 155     single slots [0] channels [0]: ends after 18 updates
+KBB bank 11 id 156     single slots [1] channels [3]: ends after 1 updates
+KBB bank 11 id 157     single slots [0] channels [0]: ends after 41 updates
+KBB bank 11 id 158     single slots [1] channels [1]: ends after 41 updates
+KBB bank 11 id 159     single slots [0] channels [0]: ends after 141 updates
+KBB bank 11 id 160     single slots [1] channels [1]: ends after 142 updates
+KBB bank 11 id 161     single slots [0] channels [0]: ends after 240 updates
+KBB bank 11 id 162     single slots [1] channels [1]: ends after 219 updates
+KBB bank 11 id 163     single slots [2] channels [2]: ends after 220 updates
+KBB bank 11 id 164     single slots [0] channels [0]: ends after 14 updates
+KBB bank 11 id 165     single slots [1] channels [1]: ends after 13 updates
+KBB bank 11 id 166     single slots [0] channels [0]: ends after 22 updates
+KBB bank 11 id 167     single slots [1] channels [1]: ends after 22 updates
+KBB bank 11 id 168     single slots [1] channels [3]: ends after 24 updates
+KBB bank 11 id 169     single slots [0] channels [0]: ends after 12 updates
+KBB bank 11 id 170     single slots [0] channels [0]: loops: from update 28, every 6 updates
+KBB bank 11 id 171     single slots [1] channels [1]: ends after 26 updates
+KBB bank 11 id 172     single slots [0] channels [0]: ends after 39 updates
+KBB bank 11 id 173     single slots [1] channels [1]: ends after 42 updates
+KBB bank 12 id   0     single slots [0] channels [0]: ends after 13 updates
+KBB bank 12 id   1     single slots [0] channels [0]: ends after 13 updates
+KBB bank 12 id   2     single slots [0] channels [0]: ends after 13 updates
+KBB bank 12 id   3     single slots [0] channels [0]: ends after 13 updates
+KBB bank 12 id   4     single slots [0] channels [0]: ends after 14 updates
+KBB bank 12 id   5     single slots [0] channels [3]: ends after 45 updates
+KBB bank 12 id   6     single slots [0] channels [3]: ends after 16 updates
+KBB bank 12 id   7     single slots [0] channels [3]: ends after 13 updates
+KBB bank 12 id   8     single slots [0] channels [0]: ends after 5 updates
+KBB bank 12 id   9     single slots [0] channels [3]: ends after 8 updates
+KBB bank 12 id  10     single slots [0] channels [3]: ends after 16 updates
+KBB bank 12 id  11     single slots [0] channels [0]: ends after 8 updates
+KBB bank 12 id  12     single slots [0] channels [0]: ends after 62 updates
+KBB bank 12 id  13     single slots [1] channels [1]: ends after 63 updates
+KBB bank 12 id  14     single slots [0] channels [0]: ends after 67 updates
+KBB bank 12 id  15     single slots [1] channels [1]: ends after 64 updates
+KBB bank 12 id  16     single slots [0] channels [0]: ends after 31 updates
+KBB bank 12 id  17     single slots [0] channels [0]: ends after 25 updates
+KBB bank 12 id  18     single slots [1] channels [3]: ends after 14 updates
+KBB bank 12 id  19     single slots [0] channels [3]: ends after 40 updates
+KBB bank 12 id  20     single slots [0] channels [0]: ends after 12 updates
+KBB bank 12 id  21     single slots [0] channels [0]: ends after 10 updates
+KBB bank 12 id  22     single slots [0] channels [0]: ends after 24 updates
+KBB bank 12 id  23     single slots [1] channels [1]: ends after 26 updates
+KBB bank 12 id  24     single slots [0] channels [0]: ends after 12 updates
+KBB bank 12 id  25     single slots [0] channels [0]: ends after 48 updates
+KBB bank 12 id  26     single slots [0] channels [0]: ends after 26 updates
+KBB bank 12 id  27     single slots [1] channels [1]: ends after 44 updates
+KBB bank 12 id  28     single slots [0] channels [0]: ends after 33 updates
+KBB bank 12 id  29     single slots [0] channels [0]: ends after 33 updates
+KBB bank 12 id  30     single slots [0] channels [0]: ends after 21 updates
+KBB bank 12 id  31     single slots [0] channels [0]: ends after 58 updates
+KBB bank 12 id  32     single slots [1] channels [1]: ends after 58 updates
+KBB bank 12 id  33     single slots [0] channels [0]: ends after 49 updates
+KBB bank 12 id  34     single slots [1] channels [1]: ends after 51 updates
+KBB bank 12 id  35     single slots [0] channels [3]: loops: from update 0, every 55 updates
+KBB bank 12 id  36     single slots [0] channels [0]: ends after 24 updates
+KBB bank 12 id  37     single slots [0] channels [0]: ends after 1 updates
+KBB bank 12 id  38     single slots [0] channels [0]: ends after 93 updates
+KBB bank 12 id  39     single slots [0] channels [3]: ends after 1 updates
+KBB bank 12 id  40     single slots [0] channels [3]: ends after 25 updates
+KBB bank 12 id  41     single slots [0] channels [0]: ends after 45 updates
+KBB bank 12 id  42     single slots [0] channels [0]: ends after 81 updates
+KBB bank 12 id  43     single slots [0] channels [0]: ends after 26 updates
+KBB bank 12 id  44     single slots [0] channels [0]: ends after 21 updates
+KBB bank 12 id  45     single slots [0] channels [0]: ends after 30 updates
+KBB bank 12 id  46     single slots [0] channels [3]: ends after 25 updates
+KBB bank 12 id  47     single slots [0] channels [3]: ends after 8 updates
+KBB bank 12 id  48     single slots [0] channels [0]: ends after 20 updates
+KBB bank 12 id  49     single slots [0] channels [3]: ends after 75 updates
+KBB bank 12 id  50     single slots [0] channels [3]: ends after 114 updates
+KBB bank 12 id  51     single slots [0] channels [0]: ends after 16 updates
+KBB bank 12 id  52     single slots [1] channels [1]: ends after 1 updates
+KBB bank 12 id  53     single slots [2] channels [2]: ends after 23 updates
+KBB bank 12 id  54     single slots [0] channels [0]: ends after 12 updates
+KBB bank 12 id  55     single slots [3] channels [3]: ends after 16 updates
+KBB bank 12 id  56     single slots [0] channels [0]: ends after 1 updates
+KBB bank 12 id  57     single slots [0] channels [0]: ends after 22 updates
+KBB bank 12 id  58     single slots [0] channels [0]: ends after 71 updates
+KBB bank 12 id  59     single slots [1] channels [1]: ends after 71 updates
+KBB bank 12 id  60     single slots [0] channels [0]: ends after 45 updates
+KBB bank 12 id  61     single slots [0] channels [1]: ends after 45 updates
+KBB bank 12 id  62-63  group slots [2, 3] channels [2, 3]: ends after 71 updates
+KBB bank 12 id  64     single slots [0] channels [0]: ends after 1 updates
+KBB bank 12 id  65     single slots [0] channels [3]: ends after 1 updates
+KBB bank 12 id  66     single slots [0] channels [0]: ends after 1 updates
+KBB bank 12 id  67     single slots [1] channels [1]: ends after 1 updates
+KBB bank 12 id  68-71  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 12 id  72     single slots [0] channels [0]: ends after 161 updates
+KBB bank 12 id  73     single slots [1] channels [1]: ends after 164 updates
+KBB bank 12 id  74     single slots [0] channels [0]: ends after 421 updates
+KBB bank 12 id  75     single slots [1] channels [1]: ends after 423 updates
+KBB bank 12 id  76-79  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 2448, every 2304 updates
+KBB bank 12 id  80-83  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 12 id  84-87  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 136 updates
+KBB bank 12 id  88-91  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 768, every 2304 updates
+KBB bank 12 id  92-95  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: no repeat within 12000 updates
+KBB bank 12 id  96-99  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 768, every 2304 updates
+KBB bank 12 id 100-103 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 6, every 960 updates
+KBB bank 12 id 104-107 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 384, every 2304 updates
+KBB bank 12 id 108-111 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 32, every 1920 updates
+KBB bank 12 id 112-115 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 12 id 116-119 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 147 updates
+KBB bank 12 id 120-123 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 79 updates
+KBB bank 12 id 124-127 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 1344, every 384 updates
+KBB bank 12 id 128-131 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 165, every 640 updates
+KBB bank 12 id 132     single slots [0] channels [0]: ends after 43 updates
+KBB bank 12 id 133     single slots [0] channels [0]: ends after 21 updates
+KBB bank 12 id 134     single slots [1] channels [1]: ends after 40 updates
+KBB bank 12 id 135     single slots [0] channels [0]: ends after 41 updates
+KBB bank 12 id 136     single slots [0] channels [2]: ends after 26 updates
+KBB bank 12 id 137     single slots [1] channels [3]: ends after 25 updates
+KBB bank 12 id 138     single slots [0] channels [1]: ends after 84 updates
+KBB bank 12 id 139     single slots [1] channels [0]: ends after 86 updates
+KBB bank 12 id 140     single slots [0] channels [1]: ends after 23 updates
+KBB bank 12 id 141     single slots [1] channels [0]: ends after 24 updates
+KBB bank 12 id 142     single slots [0] channels [0]: ends after 48 updates
+KBB bank 12 id 143     single slots [1] channels [1]: ends after 48 updates
+KBB bank 12 id 144     single slots [0] channels [0]: ends after 24 updates
+KBB bank 12 id 145     single slots [0] channels [0]: ends after 44 updates
+KBB bank 12 id 146     single slots [1] channels [1]: ends after 44 updates
+KBB bank 12 id 147     single slots [0] channels [0]: ends after 12 updates
+KBB bank 12 id 148     single slots [0] channels [0]: ends after 13 updates
+KBB bank 12 id 149     single slots [1] channels [1]: ends after 12 updates
+KBB bank 12 id 150     single slots [0] channels [0]: ends after 61 updates
+KBB bank 12 id 151     single slots [1] channels [1]: ends after 63 updates
+KBB bank 12 id 152     single slots [0] channels [2]: ends after 18 updates
+KBB bank 12 id 153     single slots [0] channels [0]: ends after 43 updates
+KBB bank 12 id 154     single slots [1] channels [3]: ends after 31 updates
+KBB bank 12 id 155     single slots [0] channels [0]: ends after 18 updates
+KBB bank 12 id 156     single slots [1] channels [3]: ends after 1 updates
+KBB bank 12 id 157     single slots [0] channels [0]: ends after 41 updates
+KBB bank 12 id 158     single slots [1] channels [1]: ends after 41 updates
+KBB bank 12 id 159     single slots [0] channels [0]: ends after 141 updates
+KBB bank 12 id 160     single slots [1] channels [1]: ends after 142 updates
+KBB bank 12 id 161     single slots [0] channels [0]: ends after 240 updates
+KBB bank 12 id 162     single slots [1] channels [1]: ends after 219 updates
+KBB bank 12 id 163     single slots [2] channels [2]: ends after 220 updates
+KBB bank 12 id 164     single slots [0] channels [0]: ends after 14 updates
+KBB bank 12 id 165     single slots [1] channels [1]: ends after 13 updates
+KBB bank 12 id 166     single slots [0] channels [0]: ends after 22 updates
+KBB bank 12 id 167     single slots [1] channels [1]: ends after 22 updates
+KBB bank 12 id 168     single slots [1] channels [3]: ends after 24 updates
+KBB bank 12 id 169     single slots [0] channels [0]: ends after 12 updates
+KBB bank 12 id 170     single slots [0] channels [0]: loops: from update 28, every 6 updates
+KBB bank 12 id 171     single slots [1] channels [1]: ends after 26 updates
+KBB bank 12 id 172     single slots [0] channels [0]: ends after 39 updates
+KBB bank 12 id 173     single slots [1] channels [1]: ends after 42 updates
+KBB bank 13 id   0     single slots [0] channels [0]: ends after 13 updates
+KBB bank 13 id   1     single slots [0] channels [0]: ends after 14 updates
+KBB bank 13 id   2-3   group slots [2, 3] channels [0, 1]: loops: from update 36, every 72 updates
+KBB bank 13 id   4     single slots [0] channels [3]: ends after 40 updates
+KBB bank 13 id   5     single slots [0] channels [0]: ends after 3 updates
+KBB bank 13 id   6     single slots [0] channels [0]: ends after 10 updates
+KBB bank 13 id   7     single slots [0] channels [0]: ends after 26 updates
+KBB bank 13 id   8     single slots [0] channels [0]: ends after 33 updates
+KBB bank 13 id   9     single slots [0] channels [0]: ends after 21 updates
+KBB bank 13 id  10     single slots [0] channels [0]: ends after 58 updates
+KBB bank 13 id  11     single slots [1] channels [1]: ends after 58 updates
+KBB bank 13 id  12     single slots [0] channels [0]: ends after 49 updates
+KBB bank 13 id  13     single slots [1] channels [1]: ends after 51 updates
+KBB bank 13 id  14     single slots [0] channels [3]: ends after 16 updates
+KBB bank 13 id  15     single slots [0] channels [0]: ends after 81 updates
+KBB bank 13 id  16     single slots [0] channels [0]: ends after 53 updates
+KBB bank 13 id  17     single slots [0] channels [0]: ends after 21 updates
+KBB bank 13 id  18     single slots [0] channels [3]: ends after 75 updates
+KBB bank 13 id  19     single slots [0] channels [3]: ends after 98 updates
+KBB bank 13 id  20     single slots [0] channels [3]: ends after 46 updates
+KBB bank 13 id  21     single slots [0] channels [0]: ends after 31 updates
+KBB bank 13 id  22     single slots [1] channels [1]: ends after 33 updates
+KBB bank 13 id  23     single slots [0] channels [0]: ends after 161 updates
+KBB bank 13 id  24     single slots [1] channels [1]: ends after 164 updates
+KBB bank 13 id  25     single slots [0] channels [0]: ends after 421 updates
+KBB bank 13 id  26     single slots [1] channels [1]: ends after 423 updates
+KBB bank 13 id  27     single slots [0] channels [0]: ends after 71 updates
+KBB bank 13 id  28     single slots [1] channels [1]: ends after 71 updates
+KBB bank 13 id  29-30  group slots [2, 3] channels [2, 3]: ends after 71 updates
+KBB bank 13 id  31     single slots [0] channels [0]: ends after 71 updates
+KBB bank 13 id  32     single slots [1] channels [3]: ends after 73 updates
+KBB bank 13 id  33-36  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 325 updates
+KBB bank 13 id  37-40  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 341, every 4096 updates
+KBB bank 13 id  41-44  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 2376, every 3648 updates
+KBB bank 13 id  45-48  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: no repeat within 12000 updates
+KBB bank 13 id  49-52  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 17, every 384 updates
+KBB bank 13 id  53-56  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 10, every 640 updates
+KBB bank 13 id  57-60  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 12, every 1152 updates
+KBB bank 13 id  61-64  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 14, every 672 updates
+KBB bank 13 id  65     single slots [0] channels [0]: ends after 26 updates
+KBB bank 13 id  66-69  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 953 updates
+KBB bank 13 id  70-73  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 0, every 896 updates
+KBB bank 13 id  74-77  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 7, every 896 updates
+KBB bank 13 id  78-81  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1981 updates
+KBB bank 13 id  82-85  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: loops: from update 288, every 792 updates
+KBB bank 13 id  86     single slots [0] channels [0]: ends after 23 updates
+KBB bank 13 id  87     single slots [1] channels [1]: ends after 28 updates
+KBB bank 13 id  88-89  group slots [4, 5] channels [2, 3]: ends after 1 updates
+KBB bank 13 id  90-93  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id  94-97  group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id  98-101 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id 102-105 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id 106-109 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id 110-113 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id 114-117 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id 118-121 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id 122-125 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id 126-129 group slots [2, 3, 4, 5] channels [0, 1, 2, 3]: ends after 1 updates
+KBB bank 13 id 130-131 group slots [2, 3] channels [0, 1]: ends after 1 updates
+KBB bank 13 id 132     single slots [0] channels [0]: ends after 43 updates
+KBB bank 13 id 133     single slots [0] channels [0]: ends after 21 updates
+KBB bank 13 id 134     single slots [1] channels [1]: ends after 40 updates
+KBB bank 13 id 135     single slots [0] channels [0]: ends after 41 updates
+KBB bank 13 id 136     single slots [0] channels [2]: ends after 26 updates
+KBB bank 13 id 137     single slots [1] channels [3]: ends after 25 updates
+KBB bank 13 id 138     single slots [0] channels [1]: ends after 84 updates
+KBB bank 13 id 139     single slots [1] channels [0]: ends after 86 updates
+KBB bank 13 id 140     single slots [0] channels [1]: ends after 23 updates
+KBB bank 13 id 141     single slots [1] channels [0]: ends after 24 updates
+KBB bank 13 id 142     single slots [0] channels [0]: ends after 48 updates
+KBB bank 13 id 143     single slots [1] channels [1]: ends after 48 updates
+KBB bank 13 id 144     single slots [0] channels [0]: ends after 24 updates
+KBB bank 13 id 145     single slots [0] channels [0]: ends after 44 updates
+KBB bank 13 id 146     single slots [1] channels [1]: ends after 44 updates
+KBB bank 13 id 147     single slots [0] channels [0]: ends after 12 updates
+KBB bank 13 id 148     single slots [0] channels [0]: ends after 13 updates
+KBB bank 13 id 149     single slots [1] channels [1]: ends after 12 updates
+KBB bank 13 id 150     single slots [0] channels [0]: ends after 61 updates
+KBB bank 13 id 151     single slots [1] channels [1]: ends after 63 updates
+KBB bank 13 id 152     single slots [0] channels [2]: ends after 18 updates
+KBB bank 13 id 153     single slots [0] channels [0]: ends after 43 updates
+KBB bank 13 id 154     single slots [1] channels [3]: ends after 31 updates
+KBB bank 13 id 155     single slots [0] channels [0]: ends after 18 updates
+KBB bank 13 id 156     single slots [1] channels [3]: ends after 1 updates
+KBB bank 13 id 157     single slots [0] channels [0]: ends after 41 updates
+KBB bank 13 id 158     single slots [1] channels [1]: ends after 41 updates
+KBB bank 13 id 159     single slots [0] channels [0]: ends after 141 updates
+KBB bank 13 id 160     single slots [1] channels [1]: ends after 142 updates
+KBB bank 13 id 161     single slots [0] channels [0]: ends after 240 updates
+KBB bank 13 id 162     single slots [1] channels [1]: ends after 219 updates
+KBB bank 13 id 163     single slots [2] channels [2]: ends after 220 updates
+KBB bank 13 id 164     single slots [0] channels [0]: ends after 51 updates
+KBB bank 13 id 165     single slots [1] channels [1]: ends after 40 updates
+KBB bank 13 id 166     single slots [0] channels [0]: ends after 103 updates
+KBB bank 13 id 167     single slots [1] channels [3]: ends after 1 updates

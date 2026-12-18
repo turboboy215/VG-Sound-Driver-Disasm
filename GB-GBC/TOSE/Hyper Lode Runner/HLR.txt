@@ -1,0 +1,213 @@
+# Hyper Lode Runner (version 1) driver annotations
+3DCF SoundSetup: |_AUD3WAVERAM ; wave RAM and RAM tables (called once at power-on)
+3DD2 ; rst $30 copies the inline bytes to de and returns after them
+3DE4 |wVolTable ; expand nibbles into bytes: hi & $F0, lo << 4
+3DE7 |VolTableData
+3DEA ; 200 bytes -> wVolTable (256) and wEnvTable (144)
+3DEC .expand
+3DFA ; 64 bytes -> wVibTable: signed nibbles
+3DFC .expandVib
+3E07 .lo
+3E11 .next
+3E14 ;
+3E17 SoundInit: ; sound on, all slots stopped
+3E19 ; NR52 = $80
+3E1C ; NR51 = 0
+3E1E ; shadow NR51 = 0
+3E23 ; NR50 = $77
+3E25 |wSlots
+3E28 |SLOT_SIZE
+3E2D ; step = $FF: slot stopped
+3E2F .loop
+3E34 SoundEnable: ; game flag $FFAE bit 7: sound updates allowed
+3E3B SoundDisable: ; clear the game flag $FFAE bit 7
+3E42 SoundPlay4: ; start sounds a, a+1, a+2, a+3
+3E45 SoundPlay3: ; start sounds a, a+1, a+2
+3E48 SoundPlay2: ; start sounds a, a+1
+3E4B SoundPlay: ; start sound a (header SoundTable[a]); returns a+1
+3E54 ; hl = a * 4
+3E56 |SoundTable ; header = slot offset, channel, stream pointer
+3E5C ; slot offset (0, 21, 42 ...)
+3E61 |wSlots
+3E65 ; step = 0: start (no NR51 change)
+3E67 ; channel byte
+3E6A ; stream pointer
+3E70 ; return a + 1
+3E78 SoundUpdate: ; one frame: run the 6 slots in priority order
+3E79 ; no channel claimed yet
+3E7C ; slot index = 0
+3E7F ; frame counter + 1 (vibrato phase)
+3E83 |wSlots
+3E86 .slotLoop
+3E87 |hStep ; copy the slot into the HRAM work area
+3E8A |SLOT_SIZE
+3E8C .copyIn
+3E94 ; channel 0-3
+3E9D ; register offset = channel * 5
+3EA1 ; NR51 bits: $11 << channel
+3EA3 .bit
+3EAD ; step 0: header not read yet
+3EB2 ; step $FF: stopped (not written back, channel not claimed)
+3EB6 ; vibrato (every frame)
+3EB9 ; soft envelope (every frame)
+3EBC ; envelope position + 1, at most the envelope length
+3EC6 .envPos
+3EC8 ; speed counter - 1
+3ECF ; not below 0: no tick
+3ED1 ; reload the speed counter
+3ED6 ; volume slide (every tick)
+3ED9 ; duration - 1
+3EDF .readEvents ; read events
+3EE2 .claim ; mark the channel as claimed
+3EEF |hStep ; copy the work area back to the slot
+3EF2 |SLOT_SIZE
+3EF4 .copyOut
+3EFA .nextSlot
+3EFB |SLOT_SIZE
+3F0B ; NR51 = shadow
+3F11 SlotStart: ; step 0: read the 4-byte stream header
+3F17 ; byte 0: speed (low nibble)
+3F1A ; speed counter = speed
+3F20 ; wave channel?
+3F24 ; byte 1: duty (bits 0-1) -> bits 6-7
+3F2A .setSpeed ; hSpeed = duty | speed
+3F2C ; byte 2: volume, swapped = NRx2
+3F34 ; wave channel: no byte 3
+3F38 ; byte 3: NR10 value (sweep)
+3F3B .clear ; clear loops, envelope, slide
+3F44 ;
+3F45 ; pan = $FF (both terminals)
+3F47 ; step = 2 (first event after the header)
+3F4B ; read the first events now
+3F4D .wave ; wave: byte 1 = sound length; hSweep = -length (NR31)
+3F55 SlotStep: ; read events from the current step until a note or the end
+3F5A ; step * 2 + stream pointer
+3F62 .next ; step + 1
+3F67 ; event byte 0
+3F68 ; $D0-$FF
+3F6C ; $B0-$CF
+3F70 ; $A0-$AF
+3F75 ; $00-$9F: note or rest
+3F78 .cmdF0
+3F7C ; $FD: loop mark = next step
+3F80 .skipArg
+3F83 .notFD ; $F0-$FE (except $FD): nothing
+3F87 ; $FF: end, step = $FF
+3F89 ; channel off in NR51
+3F8D .cmdD0 ; $D0-$EF: volume slide
+3F95 ; $Dn: +n
+3F99 .down ; $En: -n
+3F9D .rate
+3FA1 ; (ignored on the wave channel)
+3FA6 ; rate (signed)
+3FA8 ; period in ticks
+3FAB ; slide counter
+3FAD .slideDone
+3FB0 .cmdC0 ; $Cn: soft envelope shape n, length = arg frames
+3FBA ; only if the NRx2 envelope bits are 0
+3FC1 ; envelope length
+3FC6 ; envelope shape << 4
+3FC8 .envDone
+3FCB .cmdB0 ; $B0-$BF: loop / jump
+3FCF ; n = 0: unconditional jump
+3FD4 ; arg = 0: loop to the mark, counter 1
+3FD8 ; counter 1 - 1
+3FDD ; reached 0: loop done, fall through
+3FE3 ; was 0: start with count n
+3FE8 .counter2 ; arg != 0: counter 2
+3FF6 .jump ; target step = arg, or the loop mark if arg = 0
+3FFC .setStep
+3FFE .cont ; go on reading at the new step (this jp spans $3FFE-$4000: 32 KB ROM, linked with -t)
+4001 CmdA0: ; $A0-$AF commands
+4005 ; $A0 x: volume = swapped x (written with the next note)
+400D .A1
+4011 ; $A1 x: NR10 value
+4017 .A2
+4022 ; $A2 x: duty = x & 3
+4032 .A2wave ; wave channel: sound length, hSweep = -x
+403A .A3
+403E ; $A3 x: vibrato; bit 7 set: off
+4043 ; shape = x & $70
+404B ; + vibrato on (bit 7)
+404D .setChan
+4052 .vibOff
+4058 .A5
+405C ; $A5 x: pan (NR51 bits); 1 swaps the nibbles
+4065 .setPan
+406A .A6
+406E ; $A6 x: NR50 = x
+4074 .AF
+4078 ; $AF x: speed = x & 15
+4088 .other ; $A4, $A7-$AE: skip the argument
+408C NoteRest: ; rest: channel off in NR51
+4090 NoteOn: ; $00-$9F: note, arg = length in ticks
+4094 ;
+4097 ; noise channel?
+409B ;
+409C ; $10 and up: rest
+40A0 ; $08-$0F: NR43 = $60 + (n & 7)
+40A8 .noise ; $00-$07: NR43 = $10 + n
+40AF .tone
+40B0 ; low nibble = semitone
+40B2 ; $xC-$xF: rest
+40B6 ; period = PeriodTable[byte]
+40BB |PeriodTable
+40C2 .write ; envelope position = 0
+40C5 ; skip all output if the channel is claimed
+40CF ; wave: NR30 = 0, then $80
+40D6 .vol
+40D7 ; volume (NRx2)
+40DB ;
+40DF ; channel 0: NR10 = sweep byte
+40E1 |LOW(rNR10)
+40E6 ; NRx3 = period low
+40E7 |LOW(rNR13)
+40EC ; keep it in 2..253 for the vibrato
+40F9 .lo
+40FB .clamp
+4104 ;
+4108 ; channels 0, 1: NRx1 = duty
+410C |LOW(rNR11)
+4111 .high ; NRx4 = period high + trigger
+4116 .setHigh
+4118 |LOW(rNR14)
+411D ; shadow NR51: channel bits from hPan
+4130 .wave ; wave: NR31 = -length, NR34 = trigger + length enable
+4137 ; trigger + length enable
+413B VolSlide: ; volume slide, every tick
+414A ; volume
+414E ; only if the envelope bits are 0
+4154 ; reload
+4160 ; up
+4162 ; already 15
+4165 ;
+416B ; write NRx2 + retrigger
+416E .down
+417A Vibrato: ; every frame
+4183 ; vibrato on?
+4188 ; shape
+418B ; + frame counter & 15
+4194 |wVibTable
+4198 ; base period low + offset -> NRx3 (no trigger)
+419B |LOW(rNR13)
+419F WriteVolume: ; NRx2 at key-on
+41A6 ; soft envelope?
+41AB .plain ; NRx2 = hVolume
+41AD WriteNRx2: |LOW(rNR12) ; NRx2 = a, then NRx4 = hFreqHi (retrigger)
+41B2 ;
+41B4 |LOW(rNR14)
+41B6 WriteReg: ; [$FF00 + register offset + c] = a
+41BF SoftEnvelope: ; every frame
+41C3 ;
+41C9 ;
+41CC .run ; e = 16 * position / length (0..15)
+41D5 .div
+41DB .bit
+41E1 ; shape | fraction
+41E7 |wEnvTable - 16
+41EB ; level | volume
+41F3 |wVolTable
+41F7 ; NRx2 = level * volume / 15 (envelope bits 0)
+41FA ChannelOff: ; remove the channel from the shadow NR51
+420A CheckClaimed: ; return to the caller's caller if a higher slot holds the channel
+4213 ; drop the return address

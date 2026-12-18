@@ -1,0 +1,46 @@
+# Kirby's Block Ball (version 3): only what differs from Yoshi's Cookie (the rest is carried over)
+353E |B11_SoundTable ; header = slot offset, channel, stream pointer (same address in banks $11-$13)
+3529 ;
+357A ; hSweep of the slot = $FF: the wave channel takes its wave from the header
+3580 ;
+35EA ; speed accumulator += speed
+35ED ;
+35F2 ; carry out of 16: no tick in this frame
+35FB .tick ;
+3649 ; speed accumulator = 0 (first tick at once)
+364C ; byte 0: speed (low nibble)
+3689 .loadWave ; NR30 = 0 while wave RAM is written
+368D ; wave number in hSweep, $FF after SoundPlay
+3694 ; $FF: byte 3 = wave number
+3698 .getWave ; wave * 16
+369D - ;
+369E - ;
+3807 ; volume not written if the channel is claimed
+381C ; $A1 x: NR10 value; wave channel: load wave x now
+3829 .A1wave ; NR30 = 0, hSweep = wave number
+3831 ;
+383E .load ; (not while a higher slot holds the channel)
+384A .copyLoop
+38CC ; bit 4 = x bit 4 (version 2 could only set it)
+38FA NoteRest: ; rest: hFreqLo = 0, hFreqHi = $80 mark the rest
+3901 ;
+3908 - ; NRx2 = $08: silent (the channel stays in NR51)
+390B ;
+390C .wave ; wave: NR30 = 0
+3913 NoteOn: ; $00-$9F: note, arg = length in ticks
+39B4 ; NRx1 = duty | 63 (length bits)
+3A5E WriteNRx2: ; NRx2 = a (envelope bits 0 -> $08 keeps the DAC on)
+3A67 .cmp ; skipped if NRx2 already holds the value
+3A6A |LOW(rNR12)
+3A71 ; NRx2, then NRx4 = hFreqHi (retrigger)
+3A99 ; rest (hFreqLo = 0, hFreqHi = $80): keep NRx2 at $08
+3AA5 .run ;
+3AB0 .env
+3B06 .halve ; bit 1: half the pace (if not 0)
+3B0F .dir ; + direction bit (bit 3)
+3B3A Silence: ; NRx2 = $08 (silent, DAC on)
+3B42 ChannelOff: ; remove the channel from the shadow NR51
+3B52 CheckClaimed: ; return to the caller's caller if a higher slot holds the channel
+3802 ; $A0 x: volume = swapped x
+3812 ; a = 0 here (the claim test): NRx2 = $08, not the volume (bug)
+3823 ; NR10 value (channels 0, 1, 3)

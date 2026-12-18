@@ -1,0 +1,28 @@
+# Gurander Musashi RV (version 4g): what differs from Bakuchou Retrieve Master
+2342 |hEnvTable - hUnused10 ; hEnvTable = 0
+2246 .loop
+2247 |hStepHi - hStepLo ; step high byte is the last byte of the slot
+224C |SLOT_SIZE - (hStepHi - hStepLo) ; next slot
+229A |wSlots + (hSpeed - hStepLo) ; (correct here: offset 5 is hSpeed in this layout)
+2281 .shift
+2287 .done
+22A6 .slot
+22B2 .next
+22C4 .clear
+22DB .find
+2321 .notRunning
+23FF .mark
+2520 .notMark
+2538 .loopN
+258C .count
+2590 .jump
+25B6 .setCount ; $B0 $mc: loop counter of mark m = c
+25FD .wave
+2612 .copy
+2842 .up
+2B67 .copy
+237A .slotLoop ; copy the whole slot (38 bytes) into the work area first
+2380 .copyIn ;
+23B3 ; step = $FFFF: stopped, nothing to copy back
+2447 .copyOut ; copy the work area back to the slot
+244D .skip

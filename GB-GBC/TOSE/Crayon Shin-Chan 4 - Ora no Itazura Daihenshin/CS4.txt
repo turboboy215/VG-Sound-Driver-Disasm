@@ -1,0 +1,17 @@
+# Crayon Shin-chan 4 (version 2b): only what differs from Yoshi's Cookie
+0F11 ; wMusicOn = $80 (music running)
+0F30 ; no ret: SoundInit goes on into SoundPlay4 with a = $FF,
+0F32 SoundPlay4: ; start sounds a, a+1, a+2, a+3 (after SoundInit: $FF, 0, 1, 2)
+0F46 |SoundTable ; header = slot offset, channel, stream pointer (bank 7)
+0F4C ; save the mapped bank (each bank starts with its number)
+0F50 ; map bank 7 (sound table and streams)
+0F91 ; map the previous bank again
+0FD2 ; music paused (wMusicOn bit 7 clear)?
+0FD9 ; slots 0 and 1 always run
+0FE0 ; slots 2-5: if no higher slot holds the channel,
+0FEA ; remove it from the shadow NR51
+0FF4 ; the slot is frozen (not written back)
+0FF6 .run ;
+13DF WriteNRx2: ; NRx2 = a, then NRx4 = hFreqHi (retrigger); keep a (CheckClaimed uses a)
+13E0 ; no NRx2 write while a higher slot holds the channel
+13E4 - ;

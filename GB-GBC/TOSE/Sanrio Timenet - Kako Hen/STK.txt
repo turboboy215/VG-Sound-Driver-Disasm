@@ -1,0 +1,26 @@
+# Sanrio Timenet Kako Hen (version 4s): what differs from Bakuchou Retrieve Master
+27EC SyncMark: ; wSyncDone |= 1 << hSlotIdx (the slot reads events this update)
+27F2 .shift
+27F8 .done
+2817 .slot
+2823 .next
+2835 .clear
+284B .find
+2890 .notRunning
+2955 .mark
+298A .claim
+2A7B .loopN
+2B10 .A1nr30 ; NR30 = 0 first (Bakuchou: after the claim check)
+2B23 .copy
+2CFA SetPan: ; shadow NR51: channel bits from hPan
+2D18 VolSlide: ; volume slide, every tick
+2D4A .up
+2D7D WriteVolume: ; NRx2 at key-on
+2D93 .cmp
+2DCF .run
+2E8E CheckClaimed: ; return to the caller's caller if a higher slot holds the channel
+30D2 .copy
+30D9 LoopRecord: ; hl = wLoops + slot * 12 + (b & 15) * 3
+27C0 SlotStatus: ; a = slot 0-5: returns a = step low & step high ($FF = stopped); called by the game
+27C0 |SLOT_SIZE
+27C2 ; hl = a * c (multiply routine of the game)

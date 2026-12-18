@@ -1,0 +1,28 @@
+# Legend of the River King (version 3b): only what differs from Kirby's Block Ball
+4013 SoundNop: ; (jump table entry 0)
+4014 SoundReset: ; SetSync(0, 0), then SoundInit
+403C ; music not paused
+4041 SoundResume: ; all 6 slots run again
+4046 SoundPause: ; only 2 slots run (see SoundUpdate); NR51 shadow = 0
+4050 SetSync: ; b = slots (bit per slot), c = speed: change their speed once all of them end a note together
+405D SyncMark: ; wSyncDone |= 1 << wSlotIdx (the slot reads events this update)
+4073 SyncApply: ; when every slot of wSyncMask has marked: set their speed, clear the mask
+407D |wSlots + (hSpeed - hStepLo)
+4096 |SLOT_SIZE
+40AC SoundPlay4: ; start sounds [wSoundId] ... +3
+40AF SoundPlay3: ; start sounds [wSoundId] ... +2
+40B2 SoundPlay2: ; start sounds [wSoundId], +1
+40B5 SoundPlay: ; start sound [wSoundId] (the game writes it); wSoundId + 1
+40B8 ; id
+40C0 |SoundTable ; header = slot offset, channel, stream pointer
+410C ; wSoundId + 1 (next id for SoundPlay4/3/2)
+4117 SoundUpdate: ; one frame
+4118 ; slot index starts at wFirstSlot (4 = paused: only slots 0 and 1 run, as slots 4 and 5)
+4196 ; the slot ends a note: mark it for SetSync
+41CE ;
+41CF ; speed change of SetSync
+4228 ; wWaveLoaded = the loaded wave
+4342 ; wWaveLoaded = the loaded wave
+4481 ; wave not loaded: reload it (this loses the period, bug)
+4817 WaveReload: ; if wWaveLoaded differs: NR30 = 0 and copy the slot's wave (hl, the note's period, is overwritten)
+411E - ; no channel claimed yet

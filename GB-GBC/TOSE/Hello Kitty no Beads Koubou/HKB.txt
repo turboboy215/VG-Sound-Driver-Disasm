@@ -1,0 +1,7 @@
+# Hello Kitty no Beads Koubou (version 4h): what differs from Bakuchou Retrieve Master
+0C5B ; channels that no running slot holds leave NR51
+0C5E ;
+0FD4 ; NRx1 = NRx1 & $C0 (length bits 0)
+1089 ; NRx1 = NRx1 & $C0
+109C ClearLength: ; NRx1 = (NRx1 read back) & $C0: NR11/NR21 keep the duty, NR31/NR41 (write-only) get $C0
+0AAA |wSlots + (hSpeed - hStepLo) ; (Bakuchou's bug fixed: hSpeed)

@@ -1,0 +1,30 @@
+TA7 all: 61 runs, 300668 writes, 0 differ (6 s)
+TA all: 66 runs, 374476 writes, 0 differ (6 s)
+PAB all: 66 runs, 344370 writes, 0 differ (10 s)
+DK all: 89 runs, 254123 writes, 0 differ (7 s)
+AQ all: 87 runs, 252524 writes, 0 differ (10 s)
+TA7 synthetic 0: 3135 writes, model 3135, 0 differ 
+TA7 synthetic 1: 3230 writes, model 3230, 0 differ 
+TA7 synthetic 2: 3206 writes, model 3206, 0 differ 
+TA7 synthetic 3: 3434 writes, model 3434, 0 differ 
+TA7 synthetic: 13005 writes, 0 differ
+TA synthetic 0: 3231 writes, model 3231, 0 differ 
+TA synthetic 1: 3302 writes, model 3302, 0 differ 
+TA synthetic 2: 3295 writes, model 3295, 0 differ 
+TA synthetic 3: 3412 writes, model 3412, 0 differ 
+TA synthetic: 13240 writes, 0 differ
+PAB synthetic 0: 10803 writes, model 10803, 0 differ 
+PAB synthetic 1: 11220 writes, model 11220, 0 differ 
+PAB synthetic 2: 9719 writes, model 9719, 0 differ 
+PAB synthetic 3: 11102 writes, model 11102, 0 differ 
+PAB synthetic: 42844 writes, 0 differ
+DK synthetic 0: 4733 writes, model 4733, 0 differ 
+DK synthetic 1: 4871 writes, model 4871, 0 differ 
+DK synthetic 2: 4950 writes, model 4950, 0 differ 
+DK synthetic 3: 4862 writes, model 4862, 0 differ 
+DK synthetic: 19416 writes, 0 differ
+AQ synthetic 0: 4733 writes, model 4733, 0 differ 
+AQ synthetic 1: 4871 writes, model 4871, 0 differ 
+AQ synthetic 2: 4950 writes, model 4950, 0 differ 
+AQ synthetic 3: 4862 writes, model 4862, 0 differ 
+AQ synthetic: 19416 writes, 0 differ

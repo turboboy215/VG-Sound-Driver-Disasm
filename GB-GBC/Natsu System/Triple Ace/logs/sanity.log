@@ -1,0 +1,9 @@
+TA: SoundInit at the end of SoundPlay (bank 7 order) TA: 12 of 12 songs runs differ
+TA: detune used in the same read                   TA: 9 of 12 songs runs differ
+TA: note-off at the end of a channel               TA: 2 of 12 songs runs differ
+TA: sound effect bytes without the -24             TA: 12 of 12 mix runs differ
+DK: notes without the trigger bit                  DK: 16 of 18 songs runs differ
+DK: $F6 reads its argument on channels 2-3         DK: 4 of 4 synth runs differ
+DK: resume only restores NR51                      DK: 12 of 12 mix runs differ
+PAB: channel restored after a short event          PAB: 4 of 4 synth runs differ
+AQ: detune used in the same read                   AQ: 15 of 16 songs runs differ

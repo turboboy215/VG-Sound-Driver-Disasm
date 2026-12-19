@@ -1,0 +1,65 @@
+TA7 song  1 ($4454, tempo $C0): loops: first repeat at update 403, period 3072
+TA7 song  2 ($4880, tempo $C0): loops: first repeat at update 114, period 1536
+TA7 song  3 ($4AB6, tempo $C0): loops: first repeat at update 1, period 3168
+TA7 song  4 ($4E2A, tempo $C0): loops: first repeat at update 79, period 1728
+TA7 song  5 ($5271, tempo $C0): loops: first repeat at update 1, period 3072
+TA7 song  6 ($5747, tempo $C0): loops: first repeat at update 257, period 195072
+TA7 song  7 ($592C, tempo $C0): loops: first repeat at update 133, period 192000
+TA song  1 ($7745, tempo $C0): loops: first repeat at update 385, period 768
+TA song  2 ($65FD, tempo $C0): loops: first repeat at update 37, period 2304
+TA song  3 ($5E9A, tempo $CA): loops: first repeat at update 97, period 3840
+TA song  4 ($58DB, tempo $C0): loops: first repeat at update 2401, period 3264
+TA song  5 ($5358, tempo $C0): loops: first repeat at update 1, period 3072
+TA song  6 ($49F9, tempo $C0): loops: first repeat at update 1, period 4608
+TA song  7 ($4448, tempo $C0): loops: first repeat at update 577, period 3096
+TA song  8 ($4028, tempo $C0): loops: first repeat at update 298, period 576
+TA song  9 ($4173, tempo $CA): loops: first repeat at update 1, period 2880
+TA song 10 ($698B, tempo $C0): ends after 865 updates
+TA song 11 ($7ABB, tempo $B0): ends after 1585 updates
+TA song 12 ($6C1A, tempo $C0): loops: first repeat at update 2389, period 7296
+PAB song  2 ($45DE, tempo $B0): loops: first repeat at update 19, period 12288
+PAB song  3 ($5C9D, tempo $88): loops: first repeat at update 9, period 13824
+PAB song  4 ($4148, tempo $90): loops: first repeat at update 87, period 1344
+PAB song  5 ($4B86, tempo $80): loops: first repeat at update 44, period 1152
+PAB song  6 ($4F12, tempo $98): loops: first repeat at update 1, period 24576
+PAB song  7 ($5355, tempo $88): loops: first repeat at update 6, period 27648
+PAB song  8 ($48B2, tempo $90): loops: first repeat at update 17, period 4096
+PAB song  9 ($4848, tempo $80): ends after 140 updates
+PAB song 10 ($402C, tempo $78): ends after 258 updates
+PAB song 11 ($4077, tempo $90): ends after 177 updates
+PAB song 12 ($40B8, tempo $90): ends after 257 updates
+PAB song 13 ($57B7, tempo $90): loops: first repeat at update 1, period 2048
+DK song  0 ($4471, tempo $AA): ends after 1 updates
+DK song  1 ($447F, tempo $B7): loops: first repeat at update 385, period 1536
+DK song  2 ($47AA, tempo $CA): loops: first repeat at update 1, period 1536
+DK song  3 ($491B, tempo $B7): loops: first repeat at update 7, period 1536
+DK song  4 ($4B21, tempo $B7): loops: first repeat at update 33, period 1536
+DK song  5 ($4DBC, tempo $B8): loops: first repeat at update 25, period 768
+DK song  6 ($502D, tempo $C0): ends after 241 updates
+DK song  7 ($50B6, tempo $B5): ends after 193 updates
+DK song  8 ($5144, tempo $B5): ends after 121 updates
+DK song  9 ($518C, tempo $C0): ends after 1 updates
+DK song 10 ($519A, tempo $C0): ends after 5 updates
+DK song 11 ($51AB, tempo $C0): ends after 25 updates
+DK song 12 ($51BC, tempo $C0): ends after 30 updates
+DK song 13 ($51F0, tempo $C0): ends after 21 updates
+DK song 14 ($5217, tempo $C0): ends after 13 updates
+DK song 15 ($5234, tempo $C0): ends after 15 updates
+DK song 16 ($5253, tempo $C0): ends after 116 updates
+DK song 17 ($5284, tempo $9C): loops: first repeat at update 9, period 1536
+AQ song  0 ($43FD, tempo $AA): ends after 1 updates
+AQ song  1 ($440B, tempo $90): loops: first repeat at update 1, period 1536
+AQ song  2 ($453D, tempo $90): loops: first repeat at update 1, period 1536
+AQ song  3 ($46E3, tempo $90): loops: first repeat at update 1, period 3072
+AQ song  4 ($4C79, tempo $90): loops: first repeat at update 1, period 5632
+AQ song  5 ($5312, tempo $90): loops: first repeat at update 49, period 1536
+AQ song  6 ($5584, tempo $90): loops: first repeat at update 1, period 1536
+AQ song  7 ($47F2, tempo $90): loops: first repeat at update 641, period 1024
+AQ song  8 ($49C0, tempo $90): loops: first repeat at update 1, period 2048
+AQ song  9 ($4F51, tempo $90): loops: first repeat at update 1, period 2048
+AQ song 10 ($5145, tempo $90): loops: first repeat at update 1, period 1536
+AQ song 11 ($5404, tempo $90): ends after 107 updates
+AQ song 12 ($5457, tempo $90): ends after 235 updates
+AQ song 13 ($54F8, tempo $90): ends after 121 updates
+AQ song 14 ($5539, tempo $90): ends after 169 updates
+AQ song 15 ($562E, tempo $90): loops: first repeat at update 1, period 2048

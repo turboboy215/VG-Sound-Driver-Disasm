@@ -1,0 +1,7 @@
+bank $00 $3000-$3FDC: 4061 bytes, 0 differ
+bank $1D $4000-$7FFF: 16384 bytes, 0 differ
+bank $1E $4000-$7FFF: 16384 bytes, 0 differ
+bank $1F $4000-$7FFF: 16384 bytes, 0 differ
+bank $20 $4000-$5D55: 7510 bytes, 0 differ
+driver and data: 60723 bytes compared, 0 differ
+music event files: 48 files, 135405 decompressed bytes, 0 differ

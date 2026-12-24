@@ -1,0 +1,14 @@
+all_commands           plain   12840 writes  same
+all_commands           env     14297 writes  same
+all_commands           sfx     16104 writes  same
+ends                   plain      51 writes  same
+ends                   env        69 writes  same
+ends                   sfx      3089 writes  same
+ends_noise_mode        plain     243 writes  same
+ends_noise_mode        env       570 writes  same
+ends_noise_mode        sfx      3122 writes  same
+wait_zero_and_tempos   plain      57 writes  same
+wait_zero_and_tempos   env        62 writes  same
+wait_zero_and_tempos   sfx      5257 writes  same
+offset0                plain     516 writes  same
+synthetic: 56277 writes, 0 runs differ

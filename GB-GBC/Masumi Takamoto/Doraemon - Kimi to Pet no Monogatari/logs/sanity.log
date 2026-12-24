@@ -1,0 +1,6 @@
+notes without the trigger bit                           47 of 47 songs, 72 of 72 sound effects differ
+envelope time = value x velocity (no 8-bit shifts)       0 of 47 songs, 56 of 72 sound effects differ
+pulse snd_end does not end SoundUpdate                   5 of 47 songs,  0 of 72 sound effects differ
+two ticks when the tempo counter passes 150 twice        1 of 47 songs,  0 of 72 sound effects differ
+pulse 2 envelope also runs between reads                47 of 47 songs, 72 of 72 sound effects differ
+wave channel keeps its command table after next_block   11 of 47 songs,  0 of 72 sound effects differ

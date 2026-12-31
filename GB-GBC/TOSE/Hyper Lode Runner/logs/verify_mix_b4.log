@@ -1,0 +1,11 @@
+MAR: 40 scenarios x 3000 steps, 489380 writes, 0 differ
+ELI: 40 scenarios x 3000 steps, 490759 writes, 0 differ
+TOP: 40 scenarios x 3000 steps, 623039 writes, 0 differ
+MAR: forced wave reloads, 49 sounds, 86882 writes, 0 sounds differ
+ELI: forced wave reloads, 49 sounds, 87807 writes, 0 sounds differ
+TOP: forced wave reloads, 40 sounds, 70096 writes, 0 sounds differ
+MAR: sounds with repeated calls [174], 12028 writes, 0 sounds differ
+ELI: sounds with repeated calls [174], 12028 writes, 0 sounds differ
+TOP: sounds with repeated calls [87, 123, 124, 125], 34638 writes, 0 sounds differ
+MAR: busy flags, 600 updates, 3034 writes, 0 differ; 0 writes in the blocked updates
+ELI: busy flags, 600 updates, 2924 writes, 0 differ; 0 writes in the blocked updates

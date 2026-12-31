@@ -1,0 +1,6 @@
+SANITY TOP: TOP: $AC plays its part once whatever n is: 3 sounds differ (test "calls")
+SANITY TOP: TOP: SoundPlay does not clear the call counter: 10 of 12 scenarios differ
+SANITY ELI: ELI: the echo does not shorten the note: 11 of 12 scenarios differ
+SANITY MAR: MAR: wave reload at a note keeps the period: 47 sounds differ (test "poke")
+SANITY MAR: MAR without ClearLength: 12 of 12 scenarios differ
+SANITY TOP: TOP: unused channels stay in NR51: 10 of 12 scenarios differ

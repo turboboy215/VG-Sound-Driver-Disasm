@@ -1,9 +1,9 @@
-"""Regenerate, build and compare all thirteen games, then run the emulator checks.
+"""Regenerate, build and compare all sixteen games, then run the emulator checks.
 python tools/run_all.py [quick]      (from the folder with the ROMs; quick = no emulator checks)"""
 import sys, os, subprocess
 here = os.path.dirname(os.path.abspath(__file__))
 games = ['HLR', 'YC', 'CS4', 'KBB']
-new = ['LRK', 'BRM', 'STK', 'GMR', 'DWM', 'HKB', 'LK2', 'MGS', 'GBH']
+new = ['LRK', 'BRM', 'STK', 'GMR', 'DWM', 'HKB', 'LK2', 'MGS', 'GBH', 'MAR', 'ELI', 'TOP']
 os.makedirs('logs', exist_ok=True)
 def run(args, log):
     r = subprocess.run([sys.executable] + args, capture_output=True, text=True)
@@ -27,3 +27,10 @@ if 'quick' not in sys.argv:
         run([os.path.join(here, 'verify_emu.py'), g, '3000'], 'verify_all_v4.log')
         run([os.path.join(here, 'verify_emu.py'), g, 'mix', '40', '3000'], 'verify_mix_v4.log')
     run([os.path.join(here, 'sanity_check.py'), 'v4'], 'sanity_v4.log')
+    for x in ('b3', 'b4'):
+        run([os.path.join(here, 'sanity_check.py'), x], 'sanity_v4.log')
+    for g in ('MAR', 'ELI'):
+        run([os.path.join(here, 'verify_emu.py'), g, 'busy'], 'verify_mix_v4.log')
+    for g in ('MAR', 'ELI', 'TOP'):
+        for t in ('poke', 'calls'):
+            run([os.path.join(here, 'verify_emu.py'), g, t], 'verify_mix_v4.log')

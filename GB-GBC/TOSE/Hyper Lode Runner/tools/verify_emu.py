@@ -2,6 +2,9 @@
 
 python tools/verify_emu.py GAME              every sound alone, 1500 updates each
 python tools/verify_emu.py GAME mix N STEPS  N random scenarios
+python tools/verify_emu.py GAME calls        MAR, ELI, TOP: the sounds with repeated calls
+python tools/verify_emu.py GAME poke         MAR, ELI, TOP: forced wave reloads
+python tools/verify_emu.py GAME busy         MAR, ELI: SoundUpdate does nothing while a busy flag is set
 """
 import sys, os, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -121,7 +124,8 @@ def branch_counts(game):
         for i, (s_, c_, p) in enumerate(h):
             j = ptrs.index(p)
             lim = ptrs[j + 1] if j + 1 < len(ptrs) else 0x8000
-            st, tb, end = F.analyze4(rom, bank, p, lim, CFG4.get(game, {}).get('base', game) == 'GMR')
+            st, tb, end = F.analyze4(rom, bank, p, lim, CFG4.get(game, {}).get('base', game) == 'GMR',
+                                      calls=game in F.CALLGAMES)
             ns = [len(v) for k, v in tb.items() if st.get(k - 1) == (0xA9, 0xFE)]
             out[(bank, first + i)] = min(ns) if ns else 1
     return out
@@ -148,7 +152,7 @@ def all_sounds(game, steps=1500):
     return bad
 
 
-SYNCGAMES = ('LRK', 'GMR', 'HKB', 'LK2', 'DWM', 'MGS')
+SYNCGAMES = ('LRK', 'GMR', 'HKB', 'LK2', 'DWM', 'MGS', 'MAR', 'ELI', 'TOP')
 
 
 def mix(game, nscen, steps, seed=1):
@@ -200,9 +204,95 @@ def mix(game, nscen, steps, seed=1):
     return bad
 
 
+def calls(game):
+    """version 4a, 4t: every sound with a call_part of 2 or more passes, 3000 updates"""
+    rom = F.load(game)
+    tot = bad = 0
+    ids = []
+    for first, tab, bank in F.BANKTABLES[game]:
+        h, _ = F.headers(rom, bank, tab)
+        ptrs = sorted({p for s, c, p in h})
+        for i, (s_, c_, p_) in enumerate(h):
+            j = ptrs.index(p_)
+            lim = ptrs[j + 1] if j + 1 < len(ptrs) else 0x8000
+            st, tb, end = F.analyze4(rom, bank, p_, lim, calls=True)
+            if any(c == 0xAC and x != 1 for c, x in st.values()):
+                ids.append(first + i)
+                p = Pair(game, bank)
+                p.call([('init', 0)])
+                p.call([('play', first + i), ('update', 0)])
+                for k in range(3000):
+                    p.call([('update', 0)])
+                tot += len(p.e.log)
+                bad += bool(compare(p.e.log, p.m.log, ''))
+                p.e.stop()
+    print(f'{game}: sounds with repeated calls {ids}, {tot} writes, {bad} sounds differ')
+    return bad
+
+
+def busy(game):
+    """MAR, ELI: set wSoundBusy / wInUpdate by hand during a song; compare, and count the writes of the blocked updates"""
+    p = Pair(game, F.GAMES[game]['data_banks'][0][0])
+    p.call([('init', 0)])
+    p.call([('play4', 8), ('update', 0)])
+    blocked = 0
+    for k in range(600):
+        for a in (0xC79A, 0xC79B):
+            v = int(k % 7 == (3 if a == 0xC79A else 5))
+            p.e.setmem(a, v)
+            p.m.m[a] = v
+        n = len(p.e.log)
+        p.call([('update', 0)])
+        if k % 7 in (3, 5):
+            blocked += len(p.e.log) - n
+    r = compare(p.e.log, p.m.log, 'busy')
+    print(r or f'{game}: busy flags, 600 updates, {len(p.e.log)} writes, 0 differ; {blocked} writes in the blocked updates')
+    p.e.stop()
+
+
+def poke(game):
+    """version 4a, 4t: hardly any sound makes the driver reload a wave (in MAR and ELI none), so change
+    wWaveLoaded and wWaveReload by hand:
+    every sound on the wave channel, 600 updates, the variables changed every 40 updates"""
+    rom = F.load(game)
+    tot = bad = n = 0
+    for first, tab, bank in F.BANKTABLES[game]:
+        h, _ = F.headers(rom, bank, tab)
+        for i, (s_, c_, p_) in enumerate(h):
+            if c_ & 3 != 2:
+                continue
+            p = Pair(game, bank)
+            p.call([('init', 0)])
+            p.call([('play', first + i), ('update', 0)])
+            for k in range(600):
+                if k % 40 == 20:
+                    for v, x in (('wloaded', 0x3F),) + ((('reload', 0xFF),) if k % 80 == 20 else ()):
+                        p.e.setmem(p.m.G[v], x)
+                        p.m.m[p.m.G[v]] = x
+                p.call([('update', 0)])
+            r = compare(p.e.log, p.m.log, f'sound {first + i}')
+            tot += len(p.e.log)
+            n += 1
+            if r:
+                bad += 1
+                if '-v' in sys.argv:
+                    print(r)
+            p.e.stop()
+    print(f'{game}: forced wave reloads, {n} sounds, {tot} writes, {bad} sounds differ')
+    return bad
+
+
 if __name__ == '__main__':
     g = sys.argv[1]
-    if len(sys.argv) > 2 and sys.argv[2] == 'mix':
+    if len(sys.argv) > 2 and sys.argv[2] == 'calls':
+        calls(g)
+        sys.exit()
+    if len(sys.argv) > 2 and sys.argv[2] == 'poke':
+        poke(g)
+        sys.exit()
+    if len(sys.argv) > 2 and sys.argv[2] == 'busy':
+        busy(g)
+    elif len(sys.argv) > 2 and sys.argv[2] == 'mix':
         mix(g, int(sys.argv[3]), int(sys.argv[4]))
     else:
         all_sounds(g, int(sys.argv[2]) if len(sys.argv) > 2 else 1500)

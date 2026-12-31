@@ -103,7 +103,31 @@ GAMES = {
         data_banks=[(0x1D, 0x4001, None), (0x1E, 0x4001, None)],
         ram=0xDD00, hram=0xFFD8,
     ),
+    'MAR': dict(
+        rom="Marie no Atelier GB (J) [C][!].gbc", title="Marie no Atelier GB",
+        version='4a', slot_size=32, step16=True,
+        code=(0x1E93, 0x2CC2),           # starts with the PCM player
+        data_banks=[(0x14, 0x4001, None)],
+        ram=0xC680, hram=0xFFD8,
+    ),
+    'ELI': dict(
+        rom="Elie no Atelier GB (J) [C][!].gbc", title="Elie no Atelier GB",
+        version='4a', slot_size=32, step16=True,
+        code=(0x1E93, 0x2CC2),
+        data_banks=[(0x14, 0x4001, None)],
+        ram=0xC680, hram=0xFFD8,
+    ),
+    'TOP': dict(
+        rom="Tales of Phantasia - Narikiri Dungeon (J) [C][!].gbc", title="Tales of Phantasia: Narikiri Dungeon",
+        version='4t', slot_size=32, step16=True,
+        code=(0x1652, 0x23BB),
+        data_banks=[(0x0F, 0x4001, None)],
+        ram=0xDE80, hram=0xFFD8,
+    ),
 }
+
+# games whose streams have $AC / $AD (call a part of the stream)
+CALLGAMES = ('MAR', 'ELI', 'TOP')
 
 # id ranges of the banked sound tables (version 4): (first id, table, bank)
 BANKTABLES = {
@@ -118,7 +142,12 @@ BANKTABLES = {
     'GBH': [(0, 0x4001, 0x10), (20, 0x4001, 0x11), (40, 0x4001, 0x12), (64, 0x4001, 0x13), (88, 0x4001, 0x14),
             (104, 0x4001, 0x15), (124, 0x4001, 0x16), (215, 0x68AB, 0x14)],
     'DWM': [(0x00, 0x4001, 0x1C), (0x21, 0x4001, 0x1D), (0x37, 0x4001, 0x1E)],
+    'MAR': [(0, 0x4001, 0x14), (28, 0x4001, 0x15), (49, 0x4001, 0x16), (71, 0x4001, 0x17), (92, 0x4001, 0x18),
+            (114, 0x4001, 0x19), (135, 0x4001, 0x1A), (158, 0x4001, 0x1B)],
+    'TOP': [(0, 0x4001, 0x0F), (34, 0x4001, 0x10), (68, 0x4001, 0x11), (84, 0x4001, 0x12), (162, 0x4001, 0x13),
+            (182, 0x4001, 0x14), (198, 0x4001, 0x15)],
 }
+BANKTABLES['ELI'] = BANKTABLES['MAR']
 
 
 def load(game, folder='.'):
@@ -169,7 +198,7 @@ def stream_events(rom, bank, ptr, limit=0x8000, stops=()):
 
 
 # ---------------------------------------------------------------- version 4 streams
-def analyze4(rom, bank, ptr, limit, gmr=False, maxvar=32):
+def analyze4(rom, bank, ptr, limit, gmr=False, maxvar=32, calls=False):
     """Reachability of a version 4 stream.
 
     Returns (steps, tables, end):
@@ -178,6 +207,8 @@ def analyze4(rom, bank, ptr, limit, gmr=False, maxvar=32):
       end    : address after the last byte that belongs to the stream
     The branch variable is followed as a set of values (it starts at 0); $A9 $FE tables
     (game variable) run from after the command up to the first target they name.
+    calls=True (MAR, ELI, TOP): $AC n + word plays the part at byte offset 'word' n times ($AD ends it);
+    the word is recorded in tables as a one-entry table {step: [target step]}.
     """
     nmax = (limit - ptr) // 2
 
@@ -190,6 +221,8 @@ def analyze4(rom, bank, ptr, limit, gmr=False, maxvar=32):
         return rd(rom, bank, a) | (rd(rom, bank, a + 1) << 8)
 
     # marks: index -> steps after FD (found linearly, refined below)
+    callers = {}           # step of an $AC event -> target step
+    rets = {}              # step of an $AD event -> branch values there
     states = {}            # step -> frozenset of var values (None = unknown/any)
     work = [(2, frozenset([0]))]
     steps = {}
@@ -265,8 +298,21 @@ def analyze4(rom, bank, ptr, limit, gmr=False, maxvar=32):
             else:
                 work.append((nxt, frozenset([x])))
             continue
-        if c == 0xA7 or c < 0xA0:
-            work.append((nxt, new))
+        if calls and c == 0xAC:
+            t = word(nxt) >> 1
+            tables[nxt] = [t]
+            if st not in callers:
+                callers[st] = t
+                for vs2 in rets.values():     # (any part may end at any $AD: over-approximation)
+                    if x:
+                        work.append((nxt + 1, vs2))
+            work.append((t, new))
+            continue
+        if calls and c == 0xAD:
+            rets[st] = new
+            for s2 in callers:
+                if steps[s2][1]:              # n = 0 never ends
+                    work.append((s2 + 2, new))
             continue
         work.append((nxt, new))
     used = set(steps)

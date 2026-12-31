@@ -90,8 +90,21 @@ DRV['GBH'] = dict(entries=[0x2D51, 0x2DCC, 0x2DD8, 0x2DF3, 0x2E0C, 0x2E28, 0x2E2
                           (0x3A09, 0x3B09, 'WaveTable', 'db', 16), (0x3B09, 0x3B0B, 'EnvTables', 'dw', 1),
                           (0x3B0B, 0x3BFB, 'EnvTable', 'db', 16), (0x3BFB, 0x3C25, 'BankTable', 'bt5', 5),
                           (0x3C25, 0x3E41, 'SoundList', 'db', 4)])
-VERSION = {'HLR': 1, 'YC': 2, 'CS4': '2b', 'KBB': 3, 'LRK': '3b', 'BRM': 4, 'STK': '4s', 'GMR': '4g', 'HKB': '4h', 'LK2': '4r', 'DWM': '3d', 'MGS': '4m', 'GBH': 5}
-DERIVE = {'CS4': 'YC', 'KBB': 'YC', 'LRK': 'KBB', 'STK': 'BRM', 'GMR': 'BRM', 'HKB': 'BRM', 'LK2': 'HKB', 'DWM': 'LRK', 'MGS': 'LK2'}
+DRV['MAR'] = dict(entries=[0x1E93, 0x1F26, 0x1F27, 0x1F63, 0x1F6E, 0x1FD4, 0x1FF0, 0x2099], code=(0x1E93, 0x2CC2),
+                  tables=[(0x253A, 0x254A, 'NoiseTable', 'db', 16), (0x27F5, 0x2825, 'PeriodTable', 'dw', 12),
+                          (0x2825, 0x2925, 'VolTable', 'db', 16), (0x2925, 0x2A15, 'VibTable', 'db', 16),
+                          (0x2AAC, 0x2AAE, 'WaveTables', 'dw', 1), (0x2AAE, 0x2BAE, 'WaveTable', 'db', 16),
+                          (0x2BAE, 0x2BB0, 'EnvTables', 'dw', 1), (0x2BB0, 0x2CA0, 'EnvTable0', 'db', 16),
+                          (0x2CA0, 0x2CC1, 'BankTable', 'bt', 4), (0x2CC1, 0x2CC2, 'BankTable2', 'bt', 4)])
+DRV['ELI'] = DRV['MAR']
+DRV['TOP'] = dict(entries=[0x1652, 0x1688, 0x1693, 0x16F9, 0x170D, 0x17AA], code=(0x1652, 0x23BB),
+                  tables=[(0x1C38, 0x1C48, 'NoiseTable', 'db', 16), (0x1EF3, 0x1F23, 'PeriodTable', 'dw', 12),
+                          (0x1F23, 0x2023, 'VolTable', 'db', 16), (0x2023, 0x2113, 'VibTable', 'db', 16),
+                          (0x21AA, 0x21C7, 'BankTable', 'bt', 4), (0x21C7, 0x21C9, 'WaveTables', 'dw', 1),
+                          (0x21C9, 0x22C9, 'WaveTable', 'db', 16), (0x22C9, 0x22CB, 'EnvTables', 'dw', 1),
+                          (0x22CB, 0x23BB, 'EnvTable0', 'db', 16)])
+VERSION = {'HLR': 1, 'YC': 2, 'CS4': '2b', 'KBB': 3, 'LRK': '3b', 'BRM': 4, 'STK': '4s', 'GMR': '4g', 'HKB': '4h', 'LK2': '4r', 'DWM': '3d', 'MGS': '4m', 'GBH': 5, 'MAR': '4a', 'ELI': '4a', 'TOP': '4t'}
+DERIVE = {'CS4': 'YC', 'KBB': 'YC', 'LRK': 'KBB', 'STK': 'BRM', 'GMR': 'BRM', 'HKB': 'BRM', 'LK2': 'HKB', 'DWM': 'LRK', 'MGS': 'LK2', 'MAR': 'MGS', 'ELI': 'MAR', 'TOP': 'MAR'}
 DRVBANK = {'LRK': 0x18}
 
 
@@ -513,6 +526,8 @@ class DataGen4:
     def __init__(self, game, rom, bank, tab, prefix):
         self.g, self.rom, self.bank, self.tab, self.prefix = game, rom, bank, tab, prefix
         self.gmr = game == 'GMR'
+        self.calls = game in F.CALLGAMES
+        self.ext = self.calls or game == 'MGS'      # echo, more $A9 commands
         self.ss = N.LAYOUT4[game]['size']
 
     def build(self):
@@ -527,7 +542,7 @@ class DataGen4:
         self.an = {}
         for j, p in enumerate(order):
             lim = order[j + 1] if j + 1 < len(order) else 0x8000
-            steps, tables, end = F.analyze4(rom, bank, p, lim, self.gmr)
+            steps, tables, end = F.analyze4(rom, bank, p, lim, self.gmr, calls=self.calls)
             if j + 1 == len(order):
                 if (end - p) % 2 and F.rd(rom, bank, end) == 0xFF:
                     end += 1             # second byte of the final $FF
@@ -565,6 +580,7 @@ class DataGen4:
         noise = chans == {3}
         tabpos = {}
         targets = set()
+        incall = {t for t in tables if self.calls and steps.get(t - 1, (0,))[0] == 0xAC}
         for t, ents in tables.items():
             for k, w in enumerate(ents):
                 tabpos[t + k] = w
@@ -577,12 +593,20 @@ class DataGen4:
             a = p + st * 2
             if st in targets:
                 out.append(f'.s{st}')
+            if st in incall:                 # the word of a call_part, already written
+                continue
             if st in tabpos:
                 w = tabpos[st]
                 ok = w in steps or w in tabpos
                 out.append(f'    branch_to .s{w}' if (2 <= w < nsteps) else f'    branch_step {w}')
                 continue
             c, x = F.rd(rom, bank, a), F.rd(rom, bank, a + 1)
+            if st + 1 in incall:
+                w = tabpos[st + 1]
+                if F.rdw(rom, bank, a + 2) & 1 or not 2 <= w < nsteps:
+                    raise SystemExit(f'{self.g}: odd or bad call at {a:04X}')
+                out.append(f'    call_part {x}, .s{w}')
+                continue
             t = self.event(c, x, wave, noise)
             if st not in steps:
                 t = f'{t:<28}; not reached'
@@ -637,13 +661,15 @@ class DataGen4:
             if k == 8:
                 return f'env_table {x}'
             if k == 9:
-                if self.g == 'MGS':
+                if self.ext:
                     if x in (0xF2, 0xF3):
                         return 'branch_game_inc' if x == 0xF2 else 'branch_game_dec'
                     if x >= 0x80 and x not in (0xF0, 0xF1, 0xFE, 0xFF):
                         return f'branch_game_set {x - 0x80}'
                 return {0xF0: 'branch_inc', 0xF1: 'branch_dec', 0xFE: 'branch_game', 0xFF: 'branch_jump'}.get(x, f'branch_set {x}')
-            if k == 0xA and self.g == 'MGS':
+            if k == 0xD and self.calls:
+                return 'part_ret' if x == 0 else f'part_ret ${x:02X}'
+            if k == 0xA and self.ext:
                 return f'echo {x >> 4}, {x & 15}' if x & 0xF0 else ('echo_off' if x == 0 else f'echo_off_x ${x:02X}')
             if k == 0xE:
                 return f'alt_table ${x:02X}'
@@ -884,6 +910,53 @@ class DataGen5:
         return f'cmd_x ${c:02X}, ${x:02X}'
 
 
+# the game's own tables: (label, bank, first, end, kind, comment)
+GAMETABS = {
+    'MAR': [('SongList', 0x02, 0x43C8, 0x445C, 'list', 'number -> first sound id, sounds to start; songs and sound effects (code at $4378, $435B)'),
+            ('VoiceTable', 0x02, 0x44A1, 0x4501, 'voice', 'voice number -> address, bank (code at $445C calls PlayPCM)')],
+    'TOP': [('SongList', 0x05, 0x447C, 0x44F1, 'song3', 'song number - 1 -> first sound id, first id of the silence group, sounds to start - 1 (code at $4393)'),
+            ('EffectList', 0x05, 0x44F1, 0x4575, 'pair0', 'sound effect number - 1 -> sound id, sounds to start - 1 (code at $440C)')],
+}
+GAMETABS['ELI'] = GAMETABS['MAR']
+
+
+def voices(rom, bank, lo, hi):
+    """[(bank, address, last bank, last address)] of the PCM samples: a sample ends at a byte with low nibble 0"""
+    out = []
+    for a in range(lo, hi, 3):
+        p, b = F.rdw(rom, bank, a), F.rd(rom, bank, a + 2)
+        s = (b, p)
+        while F.rd(rom, b, p) & 15:
+            p += 1
+            if p == 0x8000:
+                b, p = b + 1, 0x4001
+        out.append(s + (b, p))
+    return out
+
+
+def game_tables(game, rom, out, ends):
+    for name, bank, lo, hi, kind, com in GAMETABS.get(game, []):
+        out += ['', f'SECTION "{game} {name}", ROMX[${lo:04X}], BANK[${bank:02X}]', f'{name}:  ; {com}']
+        ends.append((bank, lo, hi))
+        if kind == 'voice':
+            vs = voices(rom, bank, lo, hi)
+            for i, v in enumerate(vs):
+                out.append(f'    dw Voice{i:02d}\n    db BANK(Voice{i:02d})')
+            for i, (b, p, b2, p2) in sorted(enumerate(vs), key=lambda x: x[1]):
+                if b2 != b:
+                    raise SystemExit(f'{game}: voice {i} crosses a bank')
+                n = p2 - p + 1
+                out += ['', f'SECTION "{game} voice {i}", ROMX[${p:04X}], BANK[${b:02X}]',
+                        f'Voice{i:02d}:  ; {2 * n - 1} levels, high nibble first; the last byte has low nibble 0',
+                        f'    INCBIN "../{F.GAMES[game]["rom"]}", ${b * 0x4000 + p - 0x4000:X}, {n}']
+                ends.append((b, p, p2 + 1))
+            continue
+        w = 3 if kind == 'song3' else 2
+        first = 0 if kind == 'list' else 1
+        for i, a in enumerate(range(lo, hi, w)):
+            out.append('    db ' + ', '.join(str(F.rd(rom, bank, a + k)) for k in range(w)) + f'  ; {i + first}')
+
+
 def data_banks(game):
     if game in F.BANKTABLES:
         seen = []
@@ -930,13 +1003,16 @@ def main():
         out.append('')
         e = dg.emit(out)
         ends.append((bank, tab, e))
+    nd = len(ends)
+    game_tables(game, rom, out, ends)
     open(outp, 'w', newline='\n').write('\n'.join(out) + '\n')
     inc = os.path.join(os.path.dirname(outp), f'{game}_ram.inc')
     open(inc, 'w', newline='\n').write(N.game_ram_include(game, VERSION[game], cfg['title']))
     with open(os.path.join(os.path.dirname(outp), f'{game}.ranges'), 'w') as f:
-        for b, t, e in ends:
+        for k, (b, t, e) in enumerate(ends):
             f.write(f'{b:02X} {t:04X} {e:04X}\n')
-            print(f'{game}: bank {b:02X} data ${t:04X}-${e - 1:04X}')
+            if k < nd:
+                print(f'{game}: bank {b:02X} data ${t:04X}-${e - 1:04X}')
 
 
 if __name__ == '__main__':

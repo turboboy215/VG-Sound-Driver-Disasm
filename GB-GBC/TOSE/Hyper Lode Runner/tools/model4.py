@@ -16,6 +16,7 @@ GMR_FIELDS = dict(steplo=0, chan=1, ptrlo=2, ptrhi=3, bank=4, speed=5, acc=6, vo
                   slcnt=17, frlo=18, frhi=19, pan=21, vibdl=22, vibcnt=23, envtab=24, loops=25, stephi=37)
 
 MGS_FIELDS = dict(BRM_FIELDS, echov=21, echoc=26, echo=27)
+ATL_FIELDS = dict(MGS_FIELDS, callcnt=28, retlo=29, rethi=30)
 DWM_FIELDS = dict(steplo=0, chan=1, ptrlo=2, ptrhi=3, bank=4, speed=5, acc=6, vol=7, dur=8, sweep=9,
                   unk=10, branch=11, loop1=10, loop2=11, envsh=12, envlen=13, envpos=14, slrate=15, slper=16,
                   slcnt=17, frlo=18, frhi=19, marklo=20, pan=21, vibdl=22, vibcnt=23, envtab=24, stephi=25)
@@ -50,6 +51,18 @@ CFG4 = {
                 loopmode='up', vibmode=15, acc_start=True, af_acc=True, a1_nr30_first=False,
                 reload='end', sync_ofs=6, wavecopy_c=True, nr51_claimed=True, clearlen=True,
                 id16=0xDD08, echo=True, a9ext=True, endflag=0xC0D7),
+    'MAR': dict(base='BRM', slots=0xC680, size=32, work=0xFFD8, F=ATL_FIELDS, loops=0xC740,
+                g1=0xC788, g2=0xC792,
+                waveptr=0x2AAC, envptr=0x2BAE, period=0x27F5, vol=0x2825, vib=0x2925, noise=0x253A,
+                loopmode='up', vibmode=15, acc_start=True, af_acc=True, a1_nr30_first=False,
+                reload='end', sync_ofs=6, wavecopy_c=True, nr51_claimed=True, clearlen=True,
+                echo=True, a9ext=True, calls=True, busy=0xC79A),
+    'TOP': dict(base='BRM', slots=0xDE80, size=32, work=0xFFD8, F=ATL_FIELDS, loops=0xDF40,
+                g1=0xDF88, g2=0xDF92,
+                waveptr=0x21C7, envptr=0x22C9, period=0x1EF3, vol=0x1F23, vib=0x2023, noise=0x1C38,
+                loopmode='up', vibmode=15, acc_start=True, af_acc=True, a1_nr30_first=False,
+                reload='end', sync_ofs=6, wavecopy_c=True, nr51_claimed=True, clearlen=True,
+                echo=True, a9ext=True, calls=True),
     'DWM': dict(base='DWM', slots=0xDD80, size=26, work=0xFFE4, F=DWM_FIELDS, loops=None,
                 g1=0xDE1C, g2=0xDE26,
                 wave=0x316E, envptr=0x326E, period=0x3A53, vol=0x3A83, vib=0x3B83, noise=0x37C5,
@@ -61,6 +74,8 @@ CFG4 = {
                 loopmode='down', vibmode=8, acc_start=False, af_acc=False, a1_nr30_first=True,
                 reload='note', sync_ofs=5, wavecopy_c=False),
 }
+
+CFG4['ELI'] = dict(CFG4['MAR'])
 
 
 class Claimed(Exception):
@@ -249,6 +264,9 @@ class Model4:
             self.m[base + 25] = 0
             if self.c.get('echo'):           # MGS: echo off
                 self.m[base + 26] = self.m[base + 27] = self.m[base + 21] = 0
+            if self.c.get('calls') and not self.c.get('call_keep'):   # MAR, ELI, TOP: no call running
+                for o in (28, 29, 30, 31):
+                    self.m[base + o] = 0
         self.mapped = saved
         if id16:
             n = (a + 1) & 0xFFFF
@@ -258,6 +276,9 @@ class Model4:
         return (a + 1) & 255
 
     def update(self, a=0):
+        b = self.c.get('busy')
+        if b and (self.m[b] or self.m[b + 1]):   # MAR, ELI: SoundPlay or SoundUpdate is running
+            return
         saved = self.mapped
         first = self.g('firstslot')
         self.sg('slotidx', first)
@@ -395,10 +416,16 @@ class Model4:
         self.sw('echov', (self.w('echov') & 15) | (v & 0xF0))
         self.sw('vol', (v & 15) | c)
 
+    def wave_table(self):
+        if 'waveptr' not in self.c:
+            return self.c['wave']
+        p = self.c['waveptr'] + (self.w('envtab') >> 4) * 2      # MAR, ELI, TOP: $A8 high nibble
+        return self.tb(p) | (self.tb(p + 1) << 8)
+
     def copy_wave(self, n):
         ofs = self.swap(n)
         for i in range(16):
-            self.wr(0xFF30 + i, self.tb(self.c['wave'] + ofs + i))
+            self.wr(0xFF30 + i, self.tb(self.wave_table() + ofs + i))
 
     def reload_end(self):             # BRM: after a sound effect on the wave channel ended
         if not self.g('reload'):
@@ -660,6 +687,21 @@ class Model4:
                 self.sw('echov', 0)
                 self.sw('echo', 0)
             return False
+        if k == 0xC and cf.get('calls'):           # play the part at a byte offset x times
+            n = self.w('callcnt')
+            if n == 1 or (n and self.c.get('call_once')):
+                self.sw('callcnt', 0)
+                self.setstep(self.stepno() + 1)    # skip the word
+                return False
+            self.sw('callcnt', x if n == 0 else n - 1)
+            r = (self.stepno() - 1) & 0xFFFF
+            self.sw('retlo', r)
+            self.sw('rethi', r >> 8)
+            self.setstep((self.rb(nxt) | (self.rb(nxt + 1) << 8)) >> 1)
+            return False
+        if k == 0xD and cf.get('calls'):           # end of the part: back to the $AC event
+            self.setstep(self.w('retlo') | (self.w('rethi') << 8))
+            return False
         if k == 0xE:
             self.sw('speed', (self.w('speed') & 0xEF) | (x & 0x10))
             return False
@@ -701,7 +743,7 @@ class Model4:
                 self.wr(0xFF1A, 0)
                 self.copy_wave(self.w('sweep'))
                 if self.c.get('clobber', True):
-                    end = self.c['wave'] + self.swap(self.w('sweep')) + 16   # hl after the copy (bug)
+                    end = self.wave_table() + self.swap(self.w('sweep')) + 16   # hl after the copy (bug)
                     l, h = end & 255, (end >> 8) & 255
             self.wr(0xFF1A, 0x80)
         self.guarded(self.write_volume)
@@ -829,7 +871,7 @@ class Model4:
             self.wr(0xFF1C, a & 0x60)
             return
         e = self.w('envsh') | e
-        ptr = self.c['envptr'] + ((self.w('envtab') << 1) & 255)
+        ptr = self.c['envptr'] + (((self.w('envtab') & (15 if 'waveptr' in self.c else 255)) << 1) & 255)
         base = self.tb(ptr) | (self.tb(ptr + 1) << 8)
         h = self.tb((base - 0x10 + e) & 0xFFFF)
         e = ((h & 0xF0) | self.swap(self.w('vol'))) & 255

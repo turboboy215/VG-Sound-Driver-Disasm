@@ -165,6 +165,13 @@ CASES_B3 = [cfg4('HKB', 'HKB without ClearLength (NRx1 not rewritten after a tri
             cfg4('MGS', 'MGS: the echo does not shorten the note', echo_noshort=True),
             case_gbh_tempo, case_gbh_apu, case_gbh_fade]
 
+CASES_B4 = [cfg4('TOP', 'TOP: $AC plays its part once whatever n is', call_once=True, only='calls'),
+            cfg4('TOP', 'TOP: SoundPlay does not clear the call counter', call_keep=True),
+            cfg4('ELI', 'ELI: the echo does not shorten the note', echo_noshort=True),
+            cfg4('MAR', 'MAR: wave reload at a note keeps the period', clobber=False, only='poke'),
+            cfg4('MAR', 'MAR without ClearLength', clearlen=False),
+            cfg4('TOP', 'TOP: unused channels stay in NR51', nr51_claimed=False)]
+
 CASES = [case_yc_claim, case_kbb_a0, case_kbb_speed, case_kbb_nr32, case_cs4_init, case_hlr_nr51,
          lambda: case_no_clamp('YC')]
 
@@ -178,10 +185,12 @@ def run(case, steps=600):
         save = dict(CFG4[game])
         CFG4[game].update(over['__cfg4__'])
         try:
-            bad = V.mix(game, 12, 3000)
+            bad = getattr(V, CFG4[game]['only'])(game) if 'only' in CFG4[game] else V.mix(game, 12, 3000)
         finally:
             CFG4[game].clear(); CFG4[game].update(save)
-        print(f'SANITY {game}: {doc}: {bad} of 12 scenarios differ')
+        only = over['__cfg4__'].get('only')
+        what = f'{bad} sounds differ (test "{only}")' if only else f'{bad} of 12 scenarios differ'
+        print(f'SANITY {game}: {doc}: {what}')
         return
     cls = over.pop('__cls__', Model)
     for k, v in over.items():
@@ -205,6 +214,9 @@ if __name__ == '__main__':
         sys.argv.pop(1)
     elif sys.argv[1:2] == ['b3']:
         CASES = CASES_B3
+        sys.argv.pop(1)
+    elif sys.argv[1:2] == ['b4']:
+        CASES = CASES_B4
         sys.argv.pop(1)
     sel = [int(x) for x in sys.argv[1:]] or range(len(CASES))
     for i in sel:

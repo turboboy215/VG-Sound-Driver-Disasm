@@ -1,0 +1,75 @@
+# Marie no Atelier GB / Elie no Atelier GB (version 4a): the PCM player and what differs from Metal Gear Solid
+1E93 PlayPCM: ; play a 4-bit sample through NR50 and return when it has ended: hl = sample, c = its bank, b = channels (NR51 bits 0-3)
+1E94 ; sound off and on: all registers cleared
+1E9A ; save the mapped bank
+1E9E ; map the sample's bank
+1EA2 ; (e is not used)
+1EA5 ; wave RAM = $FF: a constant level
+1EAC .fill
+1EB2 ; NR50 = 0, NR51 = 0
+1EB7 ; channels 0, 1, 3: volume 0 with the DAC on
+1EBF ; and a trigger
+1EC7 ; NR32 = 100 %
+1ECB ; period $7FF
+1ED3 ; DAC on (after the trigger)
+1ED7 ; NR51 = b on both sides
+1EDD .loop ; high nibble first
+1EE6 ; then the low nibble; next byte
+1EE9 ; low nibble 0: end of the sample
+1EF5 .output ; NR50 = nibble >> 1 on both sides (3 bits)
+1EFF ; sample pointer past $7FFF?
+1F03 ; (same time as the bank change, less 2 cycles)
+1F07 .nextBank ; next bank, from $4001 (the first byte of a bank is its number)
+1F10 .delay ; 6 x 7 + 4 cycles
+1F1D .end ; map the previous bank again
+1F21 ; sound off (the game has to call SoundReset)
+1F55 ; not paused, no wave reload pending, not busy
+1F56 ;
+1F5C ;
+1F5F ;
+1FA5 |wSlots + (hSpeed - hStepLo)
+1FD4 SoundPlay4B: ; the same four routines with BankTable2 (empty in these games; never called)
+1FD7 SoundPlay3B:
+1FDA SoundPlay2B:
+1FDD SoundPlayB: ;
+1FE3 ; SoundUpdate does nothing while a sound is being started
+1FE5 ;
+1FF0 SoundPlay4: ; start sounds a, a+1, a+2, a+3
+1FF3 SoundPlay3: ; start sounds a, a+1, a+2
+1FF6 SoundPlay2: ; start sounds a, a+1
+1FF9 SoundPlay: ; start sound a; the bank and table come from BankTable; returns a+1
+1FFC ; wSoundId = a
+1FFF ; SoundUpdate does nothing while a sound is being started
+2004 -
+2007 ; find the first entry whose first id is above a, take the one before it
+200A .find
+2013 .found ; save the mapped bank
+2017 ; map the entry's bank
+2020 ; a - first id
+206C ; hSweep = $FF: the wave channel takes the wave from the header
+2076 ; hEnvTable, hEchoCnt, hEcho = 0, hEchoVol = 0
+206F ; hEnvTable = 0
+2071 |hEnvTable - hUnused11
+2081 ; no call running (hCallCnt, hRetLo, hRetHi = 0)
+2091 ; a + 1
+2099 SoundUpdate: ; one frame: nothing while SoundPlay or another SoundUpdate runs
+20A8 - ; run the slots in priority order
+2247 |WaveTables ; wave table: WaveTables[hEnvTable >> 4]
+238A |WaveTables ; wave table: WaveTables[hEnvTable >> 4]
+2A27 |WaveTables ; wave table: WaveTables[hEnvTable >> 4]
+225A ; + wave * 16
+239D ; + wave * 16
+2A3A ; + wave * 16
+2420 ; $A8 x: soft envelope table (low nibble) and wave table (high nibble)
+2421 ; (split and put together again: x)
+24C3 .AC ; $AC n + word: play the part at byte offset [word] of the stream n times
+24C7 ; first pass (0): load n; later passes: - 1
+24CB ; was 1: done
+24CF ; n = 0: the counter stays 0, the part repeats for ever
+24D0 .call
+24D2 ; return to this $AC event (its step)
+24DE ; byte offset / 2 = step
+24EF .callDone ; counter = 0, skip the word
+2501 .AD ; $AD: end of the part, back to the $AC event
+2536 ; $A4, $AB: skip the argument
+2752 ; table pointer EnvTables[hEnvTable & 15]

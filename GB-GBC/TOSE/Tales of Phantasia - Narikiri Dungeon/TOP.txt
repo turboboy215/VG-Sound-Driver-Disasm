@@ -1,0 +1,6 @@
+# Tales of Phantasia: Narikiri Dungeon (version 4t): Marie no Atelier's driver without the PCM player and the busy flags
+1652 SoundReset: ; SetSync(0, 0), then SoundInit
+16F9 SoundPlay4B: ; the same four routines, meant for a second bank table; here with the same one
+1702 SoundPlayB: ; (never called)
+1719 ; wSoundId = a
+17AA SoundUpdate: ; one frame: run the slots in priority order

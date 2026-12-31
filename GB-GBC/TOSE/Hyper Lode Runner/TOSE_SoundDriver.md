@@ -1,4 +1,4 @@
-# TOSE — Sound Driver (Hyper Lode Runner, Yoshi's Cookie, Crayon Shin-chan 4, Kirby's Block Ball, Legend of the River King, Bakuchou Retrieve Master, Sanrio Timenet Kako Hen, Gurander Musashi RV, Dragon Warrior Monsters, Hello Kitty no Beads Koubou, Legend of the River King 2, Metal Gear Solid, GB Harobots)
+# TOSE — Sound Driver (Hyper Lode Runner, Yoshi's Cookie, Crayon Shin-chan 4, Kirby's Block Ball, Legend of the River King, Bakuchou Retrieve Master, Sanrio Timenet Kako Hen, Gurander Musashi RV, Dragon Warrior Monsters, Hello Kitty no Beads Koubou, Legend of the River King 2, Metal Gear Solid, Marie no Atelier GB, Elie no Atelier GB, Tales of Phantasia: Narikiri Dungeon, GB Harobots)
 
 Disassembly and documentation of the sound driver that TOSE used in these Game Boy games:
 
@@ -13,10 +13,13 @@ Disassembly and documentation of the sound driver that TOSE used in these Game B
 - *Hello Kitty no Beads Koubou (J) [C][!].gbc* (**HKB**, §12)
 - *Legend of the River King 2 (E) [C][!].gbc* (**LK2**, §12)
 - *Metal Gear Solid (E) (M5) [C][!].gbc* (**MGS**, §12)
+- *Marie no Atelier GB (J) [C][!].gbc* (**MAR**, §12.5)
+- *Elie no Atelier GB (J) [C][!].gbc* (**ELI**, §12.5)
+- *Tales of Phantasia - Narikiri Dungeon (J) [C][!].gbc* (**TOP**, §12.5)
 - *Dragon Warrior Monsters (U) [C][!].gbc* (**DWM**, §13)
 - *GB Harobots (J) [C][!].gbc* (**GBH**, §14)
 
-Sections 1–9 describe the first four games. The later games extend the same driver and are described by their differences: §10 (LRK), §11 (BRM, STK, GMR), §12 (HKB, LK2, MGS), §13 (DWM). GB Harobots (§14) has a new driver built on the same data format.
+Sections 1–9 describe the first four games. The later games extend the same driver and are described by their differences: §10 (LRK), §11 (BRM, STK, GMR), §12 (HKB, LK2, MGS, MAR, ELI, TOP), §13 (DWM). GB Harobots (§14) has a new driver built on the same data format.
 
 The first four have the same design. The driver code and its tables sit in ROM0. The sound data (a table of 4-byte headers and the streams) sits in one ROM bank. HLR is a 32 KB ROM without an MBC.
 
@@ -37,6 +40,7 @@ The four builds are three versions of the driver:
 - **Version 3b (LRK)** is KBB in a banked jump table, with a music pause, `SetSync` (speed changes at a common note boundary), 12 waves and a wave reload at notes (§10).
 - **Version 4 (BRM), 4s (STK), 4g (GMR)** add a bank per sound, numbered loop marks, branch variables with jump tables (one of them set by the game, used by STK for song variants), two envelope tables and 27 waves (§11).
 - **Version 4h (HKB), 4r (LK2)** clear the length bits after each trigger and take unused channels out of NR51; **4m (MGS)** adds 16-bit sound ids, 28-byte slots and an echo command (§12).
+- **Version 4a (MAR, ELI), 4t (TOP)** build on 4m: 8-bit ids again, 32-byte slots, calls to a part of the stream, a choice of wave tables. Marie and Elie also play PCM voices through NR50 (§12.5–§12.8).
 - **Version 3d (DWM)** is River King's driver with banked sounds and 16-bit jumps (§13).
 - **Version 5 (GBH)** is a new design: 8 slots (a music and a sound effect slot per channel), events read by address, subroutine calls, a tempo with exact remainders, and shadow registers written one frame later (§14).
 
@@ -72,6 +76,16 @@ The four builds are three versions of the driver:
 | Disassembly | `rgbds\DWM_sound.asm` | `rgbds\HKB_sound.asm` | `rgbds\LK2_sound.asm` | `rgbds\MGS_sound.asm` | `rgbds\GBH_sound.asm` |
 | Rebuild | **byte-identical**, 39,934 bytes | **byte-identical**, 62,033 bytes | **byte-identical**, 31,407 bytes | **byte-identical**, 104,118 bytes | **byte-identical**, 103,320 bytes |
 
+| | Marie no Atelier GB | Elie no Atelier GB | Tales of Phantasia: Narikiri Dungeon |
+|---|---|---|---|
+| ROM | 2 MB, MBC5, GBC | 2 MB, MBC5, GBC | 2 MB, MBC5, GBC |
+| Version | 4a | 4a | 4t |
+| Driver code and tables | `$1E93–$2CC1` | `$1E93–$2CC1` | `$1652–$23BA` |
+| Sound data | banks `$14`–`$1B` | banks `$14`–`$1B` | banks `$0F`–`$15` |
+| Sound ids | 206, and 32 PCM voices | 206, and 32 PCM voices | 228 |
+| Disassembly | `rgbds\MAR_sound.asm` | `rgbds\ELI_sound.asm` | `rgbds\TOP_sound.asm` |
+| Rebuild | **byte-identical**, 278,489 bytes | **byte-identical**, 286,774 bytes | **byte-identical**, 110,144 bytes |
+
 Each file includes `rgbds\tose_sound.inc` (registers, note names, data macros) and its own `rgbds\<game>_ram.inc` (RAM symbols). Build with RGBDS 0.9.1 (no warnings with `-Wall`); HLR links with `-t` (32 KB ROM):
 
 ```
@@ -80,9 +94,9 @@ rgblink -o YC.gb YC.o
 python tools\build.py YC          (from the folder with the ROMs: assembles, links, compares)
 ```
 
-`python tools\run_all.py` regenerates, builds and compares all thirteen, then runs the emulator checks (§15).
+`python tools\run_all.py` regenerates, builds and compares all sixteen, then runs the emulator checks (§15).
 
-The linked file contains only the driver and the sound data; everything else is filler. The driver code uses no macros. RAM fields are named (`hStepLo`, `wNR51` …) and register offsets are written as `LOW(rNRxx)`. Sound data is written with macros (§2.9).
+The linked file contains only the driver and the sound data; everything else is filler. (MAR and ELI take their PCM voices from the ROM with `INCBIN`, so their ROMs must be in the folder above `rgbds`.) The driver code uses no macros. RAM fields are named (`hStepLo`, `wNR51` …) and register offsets are written as `LOW(rNRxx)`. Sound data is written with macros (§2.9).
 
 ## Summary
 
@@ -351,7 +365,7 @@ period = `$800` − (*T*[semitone] >> octave)
 
 **Version 4** (§11.3, §11.4): `mark m`, `repeat n, m`, `goto_mark m`, `set_count m, c` (GMR), `vibrato_off4`, `env_table x`, `branch_set x`, `branch_inc`, `branch_dec`, `branch_jump`, `branch_game`, `branch_to .sN` (a table entry), `branch_step s`, `snd_end x`. Data not reached from any sound start (for every branch value) is marked `; not reached`.
 
-**Version 3d** (§13): `jump_long .label`, `loop_long n, .label`, `loop_mark2 n, x`, `jump_mark_x x`. **Version 4m** (§12.3): `echo n, f`, `echo_off`, `branch_game_inc`, `branch_game_dec`, `branch_game_set x`. **Version 5** (§14.3): `sound5 info, channel, stream`, `wave5 n`, `detune x`, `random_pitch x`, `call_sub n, .label`, `sub_ret`, `wave_poke x`, `fade n`, `tempo x`, `env_attack n`, `env_decay n`, `vib_delay n`, `vib_depth n`, `vib_rate n`; labels `.aXXXX` mark the parts called by `call_sub`.
+**Version 3d** (§13): `jump_long .label`, `loop_long n, .label`, `loop_mark2 n, x`, `jump_mark_x x`. **Version 4m** (§12.3): `echo n, f`, `echo_off`, `branch_game_inc`, `branch_game_dec`, `branch_game_set x`. **Versions 4a, 4t** (§12.6): `call_part n, .sN`, `part_ret`. **Version 5** (§14.3): `sound5 info, channel, stream`, `wave5 n`, `detune x`, `random_pitch x`, `call_sub n, .label`, `sub_ret`, `wave_poke x`, `fade n`, `tempo x`, `env_attack n`, `env_decay n`, `vib_delay n`, `vib_depth n`, `vib_rate n`; labels `.aXXXX` mark the parts called by `call_sub`.
 
 **Labels in the generated files:**
 
@@ -989,7 +1003,7 @@ The full lists are in `rgbds\<game>_ram.inc`.
 
 ---
 
-## 12. Later version 4 builds: Hello Kitty no Beads Koubou, Legend of the River King 2, Metal Gear Solid
+## 12. Later version 4 builds: Hello Kitty no Beads Koubou, Legend of the River King 2, Metal Gear Solid, Marie and Elie no Atelier GB, Tales of Phantasia: Narikiri Dungeon
 
 | | Hello Kitty no Beads Koubou | Legend of the River King 2 | Metal Gear Solid |
 |---|---|---|---|
@@ -1002,7 +1016,7 @@ The full lists are in `rgbds\<game>_ram.inc`.
 | Disassembly | `rgbds\HKB_sound.asm` | `rgbds\LK2_sound.asm` | `rgbds\MGS_sound.asm` |
 | Rebuild | **byte-identical**, 62,033 bytes | **byte-identical**, 31,407 bytes | **byte-identical**, 104,118 bytes |
 
-All three are Bakuchou Retrieve Master's driver (§11) with its tables moved behind the code, the MBC5 bank register (`$2100`) and these changes.
+The other three games follow in §12.5. These three are Bakuchou Retrieve Master's driver (§11) with its tables moved behind the code, the MBC5 bank register (`$2100`) and these changes.
 
 ### 12.1 Hello Kitty no Beads Koubou (4h)
 
@@ -1057,6 +1071,156 @@ HKB's driver (with the unrolled copies) plus:
 | HKB | 228 | 223 | 12,071 | 55 groups; sound effects mostly on slots 0–1 |
 | LK2 | 179 | 176 | 4,721 | 30 groups; 59 sound effects on slot 0 |
 | MGS | 549 | 534 | 15,564 | 67 groups; 213 sound effects on slot 0, 63 on slot 1 |
+
+### 12.5 Marie no Atelier GB, Elie no Atelier GB (4a) and Tales of Phantasia: Narikiri Dungeon (4t)
+
+| | Marie no Atelier GB | Elie no Atelier GB | Tales of Phantasia: Narikiri Dungeon |
+|---|---|---|---|
+| File | *Marie no Atelier GB (J) [C][!].gbc* | *Elie no Atelier GB (J) [C][!].gbc* | *Tales of Phantasia - Narikiri Dungeon (J) [C][!].gbc* |
+| Short name, version | **MAR**, 4a | **ELI**, 4a | **TOP**, 4t |
+| ROM | 2 MB, MBC5, GBC | 2 MB, MBC5, GBC | 2 MB, MBC5, GBC |
+| Driver code and tables | `$1F27–$2CC1`, PCM player `$1E93–$1F26` | the same bytes at the same addresses | `$1652–$23BA` |
+| Sound data | banks `$14` (ids 0–27), `$15` (28–48), `$16` (49–70), `$17` (71–91), `$18` (92–113), `$19` (114–134), `$1A` (135–157), `$1B` (158–205) | the same banks and id ranges | banks `$0F` (0–33), `$10` (34–67), `$11` (68–83), `$12` (84–161), `$13` (162–181), `$14` (182–197), `$15` (198–227) |
+| Slots, RAM | 32 bytes at `$C680`, loop records `$C740`, globals `$C788–$C79B`, work area `$FFD8–$FFF7` | the same | 32 bytes at `$DE80`, loop records `$DF40`, globals `$DF88–$DF99`, work area `$FFD8–$FFF7` |
+| Disassembly | `rgbds\MAR_sound.asm` | `rgbds\ELI_sound.asm` | `rgbds\TOP_sound.asm` |
+| Rebuild | **byte-identical**, 278,489 bytes (116,061 without the voices and the game's lists) | **byte-identical**, 286,774 bytes (116,971) | **byte-identical**, 110,144 bytes (109,895) |
+
+**Marie and Elie** have the same driver, byte for byte, and nearly the same sound data. Banks `$16`–`$1B` are identical. In banks `$14` and `$15` only ids 8–15 and 20–31 differ: five songs (numbers 5, 6, 8, 9 and 10 of the game's list, §12.8). Elie's song 9 has three parts instead of four, and id 27 is an empty stream there. The PCM voices are different (§12.7).
+
+**Tales of Phantasia** has the Atelier driver without the PCM player and the busy flags, at other addresses. Its alternate period table is different; all other tables are the same.
+
+**The base is Metal Gear Solid's driver** (§12.3): 15 vibrato shapes, the echo command, the extra `$A9` commands, `ClearLength`, unused channels out of NR51, the corrected `SetSync`. What is different:
+
+- **Ids are 8 bits again.** `SoundPlay` takes the id in *a* and returns *a* + 1, and the bank table has 4-byte entries, as in Hello Kitty. There is no `wSoundReq`, `wSoundEnded` or `SetMasterVolume`.
+- **32-byte slots.** Bytes 0–27 are as in Metal Gear Solid; 28 `hCallCnt`, 29–30 `hRetLo`, `hRetHi` (§12.6), 31 unused. `SoundPlay` clears bytes 25–31 and byte 21.
+- **`$AC` and `$AD`:** a part of the stream can be called (§12.6).
+- **`$A8` *x* selects two tables:** the low nibble is the soft envelope table, the high nibble the wave table, through the pointer table `WaveTables`. There is only one table of each kind and the data never uses `$A8`; a table number other than 0 would read a pointer from the data that follows.
+- **Busy flags (MAR, ELI only).** `wSoundBusy` (`$C79A`) is set while `SoundPlay` runs and `wInUpdate` (`$C79B`) while `SoundUpdate` runs. `SoundUpdate` returns at once if either is set, so an interrupt cannot update a half-written slot.
+- **A second set of play routines** (`SoundPlay4B`, `3B`, `2B`, `SoundPlayB`) that search a second bank table. They are never called. In the Atelier games `BankTable2` is empty (one byte, `$FF`), and a call would map a wrong bank. In Tales of Phantasia they point to the normal table.
+
+**Interface:**
+
+| Routine | MAR, ELI | TOP | |
+|---|---|---|---|
+| `PlayPCM` | `$1E93` | – | §12.7 |
+| `SoundReset` | `$1F27` | `$1652` | `SetSync(0, 0)`, then `SoundInit` |
+| `SoundInit` | `$1F2D` | `$1658` | |
+| `SoundResume`, `SoundPause` | `$1F63`, `$1F6E` | `$1688`, `$1693` | never called |
+| `SetSync` | `$1F78` | `$169D` | called by `SoundReset` only |
+| `SoundPlay4B/3B/2B`, `SoundPlayB` | `$1FD4`, …, `$1FDD` | `$16F9`, …, `$1702` | never called |
+| `SoundPlay4/3/2`, `SoundPlay` | `$1FF0`, …, `$1FF9` | `$170D`, …, `$1716` | |
+| `SoundUpdate` | `$2099` | `$17AA` | |
+
+| Table | MAR, ELI | TOP | |
+|---|---|---|---|
+| `NoiseTable` | `$253A` | `$1C38` | as before |
+| `PeriodTable` | `$27F5` | `$1EF3` | first 12 values as before; TOP: other alternate values |
+| `VolTable`, `VibTable` | `$2825`, `$2925` | `$1F23`, `$2023` | as before, 15 vibrato shapes |
+| `WaveTables`, `WaveTable` | `$2AAC`, `$2AAE` | `$21C7`, `$21C9` | 1 pointer, 16 waves |
+| `EnvTables`, `EnvTable0` | `$2BAE`, `$2BB0` | `$22C9`, `$22CB` | 1 pointer, 15 shapes |
+| `BankTable` | `$2CA0` | `$21AA` | |
+
+- **Alternate period table.** Tales of Phantasia's 12 alternate values are 1.472 times the normal ones: 669 cents lower (the other games: 49 cents higher). In octave 0 the first seven of them are above `$800`, so those periods would wrap. Tales of Phantasia's data never uses `$AE`; Marie has 10 `alt_table` events and Elie 7.
+- **Waves.** Waves 0–3 and 8 are Bakuchou's; 4–7, 9–11 and 13 are Bakuchou's waves 17–20, 22–24 and 26, wave 12 is Bakuchou's wave 10. Waves 14 and 15 are waves 14 and 15 of Dragon Warrior Monsters.
+- **Wave numbers above 15.** Marie and Elie use `wave 17` (37 and 40 times). The wave offset is the number with the nibbles swapped (§3.8), so 17 (`$11`) reads 16 bytes from offset 17: wave 1 starting one byte late.
+- **Soft envelopes.** Shapes 1–12 are those of Bakuchou's table 1. Shapes 13–15 are new; their levels are `0 1 2 4 6 8 9 A B C D E F 8 4 0`, `0 0 1 3 5 8 A C E F B 9 5 4 2 0` and `2 2 2 3 3 4 4 5 6 7 8 A C D E F`.
+
+**Bugs carried over:** `volume` writes `$08` (§3.8), the wave reload at a note loses the period (§10.2; in Marie and Elie it cannot happen, because no sound effect uses the wave channel), `SoundPlay` takes the old channel from the step high byte (§11.8), and the echo with volume 15 and factor 15 becomes silent (§12.3).
+
+### 12.6 Calling a part of the stream (`$AC`, `$AD`)
+
+| Bytes | Macro | Effect |
+|---|---|---|
+| `$AC` *n* + word | `call_part n, .sN` | play the part at the target *n* times, then go on after the word |
+| `$AD` *x* | `part_ret` | end of the part; the argument is ignored |
+
+**The word is a byte offset** from the start of the stream, not a step number as in the `$A9` jump tables. The driver halves it to get the step.
+
+`$AC` works with one counter and one return step per slot:
+
+1. `hCallCnt` = 0: load it with *n*. Otherwise count it down by 1; when it was 1, the call is done: the counter becomes 0 and the step skips the word.
+2. The return step = the step of the `$AC` event itself.
+3. Jump to the target. `$AD` jumps back to the `$AC` event, which decides again at 1.
+
+- There is only one level, and the data never nests calls. A `call_part` inside a called part would replace the return step and count down the caller's counter.
+- *n* = 0 repeats the part for ever (the counter stays 0). The data does not use it.
+- Loop marks and called parts are independent: a called part can hold its own `mark` and `repeat`, but it shares the four marks with its caller.
+- The parts lie after the end of the main line, each closed by `$AD`.
+
+| | `call_part` events | Parts (`part_ret` reached) | *n* |
+|---|---|---|---|
+| MAR | 39 | 20 | 1 (38 times), 2 |
+| ELI | 39 | 20 | 1 (38 times), 2 |
+| TOP | 258 | 96 | 1 (250 times), 2, 3 (5 times), 7, 15 |
+
+GB Harobots' `$A8` / `$A9` (§14.3) serve the same purpose, but there the target is an address.
+
+### 12.7 PCM voices (Marie and Elie)
+
+`PlayPCM` (`$1E93`) plays a 4-bit sample by writing the master volume NR50. It keeps the CPU until the sample has ended.
+
+- **Call:** hl = address, c = bank, b = channels (bits 0–3, used for both sides of NR51). The game always passes b = `$0F`.
+- **Set-up:** NR52 off and on, wave RAM = `$FF`, NR50 = NR51 = 0. Channels 0, 1 and 3 get NRx2 = `$08` and a trigger (volume 0, DAC on), channel 2 plays the constant wave at 100 %. The output is then a constant level, and NR50 scales it.
+- **Data:** two levels per byte, high nibble first. NR50 = level >> 1 on both sides, so only 3 bits are heard.
+- **End:** a **low** nibble of 0 ends the sample. A high nibble of 0 is a normal level.
+- **Banks:** past `$7FFF` it goes on at `$4001` of the next bank. No sample in the two games crosses a bank.
+- **Rate:** 93 and 92 cycles between the writes at normal speed, about **11.3 kHz**. The two games run at normal speed (KEY1 = 0).
+- **After the sample** NR52 = 0: the sound is off, and register writes do nothing until the next `SoundReset` (or the next voice).
+
+The voice table is at `2:$44A1` in both games: 32 entries of address and bank. The code at `2:$445C` plays voice [`$FFA4`].
+
+| No. | Marie | Bytes | Elie | Bytes | | No. | Marie | Bytes | Elie | Bytes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | `4C:$5F3E` | 4,383 | `4A:$4E29` | 2,090 | | 16 | `2F:$6A11` | 2,349 | `2F:$4A11` | 2,154 |
+| 1 | `48:$558E` | 10,374 | `2F:$527C` | 8,758 | | 17 | `4C:$4001` | 7,996 | `4D:$5E36` | 6,594 |
+| 2 | `49:$5139` | 4,887 | `4C:$69A6` | 5,521 | | 18 | `4D:$52BA` | 5,238 | `51:$4001` | 5,725 |
+| 3 | `49:$6451` | 5,330 | `48:$6151` | 5,131 | | 19 | `4F:$6782` | 6,041 | `50:$5E4E` | 6,505 |
+| 4 | `50:$695A` | 5,306 | `49:$4001` | 9,107 | | 20 | `4F:$484D` | 7,988 | `4A:$6023` | 4,352 |
+| 5 | `20:$6023` | 1,614 | `2F:$7733` | 2,149 | | 21 | `4A:$69A2` | 2,776 | `51:$565F` | 3,569 |
+| 6 | `2E:$66C1` | 3,369 | `28:$5BDC` | 4,740 | | 22 | `4C:$705E` | 3,892 | `2A:$654B` | 3,944 |
+| 7 | `4A:$4D6B` | 2,341 | `48:$755D` | 2,644 | | 23 | `49:$4001` | 4,407 | `4B:$6B43` | 4,849 |
+| 8 | `4A:$5691` | 4,880 | `2D:$4001` | 3,648 | | 24 | `4E:$4001` | 9,487 | `4E:$4001` | 7,770 |
+| 9 | `4B:$74DC` | 2,665 | `48:$4001` | 2,786 | | 25 | `50:$556B` | 5,102 | `4E:$5E5C` | 4,594 |
+| 10 | `4A:$747B` | 2,718 | `49:$760A` | 2,515 | | 26 | `4D:$6731` | 6,275 | `4F:$4EAD` | 7,940 |
+| 11 | `4A:$4001` | 3,433 | `51:$6451` | 4,006 | | 27 | `4D:$4001` | 4,792 | `4F:$4001` | 3,755 |
+| 12 | `4B:$5951` | 7,050 | `2D:$5133` | 3,782 | | 28 | `27:$567C` | 5,523 | `50:$4001` | 7,756 |
+| 13 | `4B:$4001` | 6,479 | `4D:$4001` | 7,732 | | 29 | `52:$4001` | 3,191 | `52:$4001` | 3,319 |
+| 14 | `20:$4A49` | 4,101 | `4B:$4001` | 11,073 | | 30 | `50:$4001` | 5,481 | `4F:$6DB2` | 4,651 |
+| 15 | `4E:$6511` | 3,421 | `4C:$4001` | 10,660 | | 31 | `51:$4001` | 9,295 | `48:$4AE4` | 5,740 |
+
+The samples lie one after another with one unused byte between them. Both `.asm` files take them from the ROM with `INCBIN`, one section per voice.
+
+### 12.8 Callers and song lists
+
+**Marie, Elie:**
+
+- `SoundUpdate` is called from `$043D`, `$04A9`, `$04AF` and `$15C5`; `SoundReset` from `$017F` (start) and `E:$4021`.
+- The game's sound code is in bank 2. `SongList` (`2:$43C8`, 74 entries of first id and number of sounds) covers music and sound effects. `2:$4378` starts entry [`$FFA4`] as a song: it first starts entry 53 (ids 178–181, four empty streams on slots 2–5, which stop the music). `2:$435B` starts an entry without that.
+- Every id is in the list, except Elie's empty id 27.
+- Measured (`tools\rate.py`, 3,000 frames of title and introduction): MAR 80 % one update, 4 % two, 15 % none; ELI 81 %, 4 %, 15 %.
+
+**Tales of Phantasia:**
+
+- `SoundUpdate` is only called from `$01F0`, inside a routine at `$01E8` with its own guard against nesting (`$C71A` bit 0). It is called by the VBlank code (`1:$4330` and others), and by the timer interrupt (`$0193`) while the LCD is off. The timer runs at 4096 / 68.5 = 59.8 Hz, so the music keeps its speed when the screen is switched off.
+- The same routine has a countdown (`$C71B`, 16 bits, in updates). When it reaches 0, it starts ids 2–5, four empty streams that stop the music.
+- `SongList` (`5:$447C`): 39 songs of 3 bytes (first id, first id of the silence group, number of sounds − 1). `5:$4393` starts song *a* (1–39): it stops the old song with ids 2–5 first. All songs have four parts except song 12 (ids 38–39, two parts).
+- `EffectList` (`5:$44F1`): 66 sound effects of 2 bytes (id, number of sounds − 1), started by `5:$440C`. Effect 3 has two sounds (218, 219), the others one.
+- Ids 0, 1 and 8 are in neither list; they are empty streams.
+- Measured: 95 % one update, 5 % none.
+
+**Data:**
+
+| | Sounds | Streams | Notes | Songs (consecutive ids on slots 2–5) |
+|---|---|---|---|---|
+| MAR | 206 | 203 | 27,835 | 49 groups (27 of four parts, 22 of three), one of them silence; sound effects on slots 0–1 |
+| ELI | 206 | 203 | 28,219 | 49 groups (26 of four parts, 23 of three), one of them silence; sound effects on slots 0–1 |
+| TOP | 228 | 223 | 27,801 | 40 groups (39 of four parts, 1 of two), one of them silence; sound effects on slot 0, two on slot 1 |
+
+- `echo`: 49 events in Elie and 48 in Tales of Phantasia (with `echo_off`), none in Marie.
+- Branches: Marie and Elie use the slot variable for first and second endings (§11.4); Tales of Phantasia has no `$A9`. No game uses `branch_game`.
+- `speed` ($AF) is used 93 times in Marie and 65 times in Elie, never in Tales of Phantasia.
+- `$A4` (an ignored command) occurs 6 times in Marie and Elie and once in Tales of Phantasia.
+- For conversion: expand `call_part` *n* times (the target is the word / 2 as a step); otherwise as §11.10, with the echo of §12.3.
 
 ---
 
@@ -1255,14 +1419,25 @@ There are no synthetic test sounds for these four games: their data already uses
 | Every sound alone, 3,000 updates (HKB: with both branch values) (`logs\verify_all_b3.log`) | 162 sounds, 670,075 writes, 0 differ | 228 sounds, 1,138,719 writes, 0 differ | 179 sounds, 780,083 writes, 0 differ | 549 sounds, 2,641,083 writes, 0 differ | 288 sounds, 245,551 writes, 0 differ |
 | 40 scenarios of 3,000 updates (`logs\verify_mix_b3.log`) | 407,311 writes, 0 differ | 487,825 writes, 0 differ | 500,158 writes, 0 differ | 538,335 writes, 0 differ | 311,084 writes, 0 differ |
 
-The comparison found these behaviours, which the first versions of the models did not have:
+**Marie, Elie and Tales of Phantasia** (§12.5) are checked the same way, with `tools\model4.py`.
+
+| Test | MAR | ELI | TOP |
+|---|---|---|---|
+| Every sound alone, 3,000 updates (`logs\verify_all_b4.log`) | 206 sounds, 1,216,145 writes, 0 differ | 206 sounds, 1,218,016 writes, 0 differ | 228 sounds, 1,221,580 writes, 0 differ |
+| 40 scenarios of 3,000 updates, with pause, resume and `SetSync` (`logs\verify_mix_b4.log`) | 489,380 writes, 0 differ | 490,759 writes, 0 differ | 623,039 writes, 0 differ |
+| Forced wave reloads: `wWaveLoaded` and `wWaveReload` changed by hand during every wave channel sound | 49 sounds, 86,882 writes, 0 differ | 49 sounds, 87,807 writes, 0 differ | 40 sounds, 70,096 writes, 0 differ |
+| Busy flags set by hand during a song | 3,034 writes, 0 differ, none in the blocked updates | 2,924 writes, 0 differ, none in the blocked updates | – |
+
+`PlayPCM` was run once in the emulator (Marie's voice 1): it wrote the 20,747 levels found in the data, in 109 frames, which agrees with the rate of §12.7. Its register writes are not in the model.
+
+For the five games of §12.1–§14, the comparison found these behaviours, which the first versions of the models did not have:
 
 - HKB's `ClearLength` and its read-back of NR31 / NR41 (`$FF`);
 - GBH's tempo, which is read again after each event;
 - GBH's NR21 read-back after NR52 = 0 (the APU clears its registers);
 - the multi-frame step of GBH's starts.
 
-**Not covered:** GBH commands `$A4`, `$AB` and `$AD` (not in the data; `$AD` is used by `SoundFadeSlots`, which the harness does not call), `GameChannel1`, and MGS's extra `$A9` commands.
+**Not covered:** GBH commands `$A4`, `$AB` and `$AD` (not in the data; `$AD` is used by `SoundFadeSlots`, which the harness does not call), `GameChannel1`, MGS's extra `$A9` commands, and in MAR, ELI and TOP: the extra `$A9` commands, `$A8`, `call_part` with *n* = 0 and the second set of play routines.
 
 **Synthetic tests** (`tools\synth_test.py`). They write patched ROMs to `test\` with five test sounds (ids 0–4) over the first streams:
 
@@ -1312,9 +1487,21 @@ For the games of §12–§14 (`python tools\sanity_check.py b3`, `logs\sanity_b3
 | GBH: NR52 = 0 does not clear the registers | 7 of 12 |
 | GBH: `SoundPlay` does not cancel `SoundFadeOut` | 11 of 12 |
 
+For the games of §12.5 (`python tools\sanity_check.py b4`, `logs\sanity_b4.log`):
+
+| Wrong model | Result |
+|---|---|
+| TOP: `$AC` plays its part once whatever *n* is | 3 of the 4 sounds with repeated calls (`verify_emu.py TOP calls`); the scenarios do not reach it |
+| TOP: `SoundPlay` does not clear the call counter | 10 of 12 |
+| ELI: the echo does not shorten the note | 11 of 12 |
+| MAR: wave reload at a note keeps the period | 47 of 49 sounds with forced wave reloads; never happens in the scenarios |
+| MAR without `ClearLength` | 12 of 12 |
+| TOP: unused channels stay in NR51 | 10 of 12 |
+
 **Not verified:**
 
 - the games' own code beyond the callers in §1.3, §10.1, §11.1, §12, §13.1 and §14.2 and the update rate;
+- the spoken content of the PCM voices;
 - which sound is used where in each game;
 - anything on hardware. NRx2 read-back follows the DMG (full value for NR12/22/42, `| $9F` for NR32), as PyBoy does.
 
@@ -1324,11 +1511,11 @@ For the games of §12–§14 (`python tools\sanity_check.py b3`, `logs\sanity_b3
 
 | File | Contents |
 |---|---|
-| `rgbds\<game>_sound.asm` (HLR, YC, CS4, KBB, LRK, BRM, STK, GMR, DWM, HKB, LK2, MGS, GBH) | driver code, tables and all sound data of each game |
+| `rgbds\<game>_sound.asm` (HLR, YC, CS4, KBB, LRK, BRM, STK, GMR, DWM, HKB, LK2, MGS, MAR, ELI, TOP, GBH) | driver code, tables and all sound data of each game (MAR, ELI, TOP also the game's song and effect lists, MAR and ELI the voices) |
 | `rgbds\tose_sound.inc` | registers, note names, data macros |
 | `rgbds\<game>_ram.inc` | RAM symbols per game |
 | `rgbds\*.ranges` | the data ranges compared by `build.py` |
-| `annot\*.txt` | the routine names and comments used by the generator (CS4 and KBB carry over YC's, LRK KBB's, STK, GMR and HKB BRM's, LK2 HKB's, MGS LK2's and DWM LRK's through code alignment; GBH's are written in full) |
+| `annot\*.txt` | the routine names and comments used by the generator (CS4 and KBB carry over YC's, LRK KBB's, STK, GMR and HKB BRM's, LK2 HKB's, MGS LK2's, DWM LRK's, MAR MGS's, ELI and TOP MAR's through code alignment; GBH's are written in full) |
 | `tools\gen_tose.py` | generates an `.asm` from a ROM: `python tools\gen_tose.py YC rgbds\YC_sound.asm` (also writes the RAM include) |
 | `tools\tosefmt.py` | per-game layout, bank tables, header and stream parsers, version 4 reachability with branch values (a base for a converter) |
 | `tools\names.py` | RAM layouts and symbol names |
